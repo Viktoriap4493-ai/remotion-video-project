@@ -6,7 +6,7 @@ import React from "react";
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { GILROY, INTER } from "../../brands/my-video/components/fonts";
 import { Big, cl, Draw, ease, fr, Hand, Notice, Photo, Pop, Sticker, Tag, Type } from "./gfx";
-import { MoneyRain, NavMap, SalesChart, TaxiStreet } from "./illus";
+import { DateTable, MoneyRain, NavMap, SalesChart, TaxiStreet } from "./illus";
 import { BEIGE, BUTTER, CHOC, faceAt, PAPER } from "./timeline";
 
 type P = { t0: number };
@@ -238,7 +238,8 @@ export const DateBack: React.FC<P> = ({ t0 }) => {
   const listOn = frame >= fr(a(36.6));
   return (
     <Panel bg="yellow-heart.jpg">
-      <Big text="перше побачення" at={a(34.9)} x={60} y={290} size={80} out={listOn ? a(36.7) : undefined} />
+      {listOn ? null : <DateTable />}
+      <Big text="перше побачення" at={a(34.9)} x={60} y={285} size={76} out={listOn ? a(36.7) : undefined} />
       {listOn ? (
         <div style={{ position: "absolute", left: 50, top: 275, width: 980, height: 480, background: "rgba(255,255,255,0.92)", boxShadow: "0 14px 36px rgba(0,0,0,0.15)", opacity: ease(frame, fr(a(36.6)), 8) }} />
       ) : null}
@@ -520,7 +521,7 @@ export const PetyaKolya: React.FC<P> = ({ t0 }) => {
       <Hand text="всі" at={a(100.7)} x={445} y={330} size={58} out={a(104.0)} />
       <Hand text="жінки" at={a(100.9)} x={430} y={400} size={58} out={a(104.0)} />
       <Draw d="M470 500 C 450 540 430 560 410 560 M410 560 l18 -18 M410 560 l22 8" at={a(101.5)} dur={0.35} width={8} out={a(104.0)} />
-      <Hand text="найкращий!" at={a(103.1)} x={70} y={290} size={58} rot={-5} color="#E5322D" out={a(104.0)} />
+      <Hand text="найкращий!" at={a(103.1)} x={70} y={290} size={58} rot={-5} out={a(104.0)} />
       {heartOn ? (
         <Img
           src={staticFile("taxi/img/heart.png")}
@@ -565,7 +566,7 @@ export const FlowBack: React.FC<P> = ({ t0 }) => {
       {steps.map(([t, at, x, y]) => (
         <React.Fragment key={t}>
           <Draw d={box(x, y, 450, 140)} at={a(at - 0.15)} dur={0.35} width={7} />
-          <Hand text={t} at={a(at + 0.1)} x={x + 36} y={y + 32} size={66} color={t.includes("ВАС") ? "#C0392B" : CHOC} />
+          <Hand text={t} at={a(at + 0.1)} x={x + 36} y={y + 32} size={66} />
         </React.Fragment>
       ))}
       <Draw d="M520 420 l40 0 M548 407 l12 13 l-12 13" at={a(119.4)} dur={0.2} width={7} />
@@ -710,7 +711,7 @@ export const MentorBack: React.FC<P> = ({ t0 }) => {
       {steps.map(([t, at, x, y]) => (
         <React.Fragment key={t}>
           <Draw d={box(x, y, 450, 130)} at={a(at - 0.2)} dur={0.35} width={7} />
-          <Hand text={t} at={a(at)} x={x + 40} y={y + 28} size={66} color={t === "клієнти" ? "#2E7D46" : CHOC} />
+          <Hand text={t} at={a(at)} x={x + 40} y={y + 28} size={66} />
         </React.Fragment>
       ))}
       <Draw d="M520 495 l40 0 M548 482 l12 13 l-12 13" at={a(157.8)} dur={0.2} width={7} />
@@ -732,9 +733,9 @@ export const Cta: React.FC<P> = ({ t0 }) => {
       <Pop at={a(165.3)} x={60} y={360} rot={-2}>
         <Tag text="АДРЕСА" size={92} />
       </Pop>
-      <Pop at={a(164.6)} x={400} y={990} from="right">
-        <div style={{ width: 480, background: "rgba(255,255,255,0.96)", borderRadius: 28, padding: 22, boxShadow: "0 16px 40px rgba(0,0,0,0.3)", fontFamily: GILROY, boxSizing: "border-box" }}>
-          <div style={{ fontSize: 28, fontWeight: 800, color: "#1E1512", marginBottom: 14 }}>Direct</div>
+      <Pop at={a(164.6)} x={440} y={1330} from="right">
+        <div style={{ width: 440, background: "rgba(255,255,255,0.96)", borderRadius: 26, padding: "14px 20px", boxShadow: "0 16px 40px rgba(0,0,0,0.3)", fontFamily: GILROY, boxSizing: "border-box" }}>
+          <div style={{ fontSize: 24, fontWeight: 800, color: "#1E1512", marginBottom: 8 }}>Direct</div>
           {sent ? (
             <div style={{ marginLeft: "auto", width: "fit-content", background: BUTTER, color: CHOC, border: `1.5px solid ${CHOC}`, borderRadius: 26, padding: "12px 24px", fontSize: 40, fontWeight: 800 }}>АДРЕСА</div>
           ) : (
@@ -745,7 +746,7 @@ export const Cta: React.FC<P> = ({ t0 }) => {
           )}
         </div>
       </Pop>
-      <Draw d="M90 1430 C 300 1380 420 1450 620 1400 S 820 1370 870 1395" at={a(167.2)} dur={1.0} color={BUTTER} width={12} />
+      
     </>
   );
 };

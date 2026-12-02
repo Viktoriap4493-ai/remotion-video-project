@@ -254,3 +254,30 @@ export const SalesChart: React.FC<{ at: number; w?: number; h?: number }> = ({ a
     </div>
   );
 };
+
+// First date: café table, two cups with steam, a heart — no background (drawn over the client's yellow paper).
+// Sits inside the safe part of the top panel: steam from y ≈ 380, table top ≈ 560, stem down to the panel edge.
+export const DateTable: React.FC = () => {
+  const frame = useCurrentFrame();
+  const steam = (dx: number) => `M${dx} 470 q-18 -26 0 -52 q18 -26 0 -52 q-18 -26 0 -52`;
+  return (
+    <svg width={1080} height={960} style={{ position: "absolute", left: 0, top: 0 }}>
+      <ellipse cx={540} cy={600} rx={400} ry={100} fill="#C08A63" />
+      <ellipse cx={540} cy={582} rx={400} ry={100} fill="#D9A47C" />
+      <rect x={512} y={660} width={56} height={300} fill="#A97452" />
+      {[390, 690].map((cx, k) => (
+        <g key={cx}>
+          <path d={steam(cx)} transform={`translate(0,${-((frame + k * 10) % 26)})`} fill="none" stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={0.8} />
+          <ellipse cx={cx} cy={572} rx={90} ry={21} fill="#F7F1E8" />
+          <path d={`M${cx - 66} 488 L${cx + 66} 488 L${cx + 52} 564 L${cx - 52} 564 Z`} fill={k ? "#FFFFFF" : BUTTER} stroke={CHOC} strokeWidth={4} />
+          <path d={`M${cx + 64} 506 q38 5 24 38 q-10 14 -33 9`} fill="none" stroke={CHOC} strokeWidth={6} />
+        </g>
+      ))}
+      <path
+        d="M540 486 C502 438 446 466 474 514 L540 572 L606 514 C634 466 578 438 540 486 Z"
+        fill="#E5322D"
+        transform={`translate(540 520) scale(${1 + 0.06 * Math.sin(frame / 4)}) translate(-540 -520)`}
+      />
+    </svg>
+  );
+};

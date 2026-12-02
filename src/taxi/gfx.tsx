@@ -1,6 +1,6 @@
 import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { CAVEAT, GILROY, INTER } from "../../brands/my-video/components/fonts";
+import { GILROY, INTER } from "../../brands/my-video/components/fonts";
 import { BUTTER, CHOC, FPS } from "./timeline";
 
 export const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -80,25 +80,25 @@ export const Draw: React.FC<{
   );
 };
 
-// Handwritten accent (Caveat): chocolate with a thick white outline, revealed left→right.
-// The reveal mask has generous margins and is removed once the word is complete, so nothing is ever cut.
+// Accent words (client's rule): brand font Inter ExtraBold, brand yellow with a thick brown outline — the same
+// look as «так само». Revealed left→right; the reveal mask has generous margins and is removed once the word is
+// complete, so no letter is ever cut. `size` is the old handwriting size — Inter is wider, so it is scaled down.
 export const Hand: React.FC<{
   text: string;
   at: number;
   x: number;
   y: number;
   size?: number;
-  color?: string;
-  outline?: string;
   dur?: number;
   rot?: number;
   out?: number;
-}> = ({ text, at, x, y, size = 72, color = CHOC, outline = "#FFFFFF", dur, rot = 0, out }) => {
+}> = ({ text, at, x, y, size = 72, dur, rot = 0, out }) => {
   const frame = useCurrentFrame();
-  const d = dur ?? Math.min(0.9, 0.055 * text.length + 0.15);
+  const d = dur ?? Math.min(0.7, 0.04 * text.length + 0.12);
   const p = interpolate(frame, [fr(at), fr(at + d)], [0, 1], cl);
   if (p <= 0) return null;
-  const sw = Math.max(8, Math.round(size * 0.16));
+  const fs = Math.max(40, Math.round(size * 0.88));
+  const sw = Math.max(6, Math.round(fs * 0.12));
   return (
     <div
       style={{
@@ -107,16 +107,17 @@ export const Hand: React.FC<{
         top: y,
         padding: `${sw}px ${sw * 2}px`,
         margin: `-${sw}px -${sw * 2}px`,
-        fontFamily: CAVEAT,
-        fontWeight: 700,
-        fontSize: size,
-        lineHeight: 1.15,
-        color,
+        fontFamily: INTER,
+        fontWeight: 800,
+        fontSize: fs,
+        lineHeight: 1.1,
+        letterSpacing: "-0.03em",
+        color: BUTTER,
         whiteSpace: "nowrap",
         transform: `rotate(${rot}deg)`,
         clipPath: p < 1 ? `inset(-40% ${(1 - p) * 100}% -40% -10%)` : undefined,
         opacity: outFade(frame, out),
-        WebkitTextStroke: `${sw}px ${outline}`,
+        WebkitTextStroke: `${sw}px ${CHOC}`,
         paintOrder: "stroke fill",
       }}
     >
