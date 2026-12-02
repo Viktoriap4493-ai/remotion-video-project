@@ -9,6 +9,8 @@ export const silk = Easing.bezier(0.2, 0.8, 0.2, 1);
 export const fr = (s: number) => Math.round(s * FPS);
 export const ease = (frame: number, a: number, len: number) => interpolate(frame, [a, a + len], [0, 1], { ...cl, easing: silk });
 
+const outFade = (frame: number, out?: number) => (out === undefined ? 1 : interpolate(frame, [fr(out) - 6, fr(out)], [1, 0], cl));
+
 // Spring pop-in (slight overshoot), optional exit; `at`/`out` in scene seconds.
 export const Pop: React.FC<{
   at: number;
@@ -23,9 +25,8 @@ export const Pop: React.FC<{
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (frame < fr(at)) return null;
-  const sp = spring({ frame: frame - fr(at), fps, config: { damping: 13, stiffness: 170, mass: 0.8 } });
-  const o = out === undefined ? 1 : interpolate(frame, [fr(out) - 6, fr(out)], [1, 0], cl);
   if (out !== undefined && frame >= fr(out)) return null;
+  const sp = spring({ frame: frame - fr(at), fps, config: { damping: 13, stiffness: 170, mass: 0.8 } });
   const off = (1 - sp) * 700;
   const t =
     from === "scale"
@@ -38,11 +39,24 @@ export const Pop: React.FC<{
             ? `translateY(${-off}px)`
             : `translateY(${off}px)`;
   return (
-    <div style={{ position: "absolute", left: x, top: y, transform: `${t} rotate(${rot}deg)`, opacity: o, ...style }}>
+    <div style={{ position: "absolute", left: x, top: y, transform: `${t} rotate(${rot}deg)`, opacity: outFade(frame, out), ...style }}>
       {children}
     </div>
   );
 };
+
+// A cut-out sticker image (PNG with transparency) with a soft shadow.
+export const Sticker: React.FC<{ src: string; w: number; shadow?: boolean; style?: React.CSSProperties }> = ({
+  src,
+  w,
+  shadow = true,
+  style,
+}) => (
+  <Img
+    src={staticFile(`taxi/img/${src}`)}
+    style={{ width: w, display: "block", filter: shadow ? "drop-shadow(0 14px 22px rgba(30,20,15,0.32))" : undefined, ...style }}
+  />
+);
 
 // Marker stroke that draws itself (SVG path in a full-frame canvas).
 export const Draw: React.FC<{
@@ -52,29 +66,22 @@ export const Draw: React.FC<{
   color?: string;
   width?: number;
   out?: number;
-}> = ({ d, at, dur = 0.45, color = CHOC, width = 9, out }) => {
+  halo?: boolean;
+}> = ({ d, at, dur = 0.45, color = CHOC, width = 9, out, halo = true }) => {
   const frame = useCurrentFrame();
   const p = interpolate(frame, [fr(at), fr(at + dur)], [0, 1], { ...cl, easing: Easing.inOut(Easing.quad) });
   if (p <= 0) return null;
-  const o = out === undefined ? 1 : interpolate(frame, [fr(out) - 6, fr(out)], [1, 0], cl);
+  const common = { d, pathLength: 1, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const, strokeDasharray: 1, strokeDashoffset: 1 - p };
   return (
-    <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: o }}>
-      <path
-        d={d}
-        pathLength={1}
-        fill="none"
-        stroke={color}
-        strokeWidth={width}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray={1}
-        strokeDashoffset={1 - p}
-      />
+    <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", opacity: outFade(frame, out) }}>
+      {halo ? <path {...common} stroke="#FFFFFF" strokeWidth={width + 8} /> : null}
+      <path {...common} stroke={color} strokeWidth={width} />
     </svg>
   );
 };
 
-// Handwritten text revealed left→right like a marker.
+// Handwritten accent (Caveat): chocolate with a thick white outline, revealed left→right.
+// The reveal mask has generous margins and is removed once the word is complete, so nothing is ever cut.
 export const Hand: React.FC<{
   text: string;
   at: number;
@@ -82,33 +89,35 @@ export const Hand: React.FC<{
   y: number;
   size?: number;
   color?: string;
+  outline?: string;
   dur?: number;
   rot?: number;
   out?: number;
-  stroke?: string;
-}> = ({ text, at, x, y, size = 72, color = CHOC, dur, rot = 0, out, stroke }) => {
+}> = ({ text, at, x, y, size = 72, color = CHOC, outline = "#FFFFFF", dur, rot = 0, out }) => {
   const frame = useCurrentFrame();
-  const d = dur ?? Math.min(0.9, 0.06 * text.length + 0.15);
+  const d = dur ?? Math.min(0.9, 0.055 * text.length + 0.15);
   const p = interpolate(frame, [fr(at), fr(at + d)], [0, 1], cl);
   if (p <= 0) return null;
-  const o = out === undefined ? 1 : interpolate(frame, [fr(out) - 6, fr(out)], [1, 0], cl);
+  const sw = Math.max(8, Math.round(size * 0.16));
   return (
     <div
       style={{
         position: "absolute",
         left: x,
         top: y,
+        padding: `${sw}px ${sw * 2}px`,
+        margin: `-${sw}px -${sw * 2}px`,
         fontFamily: CAVEAT,
         fontWeight: 700,
         fontSize: size,
-        lineHeight: 1,
+        lineHeight: 1.15,
         color,
         whiteSpace: "nowrap",
         transform: `rotate(${rot}deg)`,
-        clipPath: `inset(-20% ${(1 - p) * 100}% -20% -5%)`,
-        opacity: o,
-        WebkitTextStroke: stroke ? `8px ${stroke}` : undefined,
-        paintOrder: stroke ? "stroke fill" : undefined,
+        clipPath: p < 1 ? `inset(-40% ${(1 - p) * 100}% -40% -10%)` : undefined,
+        opacity: outFade(frame, out),
+        WebkitTextStroke: `${sw}px ${outline}`,
+        paintOrder: "stroke fill",
       }}
     >
       {text}
@@ -116,7 +125,7 @@ export const Hand: React.FC<{
   );
 };
 
-// Big Inter word(s) rising out of a blur.
+// Big Inter word(s) rising out of a blur. accent = brand yellow with a chocolate outline.
 export const Big: React.FC<{
   text: string;
   at: number;
@@ -126,12 +135,14 @@ export const Big: React.FC<{
   color?: string;
   weight?: number;
   out?: number;
+  accent?: boolean;
   shadow?: boolean;
-}> = ({ text, at, x, y, size = 120, color = CHOC, weight = 800, out, shadow }) => {
+}> = ({ text, at, x, y, size = 110, color = CHOC, weight = 800, out, accent, shadow }) => {
   const frame = useCurrentFrame();
   const p = ease(frame, fr(at), 12);
   if (p <= 0) return null;
-  const o = out === undefined ? 1 : interpolate(frame, [fr(out) - 6, fr(out)], [1, 0], cl);
+  if (out !== undefined && frame >= fr(out)) return null;
+  const sw = Math.max(6, Math.round(size * 0.09));
   return (
     <div
       style={{
@@ -141,13 +152,15 @@ export const Big: React.FC<{
         fontFamily: INTER,
         fontWeight: weight,
         fontSize: size,
-        lineHeight: 0.95,
+        lineHeight: 1.0,
         letterSpacing: "-0.035em",
-        color,
+        color: accent ? BUTTER : color,
         whiteSpace: "pre",
-        opacity: p * o,
+        opacity: p * outFade(frame, out),
         transform: `translateY(${(1 - p) * 30}px)`,
         filter: `blur(${(1 - p) * 10}px)`,
+        WebkitTextStroke: accent ? `${sw}px ${CHOC}` : undefined,
+        paintOrder: accent ? "stroke fill" : undefined,
         textShadow: shadow ? "0 2px 18px rgba(0,0,0,0.35)" : undefined,
       }}
     >
@@ -221,37 +234,38 @@ export const Type: React.FC<{
 };
 
 // iOS-like notification card.
-export const Notice: React.FC<{ app: string; title: string; body: string; icon?: string; w?: number }> = ({
+export const Notice: React.FC<{ app: string; title: string; body: string; icon?: string; w?: number; compact?: boolean }> = ({
   app,
   title,
   body,
   icon = "✓",
-  w = 760,
+  w = 720,
+  compact,
 }) => (
   <div
     style={{
       width: w,
-      background: "rgba(255,255,255,0.94)",
-      borderRadius: 34,
-      padding: "24px 28px",
+      background: "rgba(255,255,255,0.95)",
+      borderRadius: 30,
+      padding: "18px 24px",
       display: "flex",
-      gap: 22,
+      gap: 20,
       alignItems: "center",
-      boxShadow: "0 16px 40px rgba(40,25,15,0.22)",
+      boxShadow: "0 14px 34px rgba(40,25,15,0.22)",
       fontFamily: GILROY,
     }}
   >
     <div
       style={{
-        width: 78,
-        height: 78,
-        borderRadius: 20,
+        width: 68,
+        height: 68,
+        borderRadius: 18,
         background: CHOC,
         color: BUTTER,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        fontSize: 40,
+        fontSize: 36,
         fontWeight: 800,
         flex: "none",
       }}
@@ -259,17 +273,19 @@ export const Notice: React.FC<{ app: string; title: string; body: string; icon?:
       {icon}
     </div>
     <div style={{ flex: 1, minWidth: 0 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#8A7B72", fontWeight: 500 }}>
-        <span>{app}</span>
-        <span>зараз</span>
-      </div>
-      <div style={{ fontSize: 36, fontWeight: 800, color: "#1E1512", marginTop: 4, letterSpacing: "-0.02em" }}>{title}</div>
-      <div style={{ fontSize: 32, fontWeight: 500, color: "#3B2E28", marginTop: 2, letterSpacing: "-0.02em" }}>{body}</div>
+      {compact ? null : (
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#8A7B72", fontWeight: 500 }}>
+          <span>{app}</span>
+          <span>зараз</span>
+        </div>
+      )}
+      <div style={{ fontSize: 34, fontWeight: 800, color: "#1E1512", marginTop: 2, letterSpacing: "-0.02em" }}>{title}</div>
+      <div style={{ fontSize: 30, fontWeight: 500, color: "#3B2E28", marginTop: 0, letterSpacing: "-0.02em" }}>{body}</div>
     </div>
   </div>
 );
 
-// Photo "sticker" with a white border and a soft shadow.
+// Photo with a white border and a soft shadow (polaroid-like sticker).
 export const Photo: React.FC<{ src: string; w: number; h?: number; border?: number; fit?: "cover" | "contain" }> = ({
   src,
   w,
@@ -284,6 +300,7 @@ export const Photo: React.FC<{ src: string; w: number; h?: number; border?: numb
       paddingBottom: border * 1.2,
       boxShadow: "0 18px 44px rgba(30,20,15,0.3)",
       width: w,
+      boxSizing: "border-box",
     }}
   >
     <Img src={staticFile(src)} style={{ width: "100%", height: h, objectFit: fit, display: "block" }} />

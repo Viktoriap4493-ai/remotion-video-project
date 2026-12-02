@@ -171,80 +171,70 @@ EVENTS += [(33.75, typing(9, 0.04)), (78.7, typing(18, 0.04, 0.14)), (165.4, typ
 EVENTS += [(146.4, whoosh(0.6, 400, 7000, 0.2)), (105.4, whoosh(0.5, 500, 6000, 0.14)), (133.8, ticks())]
 EVENTS += [(t, whoosh(0.3, 500, 6000, 0.1)) for t in (129.2, 129.7, 130.2)]
 EVENTS += [(t, pop(0.22)) for t in (11.35, 63.8, 104.55)]
+# v2: client stickers
+EVENTS += [(t, pop(0.24)) for t in [70.5] + [70.8 + i * 0.12 for i in range(6)] + [87.25, 44.75, 12.15, 147.6]]
+EVENTS += [(65.0, click(0.4)), (65.55, typing(4, 0.07, 0.16)), (131.7, cash(0.3)), (147.7, cash(0.26)), (87.8, crack(0.2))]
+EVENTS += [(2.75, whoosh(0.9, 150, 1500, 0.16)), (161.95, whoosh(0.9, 150, 1500, 0.16)), (135.95, magic(0.22))]
 
 
-# ---------------- music: playful lo-fi, 96 BPM ----------------
-BPM = 96
-BEAT = 60 / BPM
-BAR = 4 * BEAT
-CHORDS = [[53, 64, 67, 69, 72], [50, 64, 65, 69, 72], [46, 62, 65, 69, 70], [48, 64, 67, 70, 72]]  # Fmaj9 Dm9 Bbmaj7 C7sus
-
-
-def keys(freq, s):
-    t = t_axis(s)
-    sig = sum(a * np.sin(2 * np.pi * freq * h * t) * np.exp(-t * (1.6 + h)) for h, a in ((1, 1.0), (2, 0.3), (3, 0.08)))
-    return sig * (1 + 0.1 * np.sin(2 * np.pi * 5 * t)) * (1 - np.exp(-t * 300))
-
-
-def pluck(freq, s=0.5):
-    t = t_axis(s)
-    return (np.sin(2 * np.pi * freq * t) + 0.4 * np.sin(4 * np.pi * freq * t) * np.exp(-t * 12)) * np.exp(-t * 7) * (1 - np.exp(-t * 500))
-
-
-def kick():
+def buzz(g=0.16):
     t = t_axis(0.35)
-    f = 50 + 70 * np.exp(-t * 35)
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 10)
+    sq = np.sign(np.sin(2 * np.pi * 110 * t)) + 0.5 * np.sign(np.sin(2 * np.pi * 117 * t))
+    return band(sq, 80, 2500) * env(len(t), 0.005, 0.08) * g
 
 
-def snare():
-    t = t_axis(0.2)
-    return band(rng.standard_normal(len(t)), 1200, 7000) * np.exp(-t * 22) * 0.5 + np.sin(2 * np.pi * 190 * t) * np.exp(-t * 30) * 0.3
+EVENTS += [(66.4, buzz())]
 
 
-def hat():
-    t = t_axis(0.05)
-    return band(rng.standard_normal(len(t)), 7000, 12000) * np.exp(-t * 90)
+# ---------------- music: client's pick — demo 3 «spy swing», 124 BPM, full length ----------------
+sys.path.insert(0, __file__.rsplit("/", 1)[0])
+from music_demos import hat as d_hat, kick as d_kick, snap, stab, trumpet, upright  # noqa: E402
 
 
 def build_music(seconds):
+    bpm = 124
+    b = 60 / bpm
     n = int(seconds * SR)
     L = np.zeros(n)
     R = np.zeros(n)
 
-    def add(sig, s0, pan=0.5, g=1.0):
-        if s0 >= n:
+    def add(sig, t, pan=0.5, g=1.0):
+        i = int(t * SR)
+        if i >= n:
             return
-        seg = slice(s0, min(n, s0 + len(sig)))
+        seg = slice(i, min(n, i + len(sig)))
         p = sig[: seg.stop - seg.start] * g
         L[seg] += p * (1 - pan) * 2
         R[seg] += p * pan * 2
 
-    for b in range(int(seconds / BAR) + 2):
-        ch = CHORDS[b % 4]
-        s0 = int(b * BAR * SR)
-        for at, g in ((0.0, 0.08), (2.5, 0.055)):
-            for k, m in enumerate(ch[1:]):
-                add(keys(midi(m), 2.0), s0 + int((at * BEAT + k * 0.01) * SR), 0.35 + 0.1 * k, g)
-        root = midi(ch[0] - 12 if ch[0] > 47 else ch[0])
-        for at, mul, ln in ((0, 1, 1.4), (1.5, 1, 0.4), (2, 1.5, 0.9), (3.5, 2, 0.4)):
-            bt = t_axis(BEAT * ln)
-            add((np.sin(2 * np.pi * root * mul * bt) + 0.15 * np.sin(4 * np.pi * root * mul * bt)) * env(len(bt), 0.01, 0.12), s0 + int(at * BEAT * SR), 0.5, 0.17)
-        for at in (0, 2.5):
-            add(kick(), s0 + int(at * BEAT * SR), 0.5, 0.45)
-        for at in (1, 3):
-            add(snare(), s0 + int(at * BEAT * SR), 0.52, 0.32)
-        for i in range(8):
-            add(hat(), s0 + int(i * BEAT / 2 * SR), 0.65 if i % 2 else 0.35, 0.06 if i % 2 else 0.035)
-        if b % 2:
-            for i, m in enumerate((ch[4] + 12, ch[3] + 12, ch[2] + 12, ch[3] + 12)):
-                add(pluck(midi(m)), s0 + int((i * 0.5 + 0.5) * BEAT * SR), 0.6, 0.035)
+    walks = [[40, 43, 45, 46, 47, 46, 45, 43], [40, 47, 45, 43, 41, 43, 45, 46], [45, 48, 50, 51, 52, 51, 50, 48]]
+    licks = [
+        [(0, 64, 0.5), (0.66, 67, 0.3), (1, 70, 0.4), (1.66, 69, 0.3), (2, 67, 1.2), (3.5, 64, 0.4)],
+        [(0, 67, 0.3), (0.66, 70, 0.3), (1, 72, 0.6), (2, 70, 0.3), (2.66, 67, 0.3), (3, 64, 0.8)],
+        [(0.5, 76, 0.3), (1, 74, 0.3), (1.5, 72, 0.3), (2, 70, 0.9), (3.5, 67, 0.4)],
+    ]
+    bars = int(seconds / (4 * b)) + 1
+    for bar in range(bars):
+        t0 = bar * 4 * b
+        section = (bar // 8) % 3  # A / A' / B every 8 bars
+        walk = walks[2 if section == 2 else (bar // 4) % 2]
+        for beat in range(4):
+            add(upright(walk[(bar * 4 + beat) % 8], b * 0.95), t0 + beat * b, 0.48, 0.42)
+            if beat in (1, 3):
+                add(snap(), t0 + beat * b, 0.6, 0.3)
+            add(d_hat(), t0 + beat * b, 0.7, 0.05)
+            add(d_hat(), t0 + (beat + 0.66) * b, 0.7, 0.035)
+        add(d_kick(0.6), t0, 0.5, 0.3)
+        if bar % 2 == 0 and bar % 16 not in (14,):
+            for at, m, ln in licks[(bar // 2 + section) % 3]:
+                add(trumpet(m + (3 if section == 2 else 0), ln * b), t0 + at * b, 0.4, 0.24)
+        if bar % 2 == 1:
+            add(stab([64, 67, 70, 74], 0.22), t0 + 3.66 * b, 0.55, 0.15)
     mus = np.stack([L, R])
     for c in range(2):
-        mus[c] = band(mus[c], 30, 9000)
         wet = np.zeros_like(mus[c])
-        for d, g in ((0.047, 0.25), (0.089, 0.18), (0.141, 0.12)):
-            k = int((d + c * 0.008) * SR)
+        for d, g in ((0.043, 0.25), (0.077, 0.17), (0.121, 0.11)):
+            k = int((d + c * 0.007) * SR)
             wet[k:] += mus[c][:-k] * g
         mus[c] += wet
     return mus

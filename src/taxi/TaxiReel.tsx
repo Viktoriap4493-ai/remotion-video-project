@@ -21,7 +21,7 @@ const SCENES: Scene[] = [
   { from: 26.5, to: 31.25, back: Sc.TarotBack, front: Sc.TarotFront },
   { from: 33.3, to: 34.3, front: Sc.Seriously },
   { from: 34.3, to: 42.65, back: Sc.DateBack },
-  { from: 45.5, to: 46.7, front: Sc.NotSuchMen },
+  { from: 44.7, to: 46.7, front: Sc.NotSuchMen },
   { from: 46.7, to: 53.25, front: Sc.WhyYou },
   { from: 53.25, to: 59.6, back: Sc.VsBack },
   { from: 59.55, to: 63.55, front: Sc.Banners },
