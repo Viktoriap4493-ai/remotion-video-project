@@ -27,6 +27,8 @@ import * as Rf3 from "./rf3/Rf3SmasAd";
 import { DEMO_DURATION, LazerhallStyleDemo } from "../brands/lazerhall/demo/LazerhallStyleDemo";
 import { MyVideoBlackFriday } from "./myvideo/MyVideoBlackFriday";
 import * as MyVideoBF from "./myvideo/timeline";
+import { TaxiReel } from "./taxi/TaxiReel";
+import * as Taxi from "./taxi/timeline";
 
 const Drive4USAAd: React.FC = () => {
   return (
@@ -199,6 +201,19 @@ export const MyVideoBlackFridayComposition = () => {
       component={MyVideoBlackFriday}
       durationInFrames={MyVideoBF.DURATION_IN_FRAMES}
       fps={MyVideoBF.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
+
+export const TaxiReelComposition = () => {
+  return (
+    <RemotionComposition
+      id="TaxiReel"
+      component={TaxiReel}
+      durationInFrames={Taxi.DURATION_IN_FRAMES}
+      fps={Taxi.FPS}
       width={1080}
       height={1920}
     />

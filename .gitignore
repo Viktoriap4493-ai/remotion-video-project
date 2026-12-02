@@ -8,3 +8,6 @@ out
 
 # Python bytecode from scripts/
 __pycache__/
+
+# Large source video for the taxi Reels (regenerate from the Drive original, see brands/my-video/plan-taxi-reel.md)
+public/taxi/main.mp4

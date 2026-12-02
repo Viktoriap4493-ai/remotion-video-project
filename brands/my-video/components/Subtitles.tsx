@@ -8,6 +8,8 @@ import { WHITE } from "./tokens";
 export type SubLine = { text: string; at: number };
 // A group = 1–2 short lines (1–2 words each): they appear one after another on the left, then clear together.
 export type SubGroup = { lines: SubLine[]; until: number };
+// Where and in what colour the block sits at a given second (layouts change during a video).
+export type SubPlace = { left: number; top: number; color: string };
 
 const LEFT = 64;
 const TOP = 1110;
@@ -28,7 +30,7 @@ const Line: React.FC<{ line: SubLine; frame: number; fps: number }> = ({ line, f
     >
       {parts.map((part, i) =>
         part.startsWith("*") ? (
-          <span key={i} style={{ fontWeight: 800, fontSize: SIZE * 1.3 }}>
+          <span key={i} style={{ fontWeight: 800, fontSize: "1.3em" }}>
             {part.slice(1, -1)}
           </span>
         ) : (
@@ -40,24 +42,29 @@ const Line: React.FC<{ line: SubLine; frame: number; fps: number }> = ({ line, f
 };
 
 // Left-aligned, phrase-by-phrase subtitles: plain white Gilroy, no outline, no shadow, max two lines.
-export const Subtitles: React.FC<{ groups: SubGroup[] }> = ({ groups }) => {
+export const Subtitles: React.FC<{ groups: SubGroup[]; place?: (t: number) => SubPlace; size?: number }> = ({
+  groups,
+  place,
+  size = SIZE,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const g = groups.find((gr) => t >= gr.lines[0].at && t < gr.until);
   if (!g) return null;
   const out = interpolate(frame, [g.until * fps - 4, g.until * fps], [1, 0], clamp);
+  const pl = place ? place(g.lines[0].at) : { left: LEFT, top: TOP, color: WHITE };
   return (
     <div
       style={{
         position: "absolute",
-        left: LEFT,
-        top: TOP,
+        left: pl.left,
+        top: pl.top,
         fontFamily: GILROY,
         fontWeight: 500,
-        fontSize: SIZE,
+        fontSize: size,
         letterSpacing: "-0.05em", // −5 % tracking
-        color: WHITE,
+        color: pl.color,
         opacity: out,
         display: "flex",
         flexDirection: "column",

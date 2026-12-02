@@ -6,6 +6,7 @@ import {
   LazerhallComposition,
   LazerhallStyleDemoComposition,
   MyVideoBlackFridayComposition,
+  TaxiReelComposition,
   MyComposition,
   Rf3SmasComposition,
   RfLifting2Composition,
@@ -27,6 +28,7 @@ export const RemotionRoot: React.FC = () => {
       <Rf3SmasComposition />
       <LazerhallStyleDemoComposition />
       <MyVideoBlackFridayComposition />
+      <TaxiReelComposition />
     </>
   );
 };
