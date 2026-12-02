@@ -13,7 +13,7 @@ export const SUBS: SubGroup[] = [
 "at": 1.093
 }
 ],
-"until": 1.793
+"until": 1.75
 },
 {
 "lines": [
@@ -65,7 +65,7 @@ export const SUBS: SubGroup[] = [
 "at": 5.547
 }
 ],
-"until": 6.327
+"until": 6.25
 },
 {
 "lines": [
@@ -91,7 +91,7 @@ export const SUBS: SubGroup[] = [
 "at": 8.447
 }
 ],
-"until": 9.107
+"until": 9.0
 },
 {
 "lines": [
@@ -139,7 +139,7 @@ export const SUBS: SubGroup[] = [
 "at": 13.767
 }
 ],
-"until": 14.987
+"until": 14.9
 },
 {
 "lines": [
@@ -183,7 +183,7 @@ export const SUBS: SubGroup[] = [
 "at": 19.567
 }
 ],
-"until": 20.713
+"until": 20.487
 },
 {
 "lines": [
@@ -235,7 +235,7 @@ export const SUBS: SubGroup[] = [
 "at": 25.82
 }
 ],
-"until": 26.56
+"until": 26.5
 },
 {
 "lines": [
@@ -268,7 +268,12 @@ export const SUBS: SubGroup[] = [
 {
 "text": "цільова аудиторія,",
 "at": 30.22
+}
+],
+"until": 31.2
 },
+{
+"lines": [
 {
 "text": "бо схоже,",
 "at": 31.267
@@ -303,7 +308,12 @@ export const SUBS: SubGroup[] = [
 {
 "text": "Ви ж не",
 "at": 34.24
+}
+],
+"until": 34.3
 },
+{
+"lines": [
 {
 "text": "приходите на перше",
 "at": 34.48
@@ -392,7 +402,7 @@ export const SUBS: SubGroup[] = [
 "at": 41.96
 }
 ],
-"until": 42.72
+"until": 42.6
 },
 {
 "lines": [
@@ -440,7 +450,7 @@ export const SUBS: SubGroup[] = [
 "at": 45.92
 }
 ],
-"until": 46.733
+"until": 46.7
 },
 {
 "lines": [
@@ -523,7 +533,7 @@ export const SUBS: SubGroup[] = [
 "at": 52.567
 }
 ],
-"until": 53.287
+"until": 53.25
 },
 {
 "lines": [
@@ -598,7 +608,7 @@ export const SUBS: SubGroup[] = [
 "at": 59.1
 }
 ],
-"until": 59.58
+"until": 59.55
 },
 {
 "lines": [
@@ -646,7 +656,7 @@ export const SUBS: SubGroup[] = [
 "at": 63.2
 }
 ],
-"until": 63.64
+"until": 63.55
 },
 {
 "lines": [
@@ -707,7 +717,7 @@ export const SUBS: SubGroup[] = [
 "at": 67.84
 }
 ],
-"until": 68.333
+"until": 68.25
 },
 {
 "lines": [
@@ -792,7 +802,12 @@ export const SUBS: SubGroup[] = [
 {
 "text": "І знову починається",
 "at": 77.133
+}
+],
+"until": 77.5
 },
+{
+"lines": [
 {
 "text": "*класика*,",
 "at": 78.193
@@ -820,7 +835,7 @@ export const SUBS: SubGroup[] = [
 "at": 80.653
 }
 ],
-"until": 81.493
+"until": 80.85
 },
 {
 "lines": [
@@ -855,7 +870,7 @@ export const SUBS: SubGroup[] = [
 "at": 84.093
 }
 ],
-"until": 84.72
+"until": 84.593
 },
 {
 "lines": [
@@ -894,7 +909,7 @@ export const SUBS: SubGroup[] = [
 "at": 88.28
 }
 ],
-"until": 88.98
+"until": 88.95
 },
 {
 "lines": [
@@ -933,7 +948,7 @@ export const SUBS: SubGroup[] = [
 "at": 92.227
 }
 ],
-"until": 92.887
+"until": 92.85
 },
 {
 "lines": [
@@ -998,7 +1013,7 @@ export const SUBS: SubGroup[] = [
 "at": 98.647
 }
 ],
-"until": 99.447
+"until": 99.147
 },
 {
 "lines": [
@@ -1050,7 +1065,7 @@ export const SUBS: SubGroup[] = [
 "at": 103.047
 }
 ],
-"until": 103.853
+"until": 103.687
 },
 {
 "lines": [
@@ -1124,7 +1139,7 @@ export const SUBS: SubGroup[] = [
 "at": 109.953
 }
 ],
-"until": 110.413
+"until": 110.35
 },
 {
 "lines": [
@@ -1198,7 +1213,7 @@ export const SUBS: SubGroup[] = [
 "at": 116.653
 }
 ],
-"until": 116.933
+"until": 116.85
 },
 {
 "lines": [
@@ -1272,7 +1287,7 @@ export const SUBS: SubGroup[] = [
 "at": 123.273
 }
 ],
-"until": 123.767
+"until": 123.75
 },
 {
 "lines": [
@@ -1311,7 +1326,7 @@ export const SUBS: SubGroup[] = [
 "at": 127.367
 }
 ],
-"until": 127.767
+"until": 127.75
 },
 {
 "lines": [
@@ -1541,7 +1556,7 @@ export const SUBS: SubGroup[] = [
 "at": 149.767
 }
 ],
-"until": 150.727
+"until": 150.65
 },
 {
 "lines": [
@@ -1674,7 +1689,12 @@ export const SUBS: SubGroup[] = [
 {
 "text": "бізнес,",
 "at": 163.66
+}
+],
+"until": 164.05
 },
+{
+"lines": [
 {
 "text": "пишіть мені",
 "at": 164.08
@@ -1719,6 +1739,6 @@ export const SUBS: SubGroup[] = [
 "at": 168.4
 }
 ],
-"until": 169.32
+"until": 169.02
 }
 ];
