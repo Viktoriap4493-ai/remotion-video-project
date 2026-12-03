@@ -251,12 +251,20 @@ const BLACK_FRIDAY_OFFER: Offer = {
   note: "Абонемент на курс з 4 процедур",
 };
 
+// December version: -30% on the same four-session course, no Black Friday.
+const DECEMBER_OFFER: Offer = {
+  oldPrice: "12 000 грн",
+  amount: "8 400 грн",
+  unit: "4 процедури",
+  note: "Абонемент на курс з 4 процедур",
+};
+
 const BLACK_FRIDAY_IN = s(3.5);
 const DISCOUNT_SLAM = s(4.0);
 
 // Black Friday Sale badge with "-50%" in the free middle of the frame,
 // landing on two beats of the track once the price block is up.
-const BlackFridayMiddle: React.FC = () => {
+const BlackFridayMiddle: React.FC<{ discount: string; december?: boolean }> = ({ discount, december = false }) => {
   const frame = useCurrentFrame();
   const slam = interpolate(frame, [DISCOUNT_SLAM, DISCOUNT_SLAM + 6], [2.4, 1], {
     ...clamp,
@@ -264,11 +272,35 @@ const BlackFridayMiddle: React.FC = () => {
   });
   return (
     <>
-      <div style={{ position: "absolute", top: 700, width: "100%", display: "flex", justifyContent: "center" }}>
-        <div style={{ marginLeft: -50 }}>
-          <BlackFridayBadge start={BLACK_FRIDAY_IN} scale={0.8} />
+      {december ? (
+        // small caption in the badge's place, same fade-up as other small lines
+        <div
+          style={{
+            position: "absolute",
+            top: 820,
+            width: "100%",
+            textAlign: "center",
+            fontFamily: gilroy,
+            fontWeight: 500,
+            fontSize: 40,
+            color: "#fff",
+            textShadow,
+            opacity: interpolate(frame, [BLACK_FRIDAY_IN, BLACK_FRIDAY_IN + 9], [0, 1], clamp),
+            transform: `translateY(${interpolate(frame, [BLACK_FRIDAY_IN, BLACK_FRIDAY_IN + 9], [30, 0], {
+              ...clamp,
+              easing: Easing.out(Easing.cubic),
+            })}px)`,
+          }}
+        >
+          Спеціальна пропозиція у грудні
         </div>
-      </div>
+      ) : (
+        <div style={{ position: "absolute", top: 700, width: "100%", display: "flex", justifyContent: "center" }}>
+          <div style={{ marginLeft: -50 }}>
+            <BlackFridayBadge start={BLACK_FRIDAY_IN} scale={0.8} />
+          </div>
+        </div>
+      )}
       <div
         style={{
           position: "absolute",
@@ -293,7 +325,7 @@ const BlackFridayMiddle: React.FC = () => {
             color: "#fff",
           }}
         >
-          -50%
+          {discount}
         </div>
       </div>
     </>
@@ -480,7 +512,10 @@ const EndCard: React.FC = () => {
   );
 };
 
-export const LazerhallAd: React.FC<{ blackFriday?: boolean }> = ({ blackFriday = false }) => {
+export const LazerhallAd: React.FC<{ blackFriday?: boolean; december?: boolean }> = ({
+  blackFriday = false,
+  december = false,
+}) => {
   const frame = useCurrentFrame();
   const mainOpacity = interpolate(frame, [OUTRO.fadeOut, OUTRO.fadeOut + 10], [1, 0], clamp);
   const musicVolume = (f: number) =>
@@ -496,13 +531,14 @@ export const LazerhallAd: React.FC<{ blackFriday?: boolean }> = ({ blackFriday =
         <LightLeak />
         <Header blackFriday={blackFriday} />
         <Advantages blackFriday={blackFriday} />
-        {blackFriday ? <BlackFridayMiddle /> : null}
-        <PriceBlock offer={blackFriday ? BLACK_FRIDAY_OFFER : SINGLE_VISIT_OFFER} />
+        {blackFriday ? <BlackFridayMiddle discount="-50%" /> : null}
+        {december ? <BlackFridayMiddle discount="-30%" december /> : null}
+        <PriceBlock offer={blackFriday ? BLACK_FRIDAY_OFFER : december ? DECEMBER_OFFER : SINGLE_VISIT_OFFER} />
       </AbsoluteFill>
       <EndCard />
 
       <Audio src={staticFile("lazerhall/audio/music.m4a")} volume={musicVolume} />
-      {[...ADVANTAGES.map(({ at }) => at), ...(blackFriday ? [DISCOUNT_SLAM] : [])].map((at) => (
+      {[...ADVANTAGES.map(({ at }) => at), ...(blackFriday || december ? [DISCOUNT_SLAM] : [])].map((at) => (
         <Sequence key={at} from={at} durationInFrames={s(0.2)}>
           <Audio src={staticFile("lazerhall/audio/click.wav")} volume={0.9} />
         </Sequence>

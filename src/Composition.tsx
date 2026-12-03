@@ -189,3 +189,17 @@ export const LazerhallStyleDemoComposition = () => {
     />
   );
 };
+
+export const LazerhallDecemberComposition = () => {
+  return (
+    <RemotionComposition
+      id="LazerhallDecember"
+      component={LazerhallAd}
+      defaultProps={{ december: true }}
+      durationInFrames={Lazerhall.DURATION_IN_FRAMES}
+      fps={Lazerhall.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
