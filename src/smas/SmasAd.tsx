@@ -144,7 +144,7 @@ const BeforeAfter: React.FC = () => {
   );
 };
 
-const Title: React.FC = () => {
+const Title: React.FC<{ discount: string }> = ({ discount }) => {
   const frame = useCurrentFrame();
   const exit = interpolate(frame, [s(INTRO_END) - 2, s(INTRO_END) + 1], [1, 0], clamp);
   const titleIn = interpolate(frame, [s(1.4), s(1.4) + 8], [0, 1], clamp);
@@ -200,7 +200,7 @@ const Title: React.FC = () => {
           filter: `blur(${(1 - pctIn) * 12}px)`,
         }}
       >
-        -50%
+        {discount}
       </div>
     </>
   );
@@ -315,12 +315,39 @@ const Caption: React.FC<{ lines: Word[][]; length: number }> = ({ lines, length 
   );
 };
 
-export const SmasAd: React.FC = () => (
+// December version: small special-offer line where the sticker was, same
+// blur-in on the sticker's whoosh, leaving with the light leak.
+const DecemberLine: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = interpolate(frame, [s(1.4), s(1.4) + 8], [0, 1], clamp);
+  const exit = interpolate(frame, [s(INTRO_END) - 2, s(INTRO_END) + 1], [1, 0], clamp);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 1116,
+        width: "100%",
+        textAlign: "center",
+        fontFamily: gilroy,
+        fontWeight: 500,
+        fontSize: 42,
+        color: "#fff",
+        textShadow,
+        opacity: t * exit,
+        filter: `blur(${(1 - t) * 10}px)`,
+      }}
+    >
+      Спеціальна пропозиція у грудні
+    </div>
+  );
+};
+
+export const SmasAd: React.FC<{ december?: boolean }> = ({ december = false }) => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
     <Footage />
     <BeforeAfter />
-    <Title />
-    <Sticker />
+    <Title discount={december ? "-30%" : "-50%"} />
+    {december ? <DecemberLine /> : <Sticker />}
     {CAPTIONS.map((c) => (
       <Sequence key={c.from} from={s(c.from)} durationInFrames={s(c.to) - s(c.from)}>
         <Caption lines={c.lines} length={s(c.to) - s(c.from)} />

@@ -11,6 +11,7 @@ import {
   RfLifting2Composition,
   RfLiftingComposition,
   SmasComposition,
+  SmasDecemberComposition,
 } from "./Composition";
 
 export const RemotionRoot: React.FC = () => {
@@ -25,6 +26,7 @@ export const RemotionRoot: React.FC = () => {
       <RfLifting2Composition />
       <IplComposition />
       <SmasComposition />
+      <SmasDecemberComposition />
       <Rf3SmasComposition />
       <LazerhallStyleDemoComposition />
     </>

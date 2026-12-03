@@ -203,3 +203,17 @@ export const LazerhallDecemberComposition = () => {
     />
   );
 };
+
+export const SmasDecemberComposition = () => {
+  return (
+    <RemotionComposition
+      id="SmasDecember"
+      component={Smas.SmasAd}
+      defaultProps={{ december: true }}
+      durationInFrames={Smas.DURATION_IN_FRAMES}
+      fps={Smas.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
