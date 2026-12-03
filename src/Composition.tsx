@@ -25,6 +25,7 @@ import * as Ipl from "./ipl/IplAd";
 import * as Smas from "./smas/SmasAd";
 import * as Rf3 from "./rf3/Rf3SmasAd";
 import { DEMO_DURATION, LazerhallStyleDemo } from "../brands/lazerhall/demo/LazerhallStyleDemo";
+import { IPL_REEL_DURATION, IplReel } from "../brands/lazerhall/reels/IplReel";
 
 const Drive4USAAd: React.FC = () => {
   return (
@@ -212,6 +213,19 @@ export const SmasDecemberComposition = () => {
       defaultProps={{ december: true }}
       durationInFrames={Smas.DURATION_IN_FRAMES}
       fps={Smas.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
+
+export const LazerhallIplReelComposition = () => {
+  return (
+    <RemotionComposition
+      id="LazerhallIplReel"
+      component={IplReel}
+      durationInFrames={IPL_REEL_DURATION}
+      fps={30}
       width={1080}
       height={1920}
     />
