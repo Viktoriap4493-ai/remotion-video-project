@@ -11,6 +11,7 @@ import { EarningScene } from "./scenes/EarningScene";
 import { DispatchScene } from "./scenes/DispatchScene";
 import { PayScene } from "./scenes/PayScene";
 import { CtaScene } from "./scenes/CtaScene";
+import { AmericanBadge } from "./AmericanBadge";
 
 const Scene: React.FC<{ name: SceneName; children: React.ReactNode }> = ({ name, children }) => (
   <Sequence name={name} from={SCENES[name].from} durationInFrames={sceneLength(name)} premountFor={30}>
@@ -47,6 +48,9 @@ const DriverRecruitAd: React.FC = () => (
       <CtaScene />
     </Scene>
 
+    {/* Persistent «American and veteran owned» badge, hook → end card. */}
+    <AmericanBadge />
+
     {/* Hard cuts get a flash; the other joins whip in. */}
     {[SCENES.capacity.from, SCENES.pay.from].map((f) => (
       <Flash key={f} at={f} strength={0.55} />
@@ -59,6 +63,12 @@ const DriverRecruitAd: React.FC = () => (
   </AbsoluteFill>
 );
 
+// The badge alone on a transparent canvas, for compositing onto a finished render.
+const BadgeOnly: React.FC = () => <AmericanBadge />;
+
 export const DriverRecruitComposition: React.FC = () => (
-  <Composition id="DriverRecruitEN" component={DriverRecruitAd} durationInFrames={DURATION_IN_FRAMES} fps={FPS} width={1080} height={1920} />
+  <>
+    <Composition id="DriverRecruitEN" component={DriverRecruitAd} durationInFrames={DURATION_IN_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="DriverRecruitENBadge" component={BadgeOnly} durationInFrames={DURATION_IN_FRAMES} fps={FPS} width={1080} height={1920} />
+  </>
 );
