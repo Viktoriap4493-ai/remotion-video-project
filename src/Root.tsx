@@ -13,6 +13,7 @@ import {
   RfLifting2Composition,
   RfLiftingComposition,
   SmasComposition,
+  SmasCleanComposition,
   SmasDecemberComposition,
 } from "./Composition";
 
@@ -29,6 +30,7 @@ export const RemotionRoot: React.FC = () => {
       <IplComposition />
       <SmasComposition />
       <SmasDecemberComposition />
+      <SmasCleanComposition />
       <Rf3SmasComposition />
       <LazerhallStyleDemoComposition />
       <LazerhallIplReelComposition />

@@ -342,17 +342,23 @@ const DecemberLine: React.FC = () => {
   );
 };
 
-export const SmasAd: React.FC<{ december?: boolean }> = ({ december = false }) => (
+// `clean` keeps footage, before/after photos, light leaks and the soundtrack
+// but drops every text, discount, sticker and call to action.
+export const SmasAd: React.FC<{ december?: boolean; clean?: boolean }> = ({ december = false, clean = false }) => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
     <Footage />
     <BeforeAfter />
-    <Title discount={december ? "-30%" : "-50%"} />
-    {december ? <DecemberLine /> : <Sticker />}
-    {CAPTIONS.map((c) => (
-      <Sequence key={c.from} from={s(c.from)} durationInFrames={s(c.to) - s(c.from)}>
-        <Caption lines={c.lines} length={s(c.to) - s(c.from)} />
-      </Sequence>
-    ))}
+    {clean ? null : (
+      <>
+        <Title discount={december ? "-30%" : "-50%"} />
+        {december ? <DecemberLine /> : <Sticker />}
+        {CAPTIONS.map((c) => (
+          <Sequence key={c.from} from={s(c.from)} durationInFrames={s(c.to) - s(c.from)}>
+            <Caption lines={c.lines} length={s(c.to) - s(c.from)} />
+          </Sequence>
+        ))}
+      </>
+    )}
     <LightLeak at={INTRO_END} peak={0.95} />
     <LightLeak at={13.4} peak={0.45} />
     {/* Reference soundtrack: music together with its whooshes */}

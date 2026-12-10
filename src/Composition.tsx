@@ -242,3 +242,17 @@ export const ProcedureReelCompositions = () => {
     </>
   );
 };
+
+export const SmasCleanComposition = () => {
+  return (
+    <RemotionComposition
+      id="SmasClean"
+      component={Smas.SmasAd}
+      defaultProps={{ december: true, clean: true }}
+      durationInFrames={Smas.DURATION_IN_FRAMES}
+      fps={Smas.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
