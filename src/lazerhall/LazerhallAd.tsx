@@ -546,7 +546,8 @@ export const LazerhallAd: React.FC<{ blackFriday?: boolean; december?: boolean; 
       <EndCard />
 
       <Audio src={staticFile("lazerhall/audio/music.m4a")} volume={musicVolume} />
-      {[...ADVANTAGES.map(({ at }) => at), ...(blackFriday || december ? [DISCOUNT_SLAM] : [])].map((at) => (
+      {/* clicks belong to the text pop-ins, so the clean version has none */}
+      {(clean ? [] : [...ADVANTAGES.map(({ at }) => at), ...(blackFriday || december ? [DISCOUNT_SLAM] : [])]).map((at) => (
         <Sequence key={at} from={at} durationInFrames={s(0.2)}>
           <Audio src={staticFile("lazerhall/audio/click.wav")} volume={0.9} />
         </Sequence>
