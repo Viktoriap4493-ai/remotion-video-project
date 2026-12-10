@@ -505,15 +505,21 @@ const OfferBadge: React.FC = () => {
   );
 };
 
-export const RfLiftingAd: React.FC = () => (
+// `clean` keeps only the footage and the music: no text, plates, prices,
+// discount, sticker or offer badge.
+export const RfLiftingAd: React.FC<{ clean?: boolean }> = ({ clean = false }) => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
     <Footage />
-    <Header />
-    <Price />
-    <BenefitsBand />
-    <Discount />
-    <OfferBadge />
-    <BlackFridayPlate />
+    {clean ? null : (
+      <>
+        <Header />
+        <Price />
+        <BenefitsBand />
+        <Discount />
+        <OfferBadge />
+        <BlackFridayPlate />
+      </>
+    )}
     <Audio src={staticFile("rflifting/audio/music.m4a")} volume={0.89} />
   </AbsoluteFill>
 );

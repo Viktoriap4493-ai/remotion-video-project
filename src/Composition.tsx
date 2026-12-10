@@ -270,3 +270,17 @@ export const LazerhallDecemberCleanComposition = () => {
     />
   );
 };
+
+export const RfLiftingCleanComposition = () => {
+  return (
+    <RemotionComposition
+      id="RfLiftingClean"
+      component={RfLifting.RfLiftingAd}
+      defaultProps={{ clean: true }}
+      durationInFrames={RfLifting.DURATION_IN_FRAMES}
+      fps={RfLifting.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
