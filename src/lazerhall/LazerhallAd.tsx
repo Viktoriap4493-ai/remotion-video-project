@@ -512,9 +512,13 @@ const EndCard: React.FC = () => {
   );
 };
 
-export const LazerhallAd: React.FC<{ blackFriday?: boolean; december?: boolean }> = ({
+// `clean` keeps footage, the before/after wipe, light leaks, the end card
+// (logo + address) and the soundtrack, and drops every text, plate, price,
+// discount and call to action.
+export const LazerhallAd: React.FC<{ blackFriday?: boolean; december?: boolean; clean?: boolean }> = ({
   blackFriday = false,
   december = false,
+  clean = false,
 }) => {
   const frame = useCurrentFrame();
   const mainOpacity = interpolate(frame, [OUTRO.fadeOut, OUTRO.fadeOut + 10], [1, 0], clamp);
@@ -529,11 +533,15 @@ export const LazerhallAd: React.FC<{ blackFriday?: boolean; december?: boolean }
         </Sequence>
         <Footage />
         <LightLeak />
-        <Header blackFriday={blackFriday} />
-        <Advantages blackFriday={blackFriday} />
-        {blackFriday ? <BlackFridayMiddle discount="-50%" /> : null}
-        {december ? <BlackFridayMiddle discount="-30%" december /> : null}
-        <PriceBlock offer={blackFriday ? BLACK_FRIDAY_OFFER : december ? DECEMBER_OFFER : SINGLE_VISIT_OFFER} />
+        {clean ? null : (
+          <>
+            <Header blackFriday={blackFriday} />
+            <Advantages blackFriday={blackFriday} />
+            {blackFriday ? <BlackFridayMiddle discount="-50%" /> : null}
+            {december ? <BlackFridayMiddle discount="-30%" december /> : null}
+            <PriceBlock offer={blackFriday ? BLACK_FRIDAY_OFFER : december ? DECEMBER_OFFER : SINGLE_VISIT_OFFER} />
+          </>
+        )}
       </AbsoluteFill>
       <EndCard />
 

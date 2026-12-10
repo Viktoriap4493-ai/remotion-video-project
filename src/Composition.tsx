@@ -256,3 +256,17 @@ export const SmasCleanComposition = () => {
     />
   );
 };
+
+export const LazerhallDecemberCleanComposition = () => {
+  return (
+    <RemotionComposition
+      id="LazerhallDecemberClean"
+      component={LazerhallAd}
+      defaultProps={{ december: true, clean: true }}
+      durationInFrames={Lazerhall.DURATION_IN_FRAMES}
+      fps={Lazerhall.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
