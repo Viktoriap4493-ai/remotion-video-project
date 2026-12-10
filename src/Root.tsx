@@ -8,6 +8,7 @@ import {
   LazerhallIplReelComposition,
   LazerhallStyleDemoComposition,
   MyComposition,
+  ProcedureReelCompositions,
   Rf3SmasComposition,
   RfLifting2Composition,
   RfLiftingComposition,
@@ -31,6 +32,7 @@ export const RemotionRoot: React.FC = () => {
       <Rf3SmasComposition />
       <LazerhallStyleDemoComposition />
       <LazerhallIplReelComposition />
+      <ProcedureReelCompositions />
     </>
   );
 };

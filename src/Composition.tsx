@@ -26,6 +26,7 @@ import * as Smas from "./smas/SmasAd";
 import * as Rf3 from "./rf3/Rf3SmasAd";
 import { DEMO_DURATION, LazerhallStyleDemo } from "../brands/lazerhall/demo/LazerhallStyleDemo";
 import { IPL_REEL_DURATION, IplReel } from "../brands/lazerhall/reels/IplReel";
+import { IplTherapyReel, MicroneedlingRfReel, REELS, SmasLiftingReel } from "../brands/lazerhall/reels/procedureReels";
 
 const Drive4USAAd: React.FC = () => {
   return (
@@ -229,5 +230,15 @@ export const LazerhallIplReelComposition = () => {
       width={1080}
       height={1920}
     />
+  );
+};
+
+export const ProcedureReelCompositions = () => {
+  return (
+    <>
+      <RemotionComposition id="IplTherapy" component={IplTherapyReel} durationInFrames={REELS.ipl.duration} fps={30} width={1080} height={1920} />
+      <RemotionComposition id="MicroneedlingRf" component={MicroneedlingRfReel} durationInFrames={REELS.rf.duration} fps={30} width={1080} height={1920} />
+      <RemotionComposition id="SmasLifting" component={SmasLiftingReel} durationInFrames={REELS.smas.duration} fps={30} width={1080} height={1920} />
+    </>
   );
 };
