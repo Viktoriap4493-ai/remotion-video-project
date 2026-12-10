@@ -284,3 +284,17 @@ export const RfLiftingCleanComposition = () => {
     />
   );
 };
+
+export const Rf3SmasCleanComposition = () => {
+  return (
+    <RemotionComposition
+      id="Rf3SmasClean"
+      component={Rf3.Rf3SmasAd}
+      defaultProps={{ clean: true }}
+      durationInFrames={Rf3.DURATION_IN_FRAMES}
+      fps={Rf3.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};

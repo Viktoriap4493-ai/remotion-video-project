@@ -1,5 +1,13 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  Sequence,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
 import { Audio, Video } from "@remotion/media";
 import { gilroy } from "../lazerhall/fonts";
 
@@ -46,10 +54,14 @@ const RESULTS = [
 
 const CARD = { left: 280, top: 420, size: 520 };
 
-const Footage: React.FC = () => (
+const Footage: React.FC<{ shade: boolean }> = ({ shade }) => (
   <>
     {SHOTS.map((shot) => (
-      <Sequence key={`${shot.src}-${shot.from}`} from={s(shot.from)} durationInFrames={s(shot.to) - s(shot.from)}>
+      <Sequence
+        key={`${shot.src}-${shot.from}`}
+        from={s(shot.from)}
+        durationInFrames={s(shot.to) - s(shot.from)}
+      >
         <Video
           src={staticFile(`smas/video/${shot.src}.mp4`)}
           trimBefore={s(shot.sourceStart)}
@@ -60,22 +72,31 @@ const Footage: React.FC = () => (
       </Sequence>
     ))}
     {/* the original's dark top and bottom shading under the text */}
-    <AbsoluteFill
-      style={{
-        background:
-          "linear-gradient(180deg, rgba(8,8,16,0.85) 0%, rgba(8,8,16,0.55) 22%, rgba(8,8,16,0) 38%, rgba(8,8,16,0) 46%, rgba(8,8,16,0.55) 60%, rgba(8,8,16,0.88) 78%, rgba(8,8,16,0.92) 100%)",
-      }}
-    />
+    {shade ? (
+      <AbsoluteFill
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(8,8,16,0.85) 0%, rgba(8,8,16,0.55) 22%, rgba(8,8,16,0) 38%, rgba(8,8,16,0) 46%, rgba(8,8,16,0.55) 60%, rgba(8,8,16,0.88) 78%, rgba(8,8,16,0.92) 100%)",
+        }}
+      />
+    ) : null}
   </>
 );
 
-const ResultCard: React.FC<{ kind: "pair" | "single"; src?: string }> = ({ kind, src }) => {
+const ResultCard: React.FC<{ kind: "pair" | "single"; src?: string }> = ({
+  kind,
+  src,
+}) => {
   const frame = useCurrentFrame();
   const slide = interpolate(frame, [0, 6], [-(CARD.left + CARD.size), 0], {
     ...clamp,
     easing: Easing.out(Easing.cubic),
   });
-  const half: React.CSSProperties = { width: "50%", height: "100%", objectFit: "cover" };
+  const half: React.CSSProperties = {
+    width: "50%",
+    height: "100%",
+    objectFit: "cover",
+  };
   return (
     <div
       style={{
@@ -97,7 +118,10 @@ const ResultCard: React.FC<{ kind: "pair" | "single"; src?: string }> = ({ kind,
           <Img src={staticFile("smas/img/after.png")} style={half} />
         </div>
       ) : (
-        <Img src={staticFile(src!)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <Img
+          src={staticFile(src!)}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
       )}
       <div
         style={{
@@ -154,10 +178,13 @@ const Header: React.FC = () => (
         filter: "drop-shadow(0 3px 10px rgba(0,0,0,0.5))",
       }}
     >
-      <span style={{ fontStyle: "italic", fontWeight: 600, color: LIGHT_BLUE }}>SMAS-</span>
+      <span style={{ fontStyle: "italic", fontWeight: 600, color: LIGHT_BLUE }}>
+        SMAS-
+      </span>
       <span
         style={{
-          background: "linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #c9cbd3 100%)",
+          background:
+            "linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #c9cbd3 100%)",
           WebkitBackgroundClip: "text",
           backgroundClip: "text",
           color: "transparent",
@@ -188,13 +215,27 @@ const PricePill: React.FC = () => (
       whiteSpace: "nowrap",
     }}
   >
-    <span style={{ fontStyle: "italic", fontWeight: 600, fontSize: 33 }}>ОБЛИЧЧЯ ПОВНІСТЮ</span>
+    <span style={{ fontStyle: "italic", fontWeight: 600, fontSize: 33 }}>
+      ОБЛИЧЧЯ ПОВНІСТЮ
+    </span>
     <span style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-      <span style={{ fontWeight: 800, fontSize: 58, letterSpacing: "-0.01em" }}>7 500</span>
+      <span style={{ fontWeight: 800, fontSize: 58, letterSpacing: "-0.01em" }}>
+        7 500
+      </span>
       <span style={{ fontWeight: 800, fontSize: 34 }}>ГРН</span>
     </span>
-    <span style={{ position: "relative", display: "flex", alignItems: "baseline", gap: 6, color: "rgba(5,29,94,0.55)" }}>
-      <span style={{ fontWeight: 500, fontSize: 40, fontStyle: "italic" }}>15 000</span>
+    <span
+      style={{
+        position: "relative",
+        display: "flex",
+        alignItems: "baseline",
+        gap: 6,
+        color: "rgba(5,29,94,0.55)",
+      }}
+    >
+      <span style={{ fontWeight: 500, fontSize: 40, fontStyle: "italic" }}>
+        15 000
+      </span>
       <span style={{ fontWeight: 500, fontSize: 26 }}>ГРН</span>
       <span
         style={{
@@ -237,10 +278,42 @@ const DatePlate: React.FC = () => (
 );
 
 const BENEFITS = [
-  { icon: "icon-drop", cx: 89.5, cy: 926, w: 30, x: 125, y: 904, text: "Глибокий ліфтинг\nта ущільнення шкіри" },
-  { icon: "icon-waves", cx: 89.5, cy: 990, w: 25, x: 125, y: 970, text: "Стимуляція колагену\nбез операцій" },
-  { icon: "icon-loop", cx: 399.5, cy: 926, w: 26, x: 436, y: 904, text: "Чіткіший овал,\nрівніша текстура" },
-  { icon: "icon-check", cx: 399.5, cy: 992, w: 20, x: 436, y: 970, text: "Зменшення\nвидимості зморшок" },
+  {
+    icon: "icon-drop",
+    cx: 89.5,
+    cy: 926,
+    w: 30,
+    x: 125,
+    y: 904,
+    text: "Глибокий ліфтинг\nта ущільнення шкіри",
+  },
+  {
+    icon: "icon-waves",
+    cx: 89.5,
+    cy: 990,
+    w: 25,
+    x: 125,
+    y: 970,
+    text: "Стимуляція колагену\nбез операцій",
+  },
+  {
+    icon: "icon-loop",
+    cx: 399.5,
+    cy: 926,
+    w: 26,
+    x: 436,
+    y: 904,
+    text: "Чіткіший овал,\nрівніша текстура",
+  },
+  {
+    icon: "icon-check",
+    cx: 399.5,
+    cy: 992,
+    w: 20,
+    x: 436,
+    y: 970,
+    text: "Зменшення\nвидимості зморшок",
+  },
 ];
 
 const Benefits: React.FC = () => (
@@ -256,7 +329,8 @@ const Benefits: React.FC = () => (
             width: k(b.w),
             transform: "translate(-50%, -50%)",
             // icons are white masks tinted with the light accent blue
-            filter: "brightness(0) saturate(100%) invert(72%) sepia(29%) saturate(1095%) hue-rotate(194deg) brightness(99%) contrast(92%)",
+            filter:
+              "brightness(0) saturate(100%) invert(72%) sepia(29%) saturate(1095%) hue-rotate(194deg) brightness(99%) contrast(92%)",
           }}
         />
         <div
@@ -327,25 +401,44 @@ const CallToAction: React.FC = () => {
           top: low(1152) + Math.sin(frame / 8) * 3,
         }}
       >
-        <path d="M13 2 V32 M3 22 L13 32 L23 22" stroke={LIGHT_BLUE} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path
+          d="M13 2 V32 M3 22 L13 32 L23 22"
+          stroke={LIGHT_BLUE}
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+        />
       </svg>
     </>
   );
 };
 
-export const Rf3SmasAd: React.FC = () => (
+// `clean` keeps the footage, the before/after cards and the music only.
+export const Rf3SmasAd: React.FC<{ clean?: boolean }> = ({ clean = false }) => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
-    <Footage />
+    <Footage shade={!clean} />
     {RESULTS.map((r) => (
-      <Sequence key={r.from} from={s(r.from)} durationInFrames={s(r.to) - s(r.from)}>
-        <ResultCard kind={r.kind} src={r.kind === "single" ? r.src : undefined} />
+      <Sequence
+        key={r.from}
+        from={s(r.from)}
+        durationInFrames={s(r.to) - s(r.from)}
+      >
+        <ResultCard
+          kind={r.kind}
+          src={r.kind === "single" ? r.src : undefined}
+        />
       </Sequence>
     ))}
-    <Header />
-    <PricePill />
-    <DatePlate />
-    <Benefits />
-    <CallToAction />
+    {clean ? null : (
+      <>
+        <Header />
+        <PricePill />
+        <DatePlate />
+        <Benefits />
+        <CallToAction />
+      </>
+    )}
     <Audio src={staticFile("rf3/audio/music.m4a")} />
   </AbsoluteFill>
 );
