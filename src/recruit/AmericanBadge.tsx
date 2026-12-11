@@ -25,12 +25,12 @@ export const UsFlag: React.FC<{ w?: number }> = ({ w = 54 }) => (
   </svg>
 );
 
-export const AmericanBadge: React.FC = () => {
+export const AmericanBadge: React.FC<{ from?: number; to?: number }> = ({ from = BADGE_IN, to = BADGE_OUT }) => {
   const frame = useCurrentFrame();
-  if (frame < BADGE_IN || frame > BADGE_OUT + 8) return null;
-  const p = interpolate(frame, [BADGE_IN, BADGE_IN + 12], [0, 1], { ...CLAMP, easing: EASE_OUT });
-  const text = interpolate(frame, [BADGE_IN + 4, BADGE_IN + 16], [0, 1], { ...CLAMP, easing: EASE_OUT });
-  const out = interpolate(frame, [BADGE_OUT, BADGE_OUT + 8], [0, 1], { ...CLAMP, easing: EASE_IN });
+  if (frame < from || frame > to + 8) return null;
+  const p = interpolate(frame, [from, from + 12], [0, 1], { ...CLAMP, easing: EASE_OUT });
+  const text = interpolate(frame, [from + 4, from + 16], [0, 1], { ...CLAMP, easing: EASE_OUT });
+  const out = interpolate(frame, [to, to + 8], [0, 1], { ...CLAMP, easing: EASE_IN });
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       <div style={{ position: "absolute", top: 66, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: p * (1 - out), translate: `0 ${(1 - p) * -40 - out * 20}px` }}>

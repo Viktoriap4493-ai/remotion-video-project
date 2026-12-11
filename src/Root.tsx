@@ -5,6 +5,7 @@ import { LoadCombosRuComposition } from "./ru/LoadCombosRu";
 import { SetupStoryComposition } from "./v3/SetupStory";
 import { TrailerRentalUaComposition } from "./ua/TrailerRentalUa";
 import { DriverRecruitComposition } from "./recruit/DriverRecruit";
+import { TrailerRentalComposition } from "./rental/TrailerRental";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -15,6 +16,7 @@ export const RemotionRoot: React.FC = () => {
       <SetupStoryComposition />
       <TrailerRentalUaComposition />
       <DriverRecruitComposition />
+      <TrailerRentalComposition />
     </>
   );
 };
