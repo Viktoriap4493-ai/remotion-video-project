@@ -11,8 +11,10 @@ import { BenefitsScene } from "./scenes/BenefitsScene";
 import { UpfrontScene } from "./scenes/UpfrontScene";
 import { CtaScene } from "./scenes/CtaScene";
 
+// Scenes followed by a whip-in stay on screen under it for its 6 frames.
+const UNDER_WHIP: SceneName[] = ["hook", "rent", "upfront"];
 const Scene: React.FC<{ name: SceneName; children: React.ReactNode }> = ({ name, children }) => (
-  <Sequence name={name} from={SCENES[name].from} durationInFrames={sceneLength(name)} premountFor={30}>
+  <Sequence name={name} from={SCENES[name].from} durationInFrames={sceneLength(name) + (UNDER_WHIP.includes(name) ? 6 : 0)} premountFor={30}>
     {children}
   </Sequence>
 );
