@@ -49,7 +49,7 @@ const DECEMBER: Variant = {
   accent: BRAND_BLUE,
   price: "9 750",
   oldPrice: "19 500",
-  plate: "У ГРУДНІ",
+  plate: "ЛИШЕ У ГРУДНІ",
   plateBold: true,
   // dark brand blue sits on dark footage: a soft light halo keeps it legible
   glow: "drop-shadow(0 0 2px rgba(255,255,255,0.9)) drop-shadow(0 0 10px rgba(255,255,255,0.55))",
