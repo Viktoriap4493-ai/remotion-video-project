@@ -24,3 +24,16 @@
 - Збірка: рендер шару без відео (ProRes 4444 з альфою) і накладання ffmpeg на готовий ролик:
   `npx remotion render NecixsChristmasAd overlay.mov --codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png --muted --props='{"showVideo":false}'`
   `ffmpeg -i "Final Videos/NECIXS_Christmas_Reel.mp4" -i overlay.mov -filter_complex "[0:v][1:v]overlay=format=auto,format=yuv420p" -map 0:a -c:v libx264 -preset slow -crf 14 -c:a copy "Final Videos/NECIXS_Christmas_Ad.mp4"`
+
+## Reindeer Reel (`Final Videos/NECIXS_Reindeer_Reel.mp4`)
+
+Ніжний ролик без тексту для комплекту «Happy» з оленем (боді + фатинова спідничка).
+
+- 1080×1920, 30 fps, 19,6 с, H.264 CRF 14, AAC 256k.
+- Музика: «Christmas Is Coming» із запису екрана `assets/video/christmas_is_coming_music.mp4`, з 1,63 с (до цього грає інше відео), 10 тактів до кінця фрази, м'яке затухання 1,3 с.
+- Кадри: `reindeer_bodysuit.mp4`, `reindeer_tutu_skirt.mp4` (60 fps → сповільнення 0,5x без втрат) і фото `assets/images/reindeer_set.jpg` для крупних планів (Ken Burns).
+- Склейки на тактах і пів-тактах, плавні розчинення 0,3–0,5 с, легкі zoom-in/zoom-out; на вступі ритму — м'яке світлове розчинення.
+- Сніг: ~34 дрібні напівпрозорі сніжинки, повільно падають, щільніші по краях кадру, над одягом — прозоріші.
+- Без тексту, логотипів і кольорокорекції.
+
+Рендер: `python3 brands/necixs/reindeer_reel.py`; таймлайн — `SHOTS` у скрипті.
