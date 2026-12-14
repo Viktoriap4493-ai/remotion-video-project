@@ -34,6 +34,7 @@ type Variant = {
   price: string;
   oldPrice: string;
   plate: string;
+  plateBold: boolean;
   glow: string;
 };
 const BLACK_FRIDAY: Variant = {
@@ -41,6 +42,7 @@ const BLACK_FRIDAY: Variant = {
   price: "7 500",
   oldPrice: "15 000",
   plate: "BLACK FRIDAY SALE",
+  plateBold: false,
   glow: "none",
 };
 const DECEMBER: Variant = {
@@ -48,6 +50,7 @@ const DECEMBER: Variant = {
   price: "9 750",
   oldPrice: "19 500",
   plate: "У ГРУДНІ",
+  plateBold: true,
   // dark brand blue sits on dark footage: a soft light halo keeps it legible
   glow: "drop-shadow(0 0 2px rgba(255,255,255,0.9)) drop-shadow(0 0 10px rgba(255,255,255,0.55))",
 };
@@ -297,9 +300,11 @@ const DatePlate: React.FC<{ v: Variant }> = ({ v }) => (
       justifyContent: "center",
       alignItems: "center",
       fontFamily: gilroy,
-      fontStyle: "italic",
-      fontWeight: 600,
-      fontSize: 28,
+      // "У ГРУДНІ" is set in bold caps; the Black Friday plate keeps its italic
+      fontStyle: v.plateBold ? "normal" : "italic",
+      fontWeight: v.plateBold ? 800 : 600,
+      fontSize: v.plateBold ? 32 : 28,
+      letterSpacing: v.plateBold ? "0.04em" : undefined,
       color: "#fff",
       whiteSpace: "nowrap",
     }}
