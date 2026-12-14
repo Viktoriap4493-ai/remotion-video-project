@@ -42,24 +42,55 @@ const SHOTS = [
 type Word = { text: string; accent?: boolean };
 
 const w = (line: string): Word[] =>
-  line.split(" ").map((part) =>
-    part.startsWith("*") ? { text: part.slice(1).replace(/_/g, " "), accent: true } : { text: part.replace(/_/g, " ") },
-  );
+  line
+    .split(" ")
+    .map((part) =>
+      part.startsWith("*")
+        ? { text: part.slice(1).replace(/_/g, " "), accent: true }
+        : { text: part.replace(/_/g, " ") },
+    );
 
 // "*" marks a highlighted word, "_" keeps words inside one highlight.
 const CAPTIONS: { lines: Word[][]; from: number; to: number }[] = [
-  { lines: [w("Виразні *вилиці й рівний"), w("контур *підборіддя")], from: 4.45, to: 6.45 },
-  { lines: [w("Підтягнутий та чіткий"), w("*овал_обличчя")], from: 6.5, to: 8.45 },
-  { lines: [w("Свіжий, *відпочилий_вигляд без"), w("ефекту «перетягнутого» обличчя")], from: 8.5, to: 10.4 },
+  {
+    lines: [w("Виразні *вилиці й рівний"), w("контур *підборіддя")],
+    from: 4.45,
+    to: 6.45,
+  },
+  {
+    lines: [w("Підтягнутий та чіткий"), w("*овал_обличчя")],
+    from: 6.5,
+    to: 8.45,
+  },
+  {
+    lines: [
+      w("Свіжий, *відпочилий_вигляд без"),
+      w("ефекту «перетягнутого» обличчя"),
+    ],
+    from: 8.5,
+    to: 10.4,
+  },
   { lines: [w("Зменшення *зморшок і *провисань")], from: 10.45, to: 12.45 },
-  { lines: [w("Для запису, пиши"), w("*“SMAS” у дірект!")], from: 12.5, to: 14.67 },
+  {
+    lines: [w("Для запису, пиши"), w("*“SMAS” у дірект!")],
+    from: 12.5,
+    to: 14.67,
+  },
 ];
 
-const ShotLayer: React.FC<{ src: string; sourceStart: number; length: number }> = ({ src, sourceStart, length }) => {
+const ShotLayer: React.FC<{
+  src: string;
+  sourceStart: number;
+  length: number;
+}> = ({ src, sourceStart, length }) => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `scale(${interpolate(frame, [0, length], [1.04, 1.1])})` }}>
+      <AbsoluteFill
+        style={{
+          transform: `scale(${interpolate(frame, [0, length], [1.04, 1.1])})`,
+        }}
+      >
         <Video
           src={staticFile(`smas/video/${src}.mp4`)}
           trimBefore={s(sourceStart)}
@@ -81,14 +112,25 @@ const Footage: React.FC = () => {
       {SHOTS.map((shot) => {
         const length = s(shot.to) - s(shot.from);
         return (
-          <Sequence key={`${shot.src}-${shot.from}`} from={s(shot.from)} durationInFrames={length}>
-            <ShotLayer src={shot.src} sourceStart={shot.sourceStart} length={length} />
+          <Sequence
+            key={`${shot.src}-${shot.from}`}
+            from={s(shot.from)}
+            durationInFrames={length}
+          >
+            <ShotLayer
+              src={shot.src}
+              sourceStart={shot.sourceStart}
+              length={length}
+            />
           </Sequence>
         );
       })}
       <AbsoluteFill style={{ backgroundColor: "rgba(40,22,10,0.32)" }} />
       <AbsoluteFill
-        style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.4) 80%, rgba(0,0,0,0.45) 100%)" }}
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.4) 80%, rgba(0,0,0,0.45) 100%)",
+        }}
       />
       <AbsoluteFill style={{ backgroundColor: "#000", opacity: endDim }} />
     </>
@@ -98,7 +140,12 @@ const Footage: React.FC = () => {
 // Warm orange light leak flashing over a cut, as in the reference.
 const LightLeak: React.FC<{ at: number; peak: number }> = ({ at, peak }) => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [s(at) - 4, s(at), s(at) + 9], [0, peak, 0], clamp);
+  const opacity = interpolate(
+    frame,
+    [s(at) - 4, s(at), s(at) + 9],
+    [0, peak, 0],
+    clamp,
+  );
   return (
     <AbsoluteFill
       style={{
@@ -111,13 +158,27 @@ const LightLeak: React.FC<{ at: number; peak: number }> = ({ at, peak }) => {
   );
 };
 
-const PHOTO = { top: 97, width: 410, height: 832, beforeLeft: 86, afterLeft: 586 };
+const PHOTO = {
+  top: 97,
+  width: 410,
+  height: 832,
+  beforeLeft: 86,
+  afterLeft: 586,
+};
 
 const BeforeAfter: React.FC = () => {
   const frame = useCurrentFrame();
-  const exit = interpolate(frame, [s(INTRO_END) - 2, s(INTRO_END) + 1], [1, 0], clamp);
+  const exit = interpolate(
+    frame,
+    [s(INTRO_END) - 2, s(INTRO_END) + 1],
+    [1, 0],
+    clamp,
+  );
   const slide = (start: number, from: number) =>
-    interpolate(frame, [s(start), s(start) + 7], [from, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
+    interpolate(frame, [s(start), s(start) + 7], [from, 0], {
+      ...clamp,
+      easing: Easing.out(Easing.cubic),
+    });
   const photo = (src: string, left: number, start: number, from: number) =>
     frame < s(start) ? null : (
       <div
@@ -133,7 +194,10 @@ const BeforeAfter: React.FC = () => {
           boxShadow: "0 18px 40px rgba(0,0,0,0.35)",
         }}
       >
-        <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <Img
+          src={staticFile(src)}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
       </div>
     );
   return (
@@ -146,7 +210,12 @@ const BeforeAfter: React.FC = () => {
 
 const Title: React.FC<{ discount: string }> = ({ discount }) => {
   const frame = useCurrentFrame();
-  const exit = interpolate(frame, [s(INTRO_END) - 2, s(INTRO_END) + 1], [1, 0], clamp);
+  const exit = interpolate(
+    frame,
+    [s(INTRO_END) - 2, s(INTRO_END) + 1],
+    [1, 0],
+    clamp,
+  );
   const titleIn = interpolate(frame, [s(1.4), s(1.4) + 8], [0, 1], clamp);
   const pctIn = interpolate(frame, [s(1.55), s(1.55) + 8], [0, 1], clamp);
   return (
@@ -223,8 +292,15 @@ const Sticker: React.FC = () => {
   if (frame < tagStart || frame > exit + 2) {
     return null;
   }
-  const tagIn = spring({ frame: frame - tagStart, fps, config: { damping: 8, stiffness: 200, mass: 0.6 } });
-  const pillOpen = interpolate(frame, [pillStart, pillStart + 9], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const tagIn = spring({
+    frame: frame - tagStart,
+    fps,
+    config: { damping: 8, stiffness: 200, mass: 0.6 },
+  });
+  const pillOpen = interpolate(frame, [pillStart, pillStart + 9], [0, 1], {
+    ...clamp,
+    easing: Easing.out(Easing.cubic),
+  });
   const hidden = TAG_LEFT * (1 - pillOpen);
   const fade = interpolate(frame, [exit - 2, exit + 1], [1, 0], clamp);
   return (
@@ -269,7 +345,10 @@ const Sticker: React.FC = () => {
 
 // Words of a caption come in one after another through a blur, then the
 // whole caption fades out just before the next one.
-const Caption: React.FC<{ lines: Word[][]; length: number }> = ({ lines, length }) => {
+const Caption: React.FC<{ lines: Word[][]; length: number }> = ({
+  lines,
+  length,
+}) => {
   const frame = useCurrentFrame();
   const out = interpolate(frame, [length - 4, length], [1, 0], clamp);
   let index = 0;
@@ -320,7 +399,12 @@ const Caption: React.FC<{ lines: Word[][]; length: number }> = ({ lines, length 
 const DecemberLine: React.FC = () => {
   const frame = useCurrentFrame();
   const t = interpolate(frame, [s(1.4), s(1.4) + 8], [0, 1], clamp);
-  const exit = interpolate(frame, [s(INTRO_END) - 2, s(INTRO_END) + 1], [1, 0], clamp);
+  const exit = interpolate(
+    frame,
+    [s(INTRO_END) - 2, s(INTRO_END) + 1],
+    [1, 0],
+    clamp,
+  );
   return (
     <div
       style={{
@@ -344,16 +428,24 @@ const DecemberLine: React.FC = () => {
 
 // `clean` keeps footage, before/after photos, light leaks and the soundtrack
 // but drops every text, discount, sticker and call to action.
-export const SmasAd: React.FC<{ december?: boolean; clean?: boolean }> = ({ december = false, clean = false }) => (
+export const SmasAd: React.FC<{
+  december?: boolean;
+  decemberDiscount?: string;
+  clean?: boolean;
+}> = ({ december = false, decemberDiscount = "-30%", clean = false }) => (
   <AbsoluteFill style={{ backgroundColor: "#000" }}>
     <Footage />
     <BeforeAfter />
     {clean ? null : (
       <>
-        <Title discount={december ? "-30%" : "-50%"} />
+        <Title discount={december ? decemberDiscount : "-50%"} />
         {december ? <DecemberLine /> : <Sticker />}
         {CAPTIONS.map((c) => (
-          <Sequence key={c.from} from={s(c.from)} durationInFrames={s(c.to) - s(c.from)}>
+          <Sequence
+            key={c.from}
+            from={s(c.from)}
+            durationInFrames={s(c.to) - s(c.from)}
+          >
             <Caption lines={c.lines} length={s(c.to) - s(c.from)} />
           </Sequence>
         ))}

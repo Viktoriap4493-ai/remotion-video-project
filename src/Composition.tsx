@@ -379,3 +379,17 @@ export const Rf3SmasDecemberComposition = () => {
     />
   );
 };
+
+export const SmasDecember50Composition = () => {
+  return (
+    <RemotionComposition
+      id="SmasDecember50"
+      component={Smas.SmasAd}
+      defaultProps={{ december: true, decemberDiscount: "-50%" }}
+      durationInFrames={Smas.DURATION_IN_FRAMES}
+      fps={Smas.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
