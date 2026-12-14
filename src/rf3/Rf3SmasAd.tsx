@@ -27,6 +27,30 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const BRAND_BLUE = "#051D5E";
 // The original's light violet accent, moved to blue at the same lightness.
 const LIGHT_BLUE = "#93AEF0";
+
+// December version: brand-blue accents, new prices, "У ГРУДНІ" plate.
+type Variant = {
+  accent: string;
+  price: string;
+  oldPrice: string;
+  plate: string;
+  glow: string;
+};
+const BLACK_FRIDAY: Variant = {
+  accent: LIGHT_BLUE,
+  price: "7 500",
+  oldPrice: "15 000",
+  plate: "BLACK FRIDAY SALE",
+  glow: "none",
+};
+const DECEMBER: Variant = {
+  accent: BRAND_BLUE,
+  price: "9 750",
+  oldPrice: "19 500",
+  plate: "У ГРУДНІ",
+  // dark brand blue sits on dark footage: a soft light halo keeps it legible
+  glow: "drop-shadow(0 0 2px rgba(255,255,255,0.9)) drop-shadow(0 0 10px rgba(255,255,255,0.55))",
+};
 const textShadow = "0 2px 10px rgba(0,0,0,0.45)";
 
 // How far the whole info block sits above its original position.
@@ -145,7 +169,7 @@ const ResultCard: React.FC<{ kind: "pair" | "single"; src?: string }> = ({
   );
 };
 
-const Header: React.FC = () => (
+const Header: React.FC<{ v: Variant }> = ({ v }) => (
   <>
     <div
       style={{
@@ -178,7 +202,14 @@ const Header: React.FC = () => (
         filter: "drop-shadow(0 3px 10px rgba(0,0,0,0.5))",
       }}
     >
-      <span style={{ fontStyle: "italic", fontWeight: 600, color: LIGHT_BLUE }}>
+      <span
+        style={{
+          fontStyle: "italic",
+          fontWeight: 600,
+          color: v.accent,
+          filter: v.glow,
+        }}
+      >
         SMAS-
       </span>
       <span
@@ -196,7 +227,7 @@ const Header: React.FC = () => (
   </>
 );
 
-const PricePill: React.FC = () => (
+const PricePill: React.FC<{ v: Variant }> = ({ v }) => (
   <div
     style={{
       position: "absolute",
@@ -220,7 +251,7 @@ const PricePill: React.FC = () => (
     </span>
     <span style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
       <span style={{ fontWeight: 800, fontSize: 58, letterSpacing: "-0.01em" }}>
-        7 500
+        {v.price}
       </span>
       <span style={{ fontWeight: 800, fontSize: 34 }}>ГРН</span>
     </span>
@@ -234,7 +265,7 @@ const PricePill: React.FC = () => (
       }}
     >
       <span style={{ fontWeight: 500, fontSize: 40, fontStyle: "italic" }}>
-        15 000
+        {v.oldPrice}
       </span>
       <span style={{ fontWeight: 500, fontSize: 26 }}>ГРН</span>
       <span
@@ -252,7 +283,7 @@ const PricePill: React.FC = () => (
   </div>
 );
 
-const DatePlate: React.FC = () => (
+const DatePlate: React.FC<{ v: Variant }> = ({ v }) => (
   <div
     style={{
       position: "absolute",
@@ -273,9 +304,17 @@ const DatePlate: React.FC = () => (
       whiteSpace: "nowrap",
     }}
   >
-    BLACK FRIDAY SALE
+    {v.plate}
   </div>
 );
+
+// height / width of each icon mask
+const ICON_ASPECT: Record<string, number> = {
+  "icon-drop": 84 / 90,
+  "icon-waves": 63 / 75,
+  "icon-loop": 75 / 78,
+  "icon-check": 45 / 60,
+};
 
 const BENEFITS = [
   {
@@ -316,21 +355,25 @@ const BENEFITS = [
   },
 ];
 
-const Benefits: React.FC = () => (
+const Benefits: React.FC<{ v: Variant }> = ({ v }) => (
   <>
     {BENEFITS.map((b) => (
       <React.Fragment key={b.icon}>
-        <Img
-          src={staticFile(`rf3/img/${b.icon}.png`)}
+        {/* icons are white masks filled with the accent colour */}
+        <div
           style={{
             position: "absolute",
             left: k(b.cx),
             top: low(b.cy),
             width: k(b.w),
+            height: k(b.w) * ICON_ASPECT[b.icon],
             transform: "translate(-50%, -50%)",
-            // icons are white masks tinted with the light accent blue
-            filter:
-              "brightness(0) saturate(100%) invert(72%) sepia(29%) saturate(1095%) hue-rotate(194deg) brightness(99%) contrast(92%)",
+            backgroundColor: v.accent,
+            filter: v.glow,
+            WebkitMaskImage: `url(${staticFile(`rf3/img/${b.icon}.png`)})`,
+            maskImage: `url(${staticFile(`rf3/img/${b.icon}.png`)})`,
+            WebkitMaskSize: "100% 100%",
+            maskSize: "100% 100%",
           }}
         />
         <div
@@ -354,7 +397,7 @@ const Benefits: React.FC = () => (
   </>
 );
 
-const CallToAction: React.FC = () => {
+const CallToAction: React.FC<{ v: Variant }> = ({ v }) => {
   const frame = useCurrentFrame();
   return (
     <>
@@ -386,7 +429,8 @@ const CallToAction: React.FC = () => {
           fontFamily: gilroy,
           fontWeight: 500,
           fontSize: 34,
-          color: LIGHT_BLUE,
+          color: v.accent,
+          filter: v.glow,
         }}
       >
         запишіться на процедуру вже зараз
@@ -396,6 +440,7 @@ const CallToAction: React.FC = () => {
         height="36"
         viewBox="0 0 26 36"
         style={{
+          filter: v.glow,
           position: "absolute",
           left: 540 - 13,
           top: low(1152) + Math.sin(frame / 8) * 3,
@@ -403,7 +448,7 @@ const CallToAction: React.FC = () => {
       >
         <path
           d="M13 2 V32 M3 22 L13 32 L23 22"
-          stroke={LIGHT_BLUE}
+          stroke={v.accent}
           strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -415,30 +460,36 @@ const CallToAction: React.FC = () => {
 };
 
 // `clean` keeps the footage, the before/after cards and the music only.
-export const Rf3SmasAd: React.FC<{ clean?: boolean }> = ({ clean = false }) => (
-  <AbsoluteFill style={{ backgroundColor: "#000" }}>
-    <Footage shade={!clean} />
-    {RESULTS.map((r) => (
-      <Sequence
-        key={r.from}
-        from={s(r.from)}
-        durationInFrames={s(r.to) - s(r.from)}
-      >
-        <ResultCard
-          kind={r.kind}
-          src={r.kind === "single" ? r.src : undefined}
-        />
-      </Sequence>
-    ))}
-    {clean ? null : (
-      <>
-        <Header />
-        <PricePill />
-        <DatePlate />
-        <Benefits />
-        <CallToAction />
-      </>
-    )}
-    <Audio src={staticFile("rf3/audio/music.m4a")} />
-  </AbsoluteFill>
-);
+export const Rf3SmasAd: React.FC<{ clean?: boolean; december?: boolean }> = ({
+  clean = false,
+  december = false,
+}) => {
+  const v = december ? DECEMBER : BLACK_FRIDAY;
+  return (
+    <AbsoluteFill style={{ backgroundColor: "#000" }}>
+      <Footage shade={!clean} />
+      {RESULTS.map((r) => (
+        <Sequence
+          key={r.from}
+          from={s(r.from)}
+          durationInFrames={s(r.to) - s(r.from)}
+        >
+          <ResultCard
+            kind={r.kind}
+            src={r.kind === "single" ? r.src : undefined}
+          />
+        </Sequence>
+      ))}
+      {clean ? null : (
+        <>
+          <Header v={v} />
+          <PricePill v={v} />
+          <DatePlate v={v} />
+          <Benefits v={v} />
+          <CallToAction v={v} />
+        </>
+      )}
+      <Audio src={staticFile("rf3/audio/music.m4a")} />
+    </AbsoluteFill>
+  );
+};

@@ -365,3 +365,17 @@ export const LazerhallDecemberHalfComposition = () => {
     />
   );
 };
+
+export const Rf3SmasDecemberComposition = () => {
+  return (
+    <RemotionComposition
+      id="Rf3SmasDecember"
+      component={Rf3.Rf3SmasAd}
+      defaultProps={{ december: true }}
+      durationInFrames={Rf3.DURATION_IN_FRAMES}
+      fps={Rf3.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
