@@ -29,6 +29,7 @@ import {
   LazerhallStyleDemo,
 } from "../brands/lazerhall/demo/LazerhallStyleDemo";
 import { IPL_REEL_DURATION, IplReel } from "../brands/lazerhall/reels/IplReel";
+import { CHRISTMAS_AD_DURATION, ChristmasAd } from "../brands/necixs/reels/ChristmasAd";
 import {
   IplTherapyReel,
   MicroneedlingRfReel,
@@ -390,6 +391,20 @@ export const SmasDecember50Composition = () => {
       fps={Smas.FPS}
       width={1080}
       height={1920}
+    />
+  );
+};
+
+export const NecixsChristmasAdComposition = () => {
+  return (
+    <RemotionComposition
+      id="NecixsChristmasAd"
+      component={ChristmasAd}
+      durationInFrames={CHRISTMAS_AD_DURATION}
+      fps={30}
+      width={1080}
+      height={1920}
+      defaultProps={{ showVideo: true }}
     />
   );
 };
