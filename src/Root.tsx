@@ -6,6 +6,7 @@ import {
   LazerhallComposition,
   LazerhallDecemberCleanComposition,
   LazerhallDecemberComposition,
+  LazerhallDecemberHalfComposition,
   LazerhallIplReelComposition,
   LazerhallStyleDemoComposition,
   MyComposition,
@@ -27,6 +28,7 @@ export const RemotionRoot: React.FC = () => {
       <LazerhallComposition />
       <LazerhallBlackFridayComposition />
       <LazerhallDecemberComposition />
+      <LazerhallDecemberHalfComposition />
       <LazerhallDecemberCleanComposition />
       <BlackFridayComposition />
       <RfLiftingComposition />

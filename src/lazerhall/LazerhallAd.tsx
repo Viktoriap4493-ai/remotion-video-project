@@ -105,7 +105,10 @@ const Pin: React.FC<{ size: number }> = ({ size }) => (
   </svg>
 );
 
-const Asterisk: React.FC<{ size: number; color: string }> = ({ size, color }) => (
+const Asterisk: React.FC<{ size: number; color: string }> = ({
+  size,
+  color,
+}) => (
   <svg width={size} height={size} viewBox="0 0 24 24" style={{ flexShrink: 0 }}>
     {[0, 45, 90, 135].map((a) => (
       <rect
@@ -124,7 +127,8 @@ const Asterisk: React.FC<{ size: number; color: string }> = ({ size, color }) =>
 
 // Black Friday (IPL) version replaces the procedure title and the first advantage.
 const BLACK_FRIDAY_TITLE = "IPL-ФОТОТЕРАПІЯ ДЛЯ ПОКРАЩЕННЯ ТОНУСУ ШКІРИ";
-const BLACK_FRIDAY_FIRST_ADVANTAGE = "СУЧАСНА ТЕХНОЛОГІЯ ФОТООМОЛОДЖЕННЯ\nДЛЯ СЯЙВА ТА РІВНОГО ТОНУ ШКІРИ";
+const BLACK_FRIDAY_FIRST_ADVANTAGE =
+  "СУЧАСНА ТЕХНОЛОГІЯ ФОТООМОЛОДЖЕННЯ\nДЛЯ СЯЙВА ТА РІВНОГО ТОНУ ШКІРИ";
 
 const Header: React.FC<{ blackFriday: boolean }> = ({ blackFriday }) => (
   <>
@@ -189,7 +193,8 @@ const Advantages: React.FC<{ blackFriday: boolean }> = ({ blackFriday }) => {
   return (
     <>
       {ADVANTAGES.map(({ text: original, at }, i) => {
-        const text = blackFriday && i === 0 ? BLACK_FRIDAY_FIRST_ADVANTAGE : original;
+        const text =
+          blackFriday && i === 0 ? BLACK_FRIDAY_FIRST_ADVANTAGE : original;
         const next = ADVANTAGES[i + 1]?.at;
         const enter = interpolate(frame, [at, at + SWAP_FRAMES], [1080, 0], {
           ...clamp,
@@ -226,7 +231,15 @@ const Advantages: React.FC<{ blackFriday: boolean }> = ({ blackFriday }) => {
             }}
           >
             <Pin size={44} />
-            <span style={{ whiteSpace: "pre-line", textAlign: "center", lineHeight: 1.2 }}>{text}</span>
+            <span
+              style={{
+                whiteSpace: "pre-line",
+                textAlign: "center",
+                lineHeight: 1.2,
+              }}
+            >
+              {text}
+            </span>
           </div>
         );
       })}
@@ -259,17 +272,33 @@ const DECEMBER_OFFER: Offer = {
   note: "Абонемент на курс з 4 процедур",
 };
 
+// December -50% version: same course at half price.
+const DECEMBER_HALF_OFFER: Offer = { ...DECEMBER_OFFER, amount: "6 000 грн" };
+
 const BLACK_FRIDAY_IN = s(3.5);
 const DISCOUNT_SLAM = s(4.0);
 
 // Black Friday Sale badge with "-50%" in the free middle of the frame,
 // landing on two beats of the track once the price block is up.
-const BlackFridayMiddle: React.FC<{ discount: string; december?: boolean }> = ({ discount, december = false }) => {
+const BlackFridayMiddle: React.FC<{
+  discount: string;
+  december?: boolean;
+  line?: string;
+}> = ({
+  discount,
+  december = false,
+  line = "Спеціальна пропозиція у грудні",
+}) => {
   const frame = useCurrentFrame();
-  const slam = interpolate(frame, [DISCOUNT_SLAM, DISCOUNT_SLAM + 6], [2.4, 1], {
-    ...clamp,
-    easing: Easing.out(Easing.back(2)),
-  });
+  const slam = interpolate(
+    frame,
+    [DISCOUNT_SLAM, DISCOUNT_SLAM + 6],
+    [2.4, 1],
+    {
+      ...clamp,
+      easing: Easing.out(Easing.back(2)),
+    },
+  );
   return (
     <>
       {december ? (
@@ -285,17 +314,35 @@ const BlackFridayMiddle: React.FC<{ discount: string; december?: boolean }> = ({
             fontSize: 40,
             color: "#fff",
             textShadow,
-            opacity: interpolate(frame, [BLACK_FRIDAY_IN, BLACK_FRIDAY_IN + 9], [0, 1], clamp),
-            transform: `translateY(${interpolate(frame, [BLACK_FRIDAY_IN, BLACK_FRIDAY_IN + 9], [30, 0], {
-              ...clamp,
-              easing: Easing.out(Easing.cubic),
-            })}px)`,
+            opacity: interpolate(
+              frame,
+              [BLACK_FRIDAY_IN, BLACK_FRIDAY_IN + 9],
+              [0, 1],
+              clamp,
+            ),
+            transform: `translateY(${interpolate(
+              frame,
+              [BLACK_FRIDAY_IN, BLACK_FRIDAY_IN + 9],
+              [30, 0],
+              {
+                ...clamp,
+                easing: Easing.out(Easing.cubic),
+              },
+            )}px)`,
           }}
         >
-          Спеціальна пропозиція у грудні
+          {line}
         </div>
       ) : (
-        <div style={{ position: "absolute", top: 700, width: "100%", display: "flex", justifyContent: "center" }}>
+        <div
+          style={{
+            position: "absolute",
+            top: 700,
+            width: "100%",
+            display: "flex",
+            justifyContent: "center",
+          }}
+        >
           <div style={{ marginLeft: -50 }}>
             <BlackFridayBadge start={BLACK_FRIDAY_IN} scale={0.8} />
           </div>
@@ -308,7 +355,12 @@ const BlackFridayMiddle: React.FC<{ discount: string; december?: boolean }> = ({
           width: "100%",
           display: "flex",
           justifyContent: "center",
-          opacity: interpolate(frame, [DISCOUNT_SLAM, DISCOUNT_SLAM + 2], [0, 1], clamp),
+          opacity: interpolate(
+            frame,
+            [DISCOUNT_SLAM, DISCOUNT_SLAM + 2],
+            [0, 1],
+            clamp,
+          ),
         }}
       >
         <div
@@ -338,17 +390,42 @@ const PriceBlock: React.FC<{ offer: Offer }> = ({ offer }) => {
     opacity: interpolate(frame, [start, start + length], [0, 1], clamp),
     filter: `blur(${interpolate(frame, [start, start + length], [10, 0], clamp)}px)`,
   });
-  const pillScale = interpolate(frame, [PRICE.pillIn, PRICE.pillIn + 5], [0.7, 1], {
-    ...clamp,
-    easing: Easing.out(Easing.back(1.4)),
-  });
-  const pillOpacity = interpolate(frame, [PRICE.pillIn, PRICE.pillIn + 3], [0, 1], clamp);
-  const textShift = interpolate(frame, [PRICE.textIn, PRICE.textIn + 8], [-120, 0], {
-    ...clamp,
-    easing: Easing.out(Easing.cubic),
-  });
-  const textBlur = interpolate(frame, [PRICE.textIn, PRICE.textIn + 8], [14, 0], clamp);
-  const textOpacity = interpolate(frame, [PRICE.textIn, PRICE.textIn + 4], [0, 1], clamp);
+  const pillScale = interpolate(
+    frame,
+    [PRICE.pillIn, PRICE.pillIn + 5],
+    [0.7, 1],
+    {
+      ...clamp,
+      easing: Easing.out(Easing.back(1.4)),
+    },
+  );
+  const pillOpacity = interpolate(
+    frame,
+    [PRICE.pillIn, PRICE.pillIn + 3],
+    [0, 1],
+    clamp,
+  );
+  const textShift = interpolate(
+    frame,
+    [PRICE.textIn, PRICE.textIn + 8],
+    [-120, 0],
+    {
+      ...clamp,
+      easing: Easing.out(Easing.cubic),
+    },
+  );
+  const textBlur = interpolate(
+    frame,
+    [PRICE.textIn, PRICE.textIn + 8],
+    [14, 0],
+    clamp,
+  );
+  const textOpacity = interpolate(
+    frame,
+    [PRICE.textIn, PRICE.textIn + 4],
+    [0, 1],
+    clamp,
+  );
 
   return (
     <>
@@ -476,7 +553,12 @@ const PriceBlock: React.FC<{ offer: Offer }> = ({ offer }) => {
 
 const EndCard: React.FC = () => {
   const frame = useCurrentFrame();
-  const opacity = interpolate(frame, [OUTRO.cardIn, OUTRO.cardIn + 10], [0, 1], clamp);
+  const opacity = interpolate(
+    frame,
+    [OUTRO.cardIn, OUTRO.cardIn + 10],
+    [0, 1],
+    clamp,
+  );
   return (
     <AbsoluteFill style={{ opacity }}>
       <Img
@@ -515,13 +597,24 @@ const EndCard: React.FC = () => {
 // `clean` keeps footage, the before/after wipe, light leaks, the end card
 // (logo + address) and the soundtrack, and drops every text, plate, price,
 // discount and call to action.
-export const LazerhallAd: React.FC<{ blackFriday?: boolean; december?: boolean; clean?: boolean }> = ({
+export const LazerhallAd: React.FC<{
+  blackFriday?: boolean;
+  december?: boolean;
+  decemberHalf?: boolean;
+  clean?: boolean;
+}> = ({
   blackFriday = false,
   december = false,
+  decemberHalf = false,
   clean = false,
 }) => {
   const frame = useCurrentFrame();
-  const mainOpacity = interpolate(frame, [OUTRO.fadeOut, OUTRO.fadeOut + 10], [1, 0], clamp);
+  const mainOpacity = interpolate(
+    frame,
+    [OUTRO.fadeOut, OUTRO.fadeOut + 10],
+    [1, 0],
+    clamp,
+  );
   const musicVolume = (f: number) =>
     interpolate(f, [s(20.9) - 6, s(20.9)], [1, 0], clamp);
 
@@ -538,16 +631,45 @@ export const LazerhallAd: React.FC<{ blackFriday?: boolean; december?: boolean; 
             <Header blackFriday={blackFriday} />
             <Advantages blackFriday={blackFriday} />
             {blackFriday ? <BlackFridayMiddle discount="-50%" /> : null}
-            {december ? <BlackFridayMiddle discount="-30%" december /> : null}
-            <PriceBlock offer={blackFriday ? BLACK_FRIDAY_OFFER : december ? DECEMBER_OFFER : SINGLE_VISIT_OFFER} />
+            {december ? (
+              decemberHalf ? (
+                <BlackFridayMiddle
+                  discount="-50%"
+                  december
+                  line="Спеціальна ціна у грудні"
+                />
+              ) : (
+                <BlackFridayMiddle discount="-30%" december />
+              )
+            ) : null}
+            <PriceBlock
+              offer={
+                blackFriday
+                  ? BLACK_FRIDAY_OFFER
+                  : december
+                    ? decemberHalf
+                      ? DECEMBER_HALF_OFFER
+                      : DECEMBER_OFFER
+                    : SINGLE_VISIT_OFFER
+              }
+            />
           </>
         )}
       </AbsoluteFill>
       <EndCard />
 
-      <Audio src={staticFile("lazerhall/audio/music.m4a")} volume={musicVolume} />
+      <Audio
+        src={staticFile("lazerhall/audio/music.m4a")}
+        volume={musicVolume}
+      />
       {/* clicks belong to the text pop-ins, so the clean version has none */}
-      {(clean ? [] : [...ADVANTAGES.map(({ at }) => at), ...(blackFriday || december ? [DISCOUNT_SLAM] : [])]).map((at) => (
+      {(clean
+        ? []
+        : [
+            ...ADVANTAGES.map(({ at }) => at),
+            ...(blackFriday || december ? [DISCOUNT_SLAM] : []),
+          ]
+      ).map((at) => (
         <Sequence key={at} from={at} durationInFrames={s(0.2)}>
           <Audio src={staticFile("lazerhall/audio/click.wav")} volume={0.9} />
         </Sequence>

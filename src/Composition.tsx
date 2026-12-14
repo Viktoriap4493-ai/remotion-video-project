@@ -24,37 +24,69 @@ import * as RfLifting2 from "./rflifting/RfLiftingAd2";
 import * as Ipl from "./ipl/IplAd";
 import * as Smas from "./smas/SmasAd";
 import * as Rf3 from "./rf3/Rf3SmasAd";
-import { DEMO_DURATION, LazerhallStyleDemo } from "../brands/lazerhall/demo/LazerhallStyleDemo";
+import {
+  DEMO_DURATION,
+  LazerhallStyleDemo,
+} from "../brands/lazerhall/demo/LazerhallStyleDemo";
 import { IPL_REEL_DURATION, IplReel } from "../brands/lazerhall/reels/IplReel";
-import { IplTherapyReel, MicroneedlingRfReel, REELS, SmasLiftingReel } from "../brands/lazerhall/reels/procedureReels";
+import {
+  IplTherapyReel,
+  MicroneedlingRfReel,
+  REELS,
+  SmasLiftingReel,
+} from "../brands/lazerhall/reels/procedureReels";
 
 const Drive4USAAd: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000" }}>
       <Audio src={staticFile("audio/voiceover.mp3")} />
 
-      <Sequence from={SCENES.hook.from} durationInFrames={SCENES.hook.to - SCENES.hook.from}>
+      <Sequence
+        from={SCENES.hook.from}
+        durationInFrames={SCENES.hook.to - SCENES.hook.from}
+      >
         <HookScene />
       </Sequence>
-      <Sequence from={SCENES.truck.from} durationInFrames={SCENES.truck.to - SCENES.truck.from}>
+      <Sequence
+        from={SCENES.truck.from}
+        durationInFrames={SCENES.truck.to - SCENES.truck.from}
+      >
         <TruckScene />
       </Sequence>
-      <Sequence from={SCENES.trailer.from} durationInFrames={SCENES.trailer.to - SCENES.trailer.from}>
+      <Sequence
+        from={SCENES.trailer.from}
+        durationInFrames={SCENES.trailer.to - SCENES.trailer.from}
+      >
         <TrailerScene />
       </Sequence>
-      <Sequence from={SCENES.total.from} durationInFrames={SCENES.total.to - SCENES.total.from}>
+      <Sequence
+        from={SCENES.total.from}
+        durationInFrames={SCENES.total.to - SCENES.total.from}
+      >
         <TotalScene />
       </Sequence>
-      <Sequence from={SCENES.capacity.from} durationInFrames={SCENES.capacity.to - SCENES.capacity.from}>
+      <Sequence
+        from={SCENES.capacity.from}
+        durationInFrames={SCENES.capacity.to - SCENES.capacity.from}
+      >
         <CapacityScene />
       </Sequence>
-      <Sequence from={SCENES.vehicles.from} durationInFrames={SCENES.vehicles.to - SCENES.vehicles.from}>
+      <Sequence
+        from={SCENES.vehicles.from}
+        durationInFrames={SCENES.vehicles.to - SCENES.vehicles.from}
+      >
         <VehiclesScene />
       </Sequence>
-      <Sequence from={SCENES.combos.from} durationInFrames={SCENES.combos.to - SCENES.combos.from}>
+      <Sequence
+        from={SCENES.combos.from}
+        durationInFrames={SCENES.combos.to - SCENES.combos.from}
+      >
         <CombosScene />
       </Sequence>
-      <Sequence from={SCENES.outro.from} durationInFrames={SCENES.outro.to - SCENES.outro.from}>
+      <Sequence
+        from={SCENES.outro.from}
+        durationInFrames={SCENES.outro.to - SCENES.outro.from}
+      >
         <OutroScene />
       </Sequence>
     </AbsoluteFill>
@@ -236,9 +268,30 @@ export const LazerhallIplReelComposition = () => {
 export const ProcedureReelCompositions = () => {
   return (
     <>
-      <RemotionComposition id="IplTherapy" component={IplTherapyReel} durationInFrames={REELS.ipl.duration} fps={30} width={1080} height={1920} />
-      <RemotionComposition id="MicroneedlingRf" component={MicroneedlingRfReel} durationInFrames={REELS.rf.duration} fps={30} width={1080} height={1920} />
-      <RemotionComposition id="SmasLifting" component={SmasLiftingReel} durationInFrames={REELS.smas.duration} fps={30} width={1080} height={1920} />
+      <RemotionComposition
+        id="IplTherapy"
+        component={IplTherapyReel}
+        durationInFrames={REELS.ipl.duration}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <RemotionComposition
+        id="MicroneedlingRf"
+        component={MicroneedlingRfReel}
+        durationInFrames={REELS.rf.duration}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      <RemotionComposition
+        id="SmasLifting"
+        component={SmasLiftingReel}
+        durationInFrames={REELS.smas.duration}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };
@@ -293,6 +346,20 @@ export const Rf3SmasCleanComposition = () => {
       defaultProps={{ clean: true }}
       durationInFrames={Rf3.DURATION_IN_FRAMES}
       fps={Rf3.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
+
+export const LazerhallDecemberHalfComposition = () => {
+  return (
+    <RemotionComposition
+      id="LazerhallDecember50"
+      component={LazerhallAd}
+      defaultProps={{ december: true, decemberHalf: true }}
+      durationInFrames={Lazerhall.DURATION_IN_FRAMES}
+      fps={Lazerhall.FPS}
       width={1080}
       height={1920}
     />
