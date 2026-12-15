@@ -37,3 +37,16 @@
 - Без тексту, логотипів і кольорокорекції.
 
 Рендер: `python3 brands/necixs/reindeer_reel.py`; таймлайн — `SHOTS` у скрипті.
+
+## HO HO Reel (`Final Videos/NECIXS_HoHo_Reel.mp4`)
+
+Ніжний ролик без тексту для комплекту «HO HO» (боді з Сантою, шапочка з помпоном, картаті штанці).
+
+- 1080×1920, 30 fps, 19,97 с, H.264 CRF 14, AAC 256k.
+- Музика: власна дитяча аранжування «Jingle Bells» (Пірпонт, 1857 — суспільне надбання), тож без ризику блокування за авторські права.
+  Челеста + дзвіночки, піцикато-бас, м'які струнні, бубонці саней; 116 BPM. Генератор — `music/jingle_bells_kids.py` (mido + FluidSynth, FluidR3_GM), результат — `music/jingle_bells_kids.wav`.
+- Кадри: `assets/video/hoho_bodysuit_hat.mp4`, `assets/video/hoho_plaid_pants.mp4` (60 fps → сповільнення 0,5x).
+- Склейки на тактах/пів-тактах; між планами одного відео — короткі м'які склейки, між різними — розчинення ~0,27 с.
+- Той самий легкий сніг, що й у Reindeer Reel.
+
+Рендер: `python3 brands/necixs/hoho_reel.py`.
