@@ -50,3 +50,15 @@
 - Той самий легкий сніг, що й у Reindeer Reel.
 
 Рендер: `python3 brands/necixs/hoho_reel.py`.
+
+## Deer Romper Reel (`Final Videos/NECIXS_Deer_Romper_Reel.mp4`)
+
+Ніжний ролик без тексту для червоного чоловічка з оленятком «Merry Christmas».
+
+- 1080×1920, 30 fps, 19,97 с, H.264 CRF 14, AAC 256k.
+- Музика: власна дитяча вальсова аранжування «We Wish You a Merry Christmas» (традиційна, суспільне надбання), 3/4, 160 BPM:
+  музична скринька + челеста, дзвіночки, піцикато «умпапа», струнні, бубонці. Генератор — `music/we_wish_kids.py`.
+- Кадри: `assets/video/deer_romper.mp4` (60 fps → 0,5x). Склейки по тактах (1,125 с) і по два такти; на «Good tidings» і фінальному «year!» — м'які світлові розчинення.
+- Рушій той самий, що в `hoho_reel.py` (сніг, зум, розчинення).
+
+Рендер: `python3 brands/necixs/deer_romper_reel.py`.
