@@ -37,25 +37,25 @@ GROUP_GRADE = {
 # (clip, src_start, speed, duration_on_timeline, zoom_from, zoom_to, center_x, center_y, group, note)
 SHOTS = [
     # --- intro: atmosphere (bars 1-4)
-    ("IMG_3060", 0.60, 1.0, 1.25, 1.08, 1.16, 0.50, 0.45, "warm", "mirror, garland lights"),
-    ("IMG_2996", 6.78, 0.8, 1.25, 1.00, 1.06, 0.50, 0.45, "warm", "selfie smile hello"),
-    ("IMG_3017", 0.60, 1.0, 1.25, 1.05, 1.12, 0.50, 0.45, "studio", "phone screen backstage"),
-    ("IMG_3001", 9.20, 1.0, 1.25, 1.10, 1.15, 0.50, 0.45, "studio", "girls posing at the tree"),
+    ("IMG_3060", 0.60, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "warm", "mirror, garland lights"),
+    ("IMG_2996", 6.78, 0.8, 1.25, 1.00, 1.00, 0.50, 0.50, "warm", "selfie smile hello"),
+    ("IMG_3017", 0.60, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "phone screen backstage"),
+    ("IMG_3001", 9.20, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "girls posing at the tree"),
     # --- groove (bars 5-12)
-    ("IMG_3029", 0.70, 0.95, 2.50, 1.05, 1.15, 0.50, 0.47, "studio", "three of us walk to camera"),
-    ("IMG_3035", 6.00, 1.0, 1.25, 1.00, 1.06, 0.50, 0.45, "studio", "velvet sofa poses"),
-    ("IMG_3110", 3.00, 1.0, 1.25, 1.12, 1.18, 0.50, 0.42, "red", "garland dance"),
-    ("IMG_3083", 5.00, 1.0, 1.25, 1.45, 1.55, 0.55, 0.42, "red", "kiss on the cheek"),
-    ("IMG_3082", 0.00, 0.8, 1.25, 1.28, 1.34, 0.48, 0.40, "red", "hug, looking at camera"),
-    ("IMG_2996", 1.50, 1.0, 0.625, 1.45, 1.50, 0.47, 0.60, "studio", "girls on the armchair"),
-    ("IMG_3110", 6.30, 1.0, 0.625, 1.20, 1.24, 0.50, 0.45, "red", "garland dance 2"),
-    ("IMG_3009", 1.75, 1.0, 1.25, 1.02, 1.05, 0.50, 0.46, "studio", "gifts in hands"),
+    ("IMG_3029", 0.70, 0.95, 2.50, 1.00, 1.00, 0.50, 0.50, "studio", "three of us walk to camera"),
+    ("IMG_3035", 6.00, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "velvet sofa poses"),
+    ("IMG_3110", 3.00, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "red", "garland dance"),
+    ("IMG_3083", 5.00, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "red", "kiss on the cheek"),
+    ("IMG_3082", 0.00, 0.8, 1.25, 1.00, 1.00, 0.50, 0.50, "red", "hug, looking at camera"),
+    ("IMG_2996", 1.50, 1.0, 0.625, 1.00, 1.00, 0.50, 0.50, "studio", "girls on the armchair"),
+    ("IMG_3110", 6.30, 1.0, 0.625, 1.00, 1.00, 0.50, 0.50, "red", "garland dance 2"),
+    ("IMG_3009", 1.75, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "gifts in hands"),
     # --- climax (bars 13-16): speed ramp into slow motion on the downbeat
-    ("IMG_3009", 3.00, 0.5, 2.50, 1.05, 1.12, 0.50, 0.46, "studio", "gift toss slow-mo"),
-    ("IMG_3001", 11.00, 1.0, 1.25, 1.10, 1.15, 0.50, 0.45, "studio", "girls posing 2"),
-    ("IMG_3035", 7.90, 0.5, 1.25, 1.03, 1.07, 0.50, 0.45, "studio", "sofa close, calm (no talking)"),
+    ("IMG_3009", 3.00, 0.5, 2.50, 1.00, 1.00, 0.50, 0.50, "studio", "gift toss slow-mo"),
+    ("IMG_3001", 11.00, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "girls posing 2"),
+    ("IMG_3035", 7.90, 0.5, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "sofa close, calm (no talking)"),
     # --- finale (bars 17-20)
-    ("IMG_3029", 8.90, 0.65, 2.50, 1.70, 1.78, 0.565, 0.58, "studio", "laughing together"),
+    ("IMG_3029", 8.90, 0.65, 2.50, 1.00, 1.00, 0.50, 0.50, "studio", "laughing together"),
     ("IMG_3082", 7.85, 0.5, 2.50, 1.00, 1.00, 0.50, 0.50, "red", "the hug at 00:08.51, full frame with photographer"),
 ]
 # dissolves: index of the shot that the transition goes INTO -> duration
