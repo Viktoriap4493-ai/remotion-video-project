@@ -53,15 +53,15 @@ SHOTS = [
     # --- climax (bars 13-16): speed ramp into slow motion on the downbeat
     ("IMG_3009", 3.00, 0.5, 2.50, 1.05, 1.12, 0.50, 0.46, "studio", "gift toss slow-mo"),
     ("IMG_3001", 11.00, 1.0, 1.25, 1.10, 1.15, 0.50, 0.45, "studio", "girls posing 2"),
-    ("IMG_3035", 9.40, 0.8, 1.25, 1.05, 1.10, 0.50, 0.45, "studio", "sofa close"),
+    ("IMG_3035", 7.90, 0.5, 1.25, 1.03, 1.07, 0.50, 0.45, "studio", "sofa close, calm (no talking)"),
     # --- finale (bars 17-20)
     ("IMG_3029", 8.90, 0.65, 2.50, 1.70, 1.78, 0.565, 0.58, "studio", "laughing together"),
-    ("IMG_3082", 7.85, 0.5, 2.50, 1.60, 1.68, 0.69, 0.45, "red", "the hug at 00:08.51"),
+    ("IMG_3082", 7.85, 0.5, 2.50, 1.00, 1.00, 0.50, 0.50, "red", "the hug at 00:08.51, full frame with photographer"),
 ]
 # dissolves: index of the shot that the transition goes INTO -> duration
 DISSOLVES = {1: 0.30, 16: 0.50}
 FLASH_SHOT = 12  # soft light flash on the climax downbeat
-TITLE = "Happy New Year"
+TITLE = ""  # no end title
 
 
 def run(cmd):
@@ -72,9 +72,9 @@ def run(cmd):
 
 
 def find_source(src_dir, clip):
-    hits = glob.glob(os.path.join(src_dir, f"*{clip}.mov"))
-    assert len(hits) == 1, (clip, hits)
-    return hits[0]
+    hits = sorted(glob.glob(os.path.join(src_dir, f"*{clip}.mov")))
+    assert hits, clip
+    return hits[0]  # re-uploads of the same clip are identical
 
 
 def shot_frames(i):
@@ -153,7 +153,7 @@ def main(src_dir, music, work, out_path):
         f":shadowcolor=black@0.35:shadowx=0:shadowy=3"
     )
     parts.append(
-        f"{cur}{title},fade=t=in:st=0:d=0.35,fade=t=out:st={timeline - 0.75}:d=0.75,"
+        f"{cur}{title + ',' if TITLE else ''}fade=t=in:st=0:d=0.35,fade=t=out:st={timeline - 0.75}:d=0.75,"
         f"trim=duration={timeline},setsar=1,format=yuv420p[v]"
     )
     music_idx = len(rendered)
