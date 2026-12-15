@@ -2,10 +2,11 @@
 for the New Year photoshoot reel. 3/4, quarter = 144 BPM -> one bar = 1.25 s,
 so every cut in the edit can land on a bar or beat.
 
-Bars (1-based):  1-4 intro (celesta + pad)   5-12 groove (pizz + beat)
-                 13-16 climax (strings, choir, bells)   17-20 finale (soft, Picardy G major)
+Sections (bars): intro (celesta + pad) -> groove (pizz + beat) ->
+                 climax (strings, choir, bells) -> finale (soft, Picardy G major).
+Default 2 + 6 + 4 + 4 = 16 bars = 20 s (the 25 s cut used 4 + 8 + 4 + 4).
 
-Usage: python3 -I shchedryk_midi.py out.mid
+Usage: python3 -I shchedryk_midi.py out.mid [intro groove climax finale]
 """
 import random
 import sys
@@ -14,7 +15,11 @@ import mido
 
 TPB = 480
 BPM = 144
-BARS = 20
+INTRO, GROOVE, CLIMAX, FINALE = (int(x) for x in (sys.argv[2:6] or (2, 6, 4, 4)))
+I_END = INTRO
+G_END = I_END + GROOVE
+C_END = G_END + CLIMAX
+BARS = C_END + FINALE
 random.seed(11)
 
 # GM programs
@@ -71,24 +76,25 @@ KICK, CLAP, SHAKER, TAMB, CRASH, RIDEBELL, TRIANGLE, JINGLE = 36, 39, 82, 54, 49
 for bar in range(1, BARS + 1):
     k = (bar - 1) % 4
     # ---------- intro: celesta ostinato + soft pad + jingle shimmer ----------
-    if bar <= 4:
-        pattern(C_CEL, bar, OSTINATO, 12, vel=72 + bar * 4)
+    if bar <= I_END:
+        ib = bar + 4 - I_END  # intensity: last intro bar = 4
+        pattern(C_CEL, bar, OSTINATO, 12, vel=72 + ib * 4)
         for p in PADS[k]:
-            note(C_PAD, bar, 0, 3.0, p, 46 + bar * 3)
+            note(C_PAD, bar, 0, 3.0, p, 46 + ib * 3)
         note(C_PAD, bar, 0, 3.0, BASS[k] + 12, 44)
         for b in (0, 1, 2):
-            note(C_DRUM, bar, b + 0.5, 0.25, JINGLE, 34 + bar * 4)
-        if bar == 3:
+            note(C_DRUM, bar, b + 0.5, 0.25, JINGLE, 34 + ib * 4)
+        if bar == I_END - 1:
             pattern(C_HARP, bar, OSTINATO, 0, vel=60)
-        if bar == 4:
+        if bar == I_END:
             # little lift into the groove
             for i, p in enumerate([62, 67, 70, 74, 79, 82]):
                 note(C_HARP, bar, 1 + i * (2 / 6), 0.6, p, 64 + i * 4)
     # ---------- groove ----------
-    elif bar <= 12:
+    elif bar <= G_END:
         pattern(C_PIZZ, bar, OSTINATO, 0, vel=92, dur_scale=0.6)
         pattern(C_CEL, bar, OSTINATO, 12, vel=70)
-        if bar >= 9:
+        if bar >= I_END + GROOVE // 2 + 1:
             pattern(C_GLOCK, bar, THIRDS, 12, vel=60)
             pattern(C_PIZZ, bar, THIRDS, 0, vel=74, dur_scale=0.6)
         for p in PADS[k]:
@@ -99,20 +105,20 @@ for bar in range(1, BARS + 1):
         note(C_DRUM, bar, 0, 0.25, KICK, 104)
         if bar % 2 == 0:
             note(C_DRUM, bar, 1.5, 0.25, KICK, 78)
-        if bar != 12:
+        if bar != G_END:
             note(C_DRUM, bar, 2, 0.25, CLAP, 82)
         for e in range(6):
             note(C_DRUM, bar, e * 0.5, 0.2, SHAKER, 54 if e % 2 else 40)
             if e % 2:
                 note(C_DRUM, bar, e * 0.5, 0.2, JINGLE, 52)
-        if bar == 5:
+        if bar == I_END + 1:
             note(C_DRUM, bar, 0, 1, CRASH, 70)
-        if bar == 12:
+        if bar == G_END:
             # tension before the climax: timpani roll on beat 3
             for i in range(8):
                 note(C_TIMP, bar, 2 + i / 8, 0.12, 43, 50 + i * 8)
     # ---------- climax ----------
-    elif bar <= 16:
+    elif bar <= C_END:
         pattern(C_STR, bar, OSTINATO, 12, vel=96)
         pattern(C_STR, bar, OSTINATO, 0, vel=88)
         pattern(C_CHOIR, bar, THIRDS, 0, vel=84)
@@ -130,21 +136,22 @@ for bar in range(1, BARS + 1):
         for e in range(6):
             note(C_DRUM, bar, e * 0.5, 0.2, SHAKER, 62 if e % 2 else 46)
             note(C_DRUM, bar, e * 0.5, 0.2, JINGLE, 60 if e % 2 else 40)
-        if bar == 13:
+        if bar == G_END + 1:
             note(C_DRUM, bar, 0, 1, CRASH, 100)
     # ---------- finale ----------
     else:
-        if bar <= 19:
-            vel = {17: 74, 18: 66, 19: 58}[bar]
+        if bar <= BARS - 1:
+            f = bar - C_END  # 1..FINALE-1
+            vel = max(50, 82 - 8 * f)
             pattern(C_CEL, bar, OSTINATO, 12, vel=vel)
             pattern(C_HARP, bar, OSTINATO, 0, vel=vel - 6)
             for p in PADS[k]:
                 note(C_CHOIR, bar, 0, 3.0, p, vel - 10)
             note(C_BASS, bar, 0, 3.0, BASS[k], vel)
-            note(C_BELL, bar, 0, 3.0, [79, 77, 75][bar - 17], vel + 8)
+            note(C_BELL, bar, 0, 3.0, [79, 77, 75, 74][(f - 1) % 4], vel + 8)
             note(C_DRUM, bar, 0.5, 0.25, JINGLE, 36)
             note(C_DRUM, bar, 1.5, 0.25, JINGLE, 34)
-            if bar == 17:
+            if f == 1:
                 note(C_DRUM, bar, 0, 1, TRIANGLE, 60)
         else:
             # Picardy third: warm G major ending, bells and celesta ringing out

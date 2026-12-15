@@ -1,10 +1,10 @@
 # Новорічна дівоча фотосесія — backstage reel
 
-Готове відео: `Final Videos/NewYear_Photoshoot_Backstage.mp4` (1080×1920, 30 fps, 25 с, H.264 + AAC, ~-13 LUFS).
+Готове відео: `Final Videos/NewYear_Photoshoot_Backstage.mp4` (1080×1920, 30 fps, 20 с, H.264 + AAC, ~-13 LUFS).
 
 ## Музика
-Власна аранжировка «Щедрика» М. Леонтовича (суспільне надбання), 3/4, 144 BPM → 1 такт = 1,25 с.
-Інструменти — FluidR3_GM soundfont (MIT). Готовий трек: `assets/audio/shchedryk_reel_25s.m4a`.
+Власна аранжировка «Щедрика» М. Леонтовича (суспільне надбання), 3/4, 144 BPM → 1 такт = 1,25 с; 16 тактів = 20 с (вступ 2, грув 6, кульмінація 4, фінал 4; для 25 с: `4 8 4 4`).
+Інструменти — FluidR3_GM soundfont (MIT). Готовий трек: `assets/audio/shchedryk_reel_20s.m4a`.
 
 ```bash
 python3 -I music/shchedryk_midi.py music.mid

@@ -1,4 +1,4 @@
-"""New Year girls' photoshoot backstage reel: 1080x1920, 30 fps, 25 s.
+"""New Year girls' photoshoot backstage reel: 1080x1920, 30 fps, 20 s.
 
 Every shot is cut on the bar grid of the music (3/4 at 144 BPM -> 1 bar = 1.25 s).
 Each shot is trimmed, speed-changed (60 fps sources -> clean slow motion),
@@ -36,31 +36,27 @@ GROUP_GRADE = {
 
 # (clip, src_start, speed, duration_on_timeline, zoom_from, zoom_to, center_x, center_y, group, note)
 SHOTS = [
-    # --- intro: atmosphere (bars 1-4)
-    ("IMG_3060", 0.60, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "warm", "mirror, garland lights"),
+    # --- intro (bars 1-2)
     ("IMG_2996", 6.78, 0.8, 1.25, 1.00, 1.00, 0.50, 0.50, "warm", "selfie smile hello"),
     ("IMG_3017", 0.60, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "phone screen backstage"),
-    ("IMG_3001", 9.20, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "girls posing at the tree"),
-    # --- groove (bars 5-12)
-    ("IMG_3029", 0.70, 0.95, 2.50, 1.00, 1.00, 0.50, 0.50, "studio", "three of us walk to camera"),
+    # --- groove (bars 3-8)
+    ("IMG_3029", 0.70, 0.95, 1.875, 1.00, 1.00, 0.50, 0.50, "studio", "three of us walk to camera"),
     ("IMG_3035", 6.00, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "velvet sofa poses"),
     ("IMG_3110", 3.00, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "red", "garland dance"),
     ("IMG_3083", 5.00, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "red", "kiss on the cheek"),
-    ("IMG_3082", 0.00, 0.8, 1.25, 1.00, 1.00, 0.50, 0.50, "red", "hug, looking at camera"),
     ("IMG_2996", 1.50, 1.0, 0.625, 1.00, 1.00, 0.50, 0.50, "studio", "girls on the armchair"),
-    ("IMG_3110", 6.30, 1.0, 0.625, 1.00, 1.00, 0.50, 0.50, "red", "garland dance 2"),
     ("IMG_3009", 1.75, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "gifts in hands"),
-    # --- climax (bars 13-16): speed ramp into slow motion on the downbeat
+    # --- climax (bars 9-12): speed ramp into slow motion on the downbeat
     ("IMG_3009", 3.00, 0.5, 2.50, 1.00, 1.00, 0.50, 0.50, "studio", "gift toss slow-mo"),
-    ("IMG_3001", 11.00, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "girls posing 2"),
+    ("IMG_3001", 11.00, 1.0, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "girls posing"),
     ("IMG_3035", 7.90, 0.5, 1.25, 1.00, 1.00, 0.50, 0.50, "studio", "sofa close, calm (no talking)"),
-    # --- finale (bars 17-20)
+    # --- finale (bars 13-16)
     ("IMG_3029", 8.90, 0.65, 2.50, 1.00, 1.00, 0.50, 0.50, "studio", "laughing together"),
     ("IMG_3082", 7.85, 0.5, 2.50, 1.00, 1.00, 0.50, 0.50, "red", "the hug at 00:08.51, full frame with photographer"),
 ]
 # dissolves: index of the shot that the transition goes INTO -> duration
-DISSOLVES = {1: 0.30, 16: 0.50}
-FLASH_SHOT = 12  # soft light flash on the climax downbeat
+DISSOLVES = {len(SHOTS) - 1: 0.50}
+FLASH_SHOT = 8  # soft light flash on the climax downbeat
 TITLE = ""  # no end title
 
 
