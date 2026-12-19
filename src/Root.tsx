@@ -1,4 +1,6 @@
 import "./index.css";
+import { Composition } from "remotion";
+import { CARPET_DURATION, CARPET_FPS, CarpetReel } from "../brands/carpet/CarpetReel";
 import {
   BlackFridayComposition,
   IplComposition,
@@ -47,6 +49,14 @@ export const RemotionRoot: React.FC = () => {
       <LazerhallStyleDemoComposition />
       <LazerhallIplReelComposition />
       <ProcedureReelCompositions />
+      <Composition
+        id="CarpetReel"
+        component={CarpetReel}
+        durationInFrames={CARPET_DURATION}
+        fps={CARPET_FPS}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };
