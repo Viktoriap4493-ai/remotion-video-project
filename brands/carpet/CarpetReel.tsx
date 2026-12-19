@@ -17,123 +17,72 @@ loadFont({ family: SANS, url: staticFile("carpet/fonts/Manrope.ttf"), weight: "2
 loadFont({ family: SERIF, url: staticFile("carpet/fonts/PlayfairDisplay-Italic.ttf"), weight: "400 900", style: "italic" });
 
 export const CARPET_FPS = 30;
-export const CARPET_DURATION = 990;
-// Cut to Imagine Dragons – "Believer" (125 BPM): 1 beat = 0.48 s = 14.4 frames.
-// The audio starts 34.74 s into the track so the first chorus hit lands on frame 360.
-const BEAT = 14.4;
+export const CARPET_DURATION = 1080; // 36 s
+// Calm cut to an original 84 BPM track (brands/carpet/music/make_calm.py):
+// 1 beat = 0.714 s = 21.43 frames, 1 bar = 4 beats. Cuts sit on beats, shots are 2–3 s,
+// footage is slightly slowed and every change is a soft blur-dissolve.
+const BEAT = (60 / 84) * 30;
 const B = (k: number) => Math.round(k * BEAT); // frame of beat k
-const DROP = B(25); // 360
-const T = 8; // transition length in frames
+const H = 10; // half of the dissolve length in frames
 
-type Trans = "cut" | "whip" | "whipUp" | "zoom" | "flash";
 type Shot = {
   clip: string;
   from: number; // seconds into the source clip
-  start: number; // frame in the reel
-  len: number; // frames
+  k0: number; // first beat
+  k1?: number; // beat where the next shot takes over (undefined = until the end)
   rate?: number;
-  in?: Trans;
-  push?: [number, number]; // scale over the shot
-  pan?: [number, number]; // x offset in px over the shot
+  push?: [number, number]; // slow scale over the shot
+  drift?: [number, number]; // slow horizontal drift in px
 };
 
 const v = (n: string) => staticFile(`carpet/video/c${n}.mp4`);
 
 const SHOTS: Shot[] = [
-  { clip: "3555", from: 0.3, start: B(0), len: B(4) - B(0), rate: 0.7, push: [1.18, 1.06] },
-  { clip: "3545", from: 0.0, start: B(4), len: B(8) - B(4), rate: 0.8, in: "whip", push: [1.05, 1.15] },
-  { clip: "3544", from: 0.3, start: B(8), len: B(11) - B(8), in: "zoom", push: [1.0, 1.08] },
-  { clip: "3546", from: 0.0, start: B(11), len: B(13) - B(11), in: "cut", push: [1.12, 1.18] },
-  { clip: "3545", from: 5.2, start: B(13), len: B(16) - B(13), in: "cut", push: [1.05, 1.1] },
-  { clip: "3544", from: 2.2, start: B(16), len: B(18) - B(16), in: "cut", push: [1.2, 1.25] },
-  { clip: "3546", from: 2.3, start: B(18), len: B(21) - B(18), in: "whip", push: [1.04, 1.12] },
-  { clip: "3547", from: 0.5, start: B(21), len: B(25) - B(21), rate: 1.4, in: "cut", push: [1.05, 1.3] },
-  { clip: "3548", from: 0.0, start: B(25), len: B(29) - B(25), rate: 1.1, in: "flash", push: [1.25, 1.05] },
-  { clip: "3550", from: 0.5, start: B(29), len: B(31) - B(29), rate: 1.3, in: "cut", push: [1.05, 1.12] },
-  { clip: "3554", from: 1.0, start: B(31), len: B(33) - B(31), rate: 1.2, in: "cut", push: [1.1, 1.05] },
-  { clip: "3551", from: 0.0, start: B(33), len: B(36) - B(33), in: "whipUp", push: [1.05, 1.12] },
-  { clip: "3552", from: 2.0, start: B(36), len: B(40) - B(36), rate: 1.2, in: "cut", push: [1.02, 1.1] },
-  { clip: "3555", from: 3.0, start: B(40), len: B(42) - B(40), rate: 1.3, in: "cut", push: [1.15, 1.08] },
-  { clip: "3549", from: 0.0, start: B(42), len: B(46) - B(42), in: "whip", push: [1.0, 1.1] },
-  { clip: "3550", from: 4.5, start: B(46), len: B(47) - B(46), rate: 1.3, in: "cut", push: [1.2, 1.1] },
-  { clip: "3554", from: 3.0, start: B(47), len: B(49) - B(47), rate: 1.2, in: "cut", push: [1.05, 1.12] },
-  { clip: "3552", from: 5.3, start: B(49), len: B(52) - B(49), in: "zoom", push: [1.05, 1.15] },
-  { clip: "3548", from: 3.5, start: B(52), len: B(57) - B(52), rate: 1.1, in: "whipUp", push: [1.0, 1.12] },
-  { clip: "3549", from: 1.5, start: B(57), len: CARPET_DURATION - B(57), rate: 0.65, in: "zoom", push: [1.15, 1.0] },
+  // intro: texture
+  { clip: "3555", from: 0.3, k0: 0, k1: 4, rate: 0.75, push: [1.12, 1.04] },
+  { clip: "3545", from: 0.0, k0: 4, k1: 8, rate: 0.8, push: [1.04, 1.1], drift: [20, -20] },
+  // edge finishing
+  { clip: "3544", from: 0.3, k0: 8, k1: 11, rate: 0.85, push: [1.02, 1.08] },
+  { clip: "3546", from: 0.0, k0: 11, k1: 14, rate: 0.85, push: [1.1, 1.04] },
+  { clip: "3545", from: 5.0, k0: 14, k1: 17, rate: 0.8, push: [1.04, 1.1] },
+  { clip: "3546", from: 2.3, k0: 17, k1: 20, rate: 0.8, push: [1.06, 1.12], drift: [-16, 16] },
+  { clip: "3547", from: 0.5, k0: 20, k1: 24, rate: 0.9, push: [1.02, 1.1] },
+  // in the interior
+  { clip: "3548", from: 0.0, k0: 24, k1: 28, rate: 0.9, push: [1.1, 1.02] },
+  { clip: "3550", from: 0.5, k0: 28, k1: 31, rate: 0.85, push: [1.04, 1.1] },
+  { clip: "3551", from: 0.0, k0: 31, k1: 34, rate: 0.9, push: [1.04, 1.1] },
+  { clip: "3552", from: 2.0, k0: 34, k1: 38, rate: 0.9, push: [1.02, 1.08] },
+  { clip: "3554", from: 1.0, k0: 38, k1: 41, rate: 0.85, push: [1.08, 1.03] },
+  { clip: "3549", from: 0.0, k0: 41, k1: 44, rate: 0.85, push: [1.02, 1.08] },
+  // outro
+  { clip: "3548", from: 3.5, k0: 44, rate: 0.75, push: [1.1, 1.0] },
 ];
 
 const ease = Easing.bezier(0.33, 0, 0.1, 1);
+const soft = Easing.bezier(0.45, 0, 0.55, 1);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
-// Horizontal/vertical motion blur for whip pans.
-const BlurDefs: React.FC = () => (
-  <svg width="0" height="0" style={{ position: "absolute" }}>
-    <defs>
-      {[0, 10, 25, 45, 70].map((s) => (
-        <React.Fragment key={s}>
-          <filter id={`mbx${s}`} x="-20%" y="-5%" width="140%" height="110%">
-            <feGaussianBlur stdDeviation={`${s} 0`} />
-          </filter>
-          <filter id={`mby${s}`} x="-5%" y="-20%" width="110%" height="140%">
-            <feGaussianBlur stdDeviation={`0 ${s}`} />
-          </filter>
-        </React.Fragment>
-      ))}
-    </defs>
-  </svg>
-);
-const blurStep = (p: number) => [0, 10, 25, 45, 70][Math.min(4, Math.round(p * 4))];
-
-// Transform of a shot while it enters (p: 0→1) or leaves (p: 0→1).
-function transitionStyle(kind: Trans, phase: "in" | "out", p: number): React.CSSProperties {
-  const e = ease(p);
-  if (kind === "whip" || kind === "whipUp") {
-    const axis = kind === "whip" ? "X" : "Y";
-    const off = phase === "in" ? (1 - e) * 100 : -e * 100;
-    const strength = Math.sin(Math.PI * Math.min(1, phase === "in" ? 0.5 + p / 2 : p / 2));
-    return {
-      transform: `translate${axis}(${off}%)`,
-      filter: `url(#mb${axis.toLowerCase()}${blurStep(strength)})`,
-    };
-  }
-  if (kind === "zoom") {
-    if (phase === "out") return { transform: `scale(${1 + e * 0.6})`, filter: `blur(${e * 18}px)`, opacity: 1 - e * 0.3 };
-    return { transform: `scale(${1.6 - e * 0.6})`, filter: `blur(${(1 - e) * 18}px)`, opacity: Math.min(1, p * 3) };
-  }
-  return {};
-}
-
-const ShotView: React.FC<{ shot: Shot; next?: Shot }> = ({ shot, next }) => {
-  const frame = useCurrentFrame(); // 0 = shot.start
-  const rate = shot.rate ?? 1;
-  const [s0, s1] = shot.push ?? [1.04, 1.1];
-  const scale = interpolate(frame, [0, shot.len], [s0, s1], clamp);
-  // small kick-synced bump after the drop
-  const abs = shot.start + frame;
-  const sinceBeat = abs >= DROP && abs < B(57) ? (abs - DROP) % BEAT : 99;
-  const bump = sinceBeat < 6 ? 0.018 * (1 - sinceBeat / 6) : 0;
-  // punch-in on hard cuts
-  const punch = shot.in === "cut" ? interpolate(frame, [0, 5], [0.06, 0], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0;
-
-  let wrap: React.CSSProperties = {};
-  const nextIn = next?.in;
-  const outFrames = nextIn === "whip" || nextIn === "whipUp" || nextIn === "zoom" ? T : 0;
-  if (shot.in && shot.in !== "cut" && shot.in !== "flash" && frame < T) {
-    wrap = transitionStyle(shot.in, "in", frame / T);
-  } else if (outFrames && frame >= shot.len) {
-    wrap = transitionStyle(nextIn!, "out", (frame - shot.len) / outFrames);
-  }
-
+// One shot, rendered from H frames before its cut to H frames after the next cut.
+// It fades in over the previous shot with a soft blur and a gentle settle in scale.
+const ShotView: React.FC<{ shot: Shot; first: boolean; len: number }> = ({ shot, first, len }) => {
+  const frame = useCurrentFrame(); // 0 = H frames before the cut
+  const [s0, s1] = shot.push ?? [1.04, 1.08];
+  const [d0, d1] = shot.drift ?? [0, 0];
+  const p = first ? 1 : interpolate(frame, [0, 2 * H], [0, 1], { ...clamp, easing: soft });
+  const outP = interpolate(frame, [len - 2 * H, len], [0, 1], { ...clamp, easing: soft });
+  const scale = interpolate(frame, [0, len], [s0, s1], clamp) + (1 - p) * 0.03;
+  const x = interpolate(frame, [0, len], [d0, d1], clamp);
+  const blur = (1 - p) * 10 + outP * 6;
   return (
-    <AbsoluteFill style={{ overflow: "hidden", ...wrap }}>
-      <AbsoluteFill style={{ transform: `scale(${scale + bump + punch})` }}>
+    <AbsoluteFill style={{ overflow: "hidden", opacity: p }}>
+      <AbsoluteFill style={{ transform: `translateX(${x}px) scale(${scale})`, filter: blur > 0.2 ? `blur(${blur}px)` : undefined }}>
         <Video
           src={v(shot.clip)}
-          trimBefore={Math.round(shot.from * CARPET_FPS)}
-          playbackRate={rate}
+          trimBefore={Math.max(0, Math.round(shot.from * CARPET_FPS) - (first ? 0 : Math.round(H * (shot.rate ?? 1))))}
+          playbackRate={shot.rate ?? 1}
           muted
           objectFit="cover"
-          style={{ width: "100%", height: "100%", filter: "contrast(1.08) saturate(1.06) brightness(1.03)" }}
+          style={{ width: "100%", height: "100%", filter: "contrast(1.05) saturate(1.04) brightness(1.03)" }}
         />
       </AbsoluteFill>
     </AbsoluteFill>
@@ -147,9 +96,9 @@ const Reveal: React.FC<{ delay?: number; children: React.ReactNode; style?: Reac
   style,
   out,
 }) => {
-  const f = useCurrentFrame() - delay;
-  const p = interpolate(f, [0, 12], [0, 1], { ...clamp, easing: ease });
-  const o = out !== undefined ? interpolate(useCurrentFrame(), [out, out + 8], [1, 0], clamp) : 1;
+  const frame = useCurrentFrame();
+  const p = interpolate(frame - delay, [0, 18], [0, 1], { ...clamp, easing: ease });
+  const o = out !== undefined ? interpolate(frame, [out, out + 8], [1, 0], clamp) : 1;
   return (
     <div style={{ overflow: "hidden", paddingBottom: "0.12em", opacity: o }}>
       <div style={{ transform: `translateY(${(1 - p) * 110}%)`, opacity: Math.min(1, p * 2), ...style }}>{children}</div>
@@ -235,7 +184,7 @@ const Tag: React.FC<{ text: string; len: number }> = ({ text, len }) => {
 
 const IntroTitle: React.FC = () => {
   const f = useCurrentFrame();
-  const o = interpolate(f, [B(8) - 14, B(8) - 2], [1, 0], clamp);
+  const o = interpolate(f, [B(8) - 20, B(8) - 6], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ opacity: o }}>
       <Shade where="center" strength={0.55} />
@@ -256,18 +205,19 @@ const IntroTitle: React.FC = () => {
   );
 };
 
-const DropTitle: React.FC = () => {
+const DropTitle: React.FC<{ len: number }> = ({ len }) => {
   const f = useCurrentFrame();
-  const s = interpolate(f, [0, 6], [1.35, 1], { ...clamp, easing: Easing.out(Easing.back(2)) });
-  const o = interpolate(f, [0, 3, 50, 58], [0, 1, 1, 0], clamp);
+  const o = interpolate(f, [len - 12, len], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ opacity: o }}>
-      <Shade where="center" strength={0.5} />
+      <Shade where="center" strength={0.45} />
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", textAlign: "center", color: "#fff" }}>
-        <div style={{ transform: `scale(${s})` }}>
-          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 26, letterSpacing: "0.4em", opacity: 0.85 }}>02</div>
-          <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 130, lineHeight: 1.05 }}>В інтер’єрі</div>
-        </div>
+        <Reveal delay={2} style={{ fontFamily: SANS, fontWeight: 800, fontSize: 26, letterSpacing: "0.4em", opacity: 0.85 }}>
+          02
+        </Reveal>
+        <Reveal delay={6} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 130, lineHeight: 1.05 }}>
+          В інтер’єрі
+        </Reveal>
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -301,11 +251,6 @@ const EndTitle: React.FC = () => (
   </AbsoluteFill>
 );
 
-const Flash: React.FC<{ at: number; peak?: number }> = ({ at, peak = 0.9 }) => {
-  const f = useCurrentFrame();
-  const o = interpolate(f, [at - 2, at, at + 7], [0, peak, 0], clamp);
-  return <AbsoluteFill style={{ background: "#fff", opacity: o, pointerEvents: "none" }} />;
-};
 
 const Vignette: React.FC = () => (
   <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)" }} />
@@ -314,8 +259,8 @@ const Vignette: React.FC = () => (
 // Fade-to-black / letterbox bars for a cinematic intro & outro.
 const Bars: React.FC = () => {
   const f = useCurrentFrame();
-  const h = interpolate(f, [0, 20, 100, 120], [140, 140, 0, 0], { ...clamp, easing: ease });
-  const fade = interpolate(f, [0, 10, CARPET_DURATION - 14, CARPET_DURATION], [1, 0, 0, 1], clamp);
+  const h = interpolate(f, [0, 30, B(4) - 10, B(4) + 10], [140, 140, 0, 0], { ...clamp, easing: ease });
+  const fade = interpolate(f, [0, 18, CARPET_DURATION - 24, CARPET_DURATION], [1, 0, 0, 1], clamp);
   return (
     <>
       <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: h, background: "#000" }} />
@@ -325,59 +270,48 @@ const Bars: React.FC = () => {
   );
 };
 
-export const CarpetReel: React.FC<{ withMusic?: boolean }> = ({ withMusic = true }) => {
-  const whooshes = SHOTS.filter((s) => s.in === "whip" || s.in === "whipUp" || s.in === "zoom").map((s) => s.start);
+export const CarpetReel: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <BlurDefs />
       {SHOTS.map((s, i) => {
-        const next = SHOTS[i + 1];
-        const extra = next && (next.in === "whip" || next.in === "whipUp" || next.in === "zoom") ? T : 0;
+        const first = i === 0;
+        const start = first ? 0 : B(s.k0) - H;
+        const end = s.k1 === undefined ? CARPET_DURATION : B(s.k1) + H;
         return (
-          <Sequence key={i} from={s.start} durationInFrames={s.len + extra} premountFor={30}>
-            <ShotView shot={s} next={next} />
+          <Sequence key={i} from={start} durationInFrames={end - start} premountFor={30}>
+            <ShotView shot={s} first={first} len={end - start} />
           </Sequence>
         );
       })}
       <Vignette />
 
-      <Sequence from={0} durationInFrames={B(8)}>
+      <Sequence  durationInFrames={B(8) - 4}>
         <IntroTitle />
       </Sequence>
-      <Sequence from={B(8) + 4} durationInFrames={B(16) - B(8)}>
-        <Chapter n="01" title={<>Акуратна обробка<br />кожного краю</>} len={B(16) - B(8)} />
+      <Sequence from={B(8) + 8} durationInFrames={B(17) - B(8) - 8}>
+        <Chapter n="01" title={<>Акуратна обробка<br />кожного краю</>} len={B(17) - B(8) - 8} />
       </Sequence>
-      <Sequence from={DROP} durationInFrames={58}>
-        <DropTitle />
+      <Sequence from={B(24) + 4} durationInFrames={B(28) - B(24) - 4}>
+        <DropTitle len={B(28) - B(24) - 4} />
       </Sequence>
-      <Sequence from={B(33) + 6} durationInFrames={B(36) - B(33) - 6}>
-        <Tag text="Рельєфна фактура" len={B(36) - B(33) - 6} />
+      <Sequence from={B(31) + 10} durationInFrames={B(34) - B(31) - 10}>
+        <Tag text="Рельєфна фактура" len={B(34) - B(31) - 10} />
       </Sequence>
-      <Sequence from={B(36) + 4} durationInFrames={B(40) - B(36) - 4}>
-        <Tag text="Прогумована основа" len={B(40) - B(36) - 4} />
+      <Sequence from={B(34) + 10} durationInFrames={B(38) - B(34) - 10}>
+        <Tag text="Прогумована основа" len={B(38) - B(34) - 10} />
       </Sequence>
-      <Sequence from={B(42) + 6} durationInFrames={B(46) - B(42) - 6}>
-        <Tag text={"Ідеально для передпокою\nта кухні"} len={B(46) - B(42) - 6} />
+      <Sequence from={B(41) + 10} durationInFrames={B(44) - B(41) - 10}>
+        <Tag text={"Ідеально для передпокою\nта кухні"} len={B(44) - B(41) - 10} />
       </Sequence>
-      <Sequence from={B(57) + 10} durationInFrames={CARPET_DURATION - B(57) - 10}>
+      <Sequence from={B(44) + 14} durationInFrames={CARPET_DURATION - B(44) - 14}>
         <EndTitle />
       </Sequence>
 
-      <Flash at={DROP} />
-      <Flash at={B(57)} peak={0.5} />
       <Bars />
-
-      {withMusic && (
-        <Audio
-          src={staticFile("carpet/audio/believer.wav")}
-          volume={(f) => interpolate(f, [CARPET_DURATION - 45, CARPET_DURATION], [1, 0], clamp)}
-        />
-      )}
-      {whooshes.map((at) => (
-        <Sequence key={at} from={Math.max(0, at - 6)} durationInFrames={20}>
-          <Audio src={staticFile("carpet/audio/whoosh.wav")} volume={withMusic ? 0.22 : 0.35} />
-        </Sequence>
-      ))}
+      <Audio
+        src={staticFile("carpet/audio/calm.wav")}
+        volume={(f) => interpolate(f, [0, 8, CARPET_DURATION - 40, CARPET_DURATION], [0, 1, 1, 0], clamp)}
+      />
     </AbsoluteFill>
   );
 };
