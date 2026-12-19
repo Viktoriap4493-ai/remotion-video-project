@@ -181,7 +181,7 @@ const Shade: React.FC<{ where: "bottom" | "center" | "top"; strength?: number }>
   return <AbsoluteFill style={{ background: bg, opacity: o }} />;
 };
 
-const Chapter: React.FC<{ n: string; title: string; sub?: string; len: number }> = ({ n, title, sub, len }) => {
+const Chapter: React.FC<{ n: string; title: React.ReactNode; sub?: string; len: number }> = ({ n, title, sub, len }) => {
   const f = useCurrentFrame();
   const o = interpolate(f, [len - 8, len], [1, 0], clamp);
   return (
@@ -222,6 +222,8 @@ const Tag: React.FC<{ text: string; len: number }> = ({ text, len }) => {
               letterSpacing: "0.12em",
               color: "#fff",
               textTransform: "uppercase",
+              whiteSpace: "pre-line",
+              lineHeight: 1.25,
             }}
           >
             {text}
@@ -274,16 +276,21 @@ const EndTitle: React.FC = () => (
     <Shade where="center" strength={0.6} />
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", textAlign: "center", color: "#fff" }}>
       <Reveal delay={4} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 104, lineHeight: 1.05 }}>
-        Затишок
+        Ідеальний килим
       </Reveal>
       <Reveal delay={8} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 104, lineHeight: 1.05 }}>
         починається
       </Reveal>
       <Reveal delay={12} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 104, lineHeight: 1.05 }}>
-        з порогу
+        з деталей
       </Reveal>
       <Line w={140} delay={18} />
-      <Label delay={22}>Деталі — в дірект</Label>
+      <Reveal
+        delay={22}
+        style={{ fontFamily: SANS, fontWeight: 700, fontSize: 32, letterSpacing: "0.16em", color: "#fff", textTransform: "uppercase" }}
+      >
+        Для замовлення пишіть у дірект
+      </Reveal>
     </AbsoluteFill>
   </AbsoluteFill>
 );
@@ -332,7 +339,7 @@ export const CarpetReel: React.FC = () => {
         <IntroTitle />
       </Sequence>
       <Sequence from={124} durationInFrames={110}>
-        <Chapter n="01" title="Як його роблять" sub="обробка краю на виробництві" len={110} />
+        <Chapter n="01" title={<>Акуратна обробка<br />кожного краю</>} len={110} />
       </Sequence>
       <Sequence from={DROP} durationInFrames={58}>
         <DropTitle />
@@ -344,7 +351,7 @@ export const CarpetReel: React.FC = () => {
         <Tag text="Акуратна основа" len={54} />
       </Sequence>
       <Sequence from={622} durationInFrames={36}>
-        <Tag text="Ідеально для передпокою" len={36} />
+        <Tag text={"Ідеально для передпокою\nта кухні"} len={36} />
       </Sequence>
       <Sequence from={852} durationInFrames={108}>
         <EndTitle />
