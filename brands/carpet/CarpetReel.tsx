@@ -17,9 +17,12 @@ loadFont({ family: SANS, url: staticFile("carpet/fonts/Manrope.ttf"), weight: "2
 loadFont({ family: SERIF, url: staticFile("carpet/fonts/PlayfairDisplay-Italic.ttf"), weight: "400 900", style: "italic" });
 
 export const CARPET_FPS = 30;
-export const CARPET_DURATION = 960;
-const BEAT = 15;
-const DROP = 360;
+export const CARPET_DURATION = 990;
+// Cut to Imagine Dragons – "Believer" (125 BPM): 1 beat = 0.48 s = 14.4 frames.
+// The audio starts 34.74 s into the track so the first chorus hit lands on frame 360.
+const BEAT = 14.4;
+const B = (k: number) => Math.round(k * BEAT); // frame of beat k
+const DROP = B(25); // 360
 const T = 8; // transition length in frames
 
 type Trans = "cut" | "whip" | "whipUp" | "zoom" | "flash";
@@ -37,30 +40,26 @@ type Shot = {
 const v = (n: string) => staticFile(`carpet/video/c${n}.mp4`);
 
 const SHOTS: Shot[] = [
-  // ── intro: texture ───────────────────────────────────────────
-  { clip: "3555", from: 0.3, start: 0, len: 60, rate: 0.7, push: [1.18, 1.06] },
-  { clip: "3545", from: 0.0, start: 60, len: 60, rate: 0.8, in: "whip", push: [1.05, 1.15] },
-  // ── how it's made ────────────────────────────────────────────
-  { clip: "3544", from: 0.3, start: 120, len: 45, in: "zoom", push: [1.0, 1.08] },
-  { clip: "3546", from: 0.0, start: 165, len: 30, in: "cut", push: [1.12, 1.18] },
-  { clip: "3545", from: 5.2, start: 195, len: 45, in: "cut", push: [1.05, 1.1] },
-  { clip: "3544", from: 2.2, start: 240, len: 30, in: "cut", push: [1.2, 1.25] },
-  { clip: "3546", from: 2.3, start: 270, len: 45, in: "whip", push: [1.04, 1.12] },
-  { clip: "3547", from: 0.5, start: 315, len: 45, rate: 1.4, in: "cut", push: [1.05, 1.3] },
-  // ── drop: in the interior ────────────────────────────────────
-  { clip: "3548", from: 0.0, start: 360, len: 60, rate: 1.1, in: "flash", push: [1.25, 1.05] },
-  { clip: "3550", from: 0.5, start: 420, len: 30, rate: 1.3, in: "cut", push: [1.05, 1.12] },
-  { clip: "3554", from: 1.0, start: 450, len: 30, rate: 1.2, in: "cut", push: [1.1, 1.05] },
-  { clip: "3551", from: 0.0, start: 480, len: 45, in: "whipUp", push: [1.05, 1.12] },
-  { clip: "3552", from: 2.0, start: 525, len: 60, rate: 1.2, in: "cut", push: [1.02, 1.1] },
-  { clip: "3555", from: 3.0, start: 585, len: 30, rate: 1.3, in: "cut", push: [1.15, 1.08] },
-  { clip: "3549", from: 0.0, start: 615, len: 45, in: "whip", push: [1.0, 1.1] },
-  { clip: "3550", from: 4.5, start: 660, len: 30, rate: 1.3, in: "cut", push: [1.2, 1.1] },
-  { clip: "3554", from: 3.0, start: 690, len: 30, rate: 1.2, in: "cut", push: [1.05, 1.12] },
-  { clip: "3552", from: 5.3, start: 720, len: 45, in: "zoom", push: [1.05, 1.15] },
-  { clip: "3548", from: 3.5, start: 765, len: 75, rate: 1.1, in: "whipUp", push: [1.0, 1.12] },
-  // ── outro ────────────────────────────────────────────────────
-  { clip: "3549", from: 2.2, start: 840, len: 120, rate: 0.75, in: "zoom", push: [1.15, 1.0] },
+  { clip: "3555", from: 0.3, start: B(0), len: B(4) - B(0), rate: 0.7, push: [1.18, 1.06] },
+  { clip: "3545", from: 0.0, start: B(4), len: B(8) - B(4), rate: 0.8, in: "whip", push: [1.05, 1.15] },
+  { clip: "3544", from: 0.3, start: B(8), len: B(11) - B(8), in: "zoom", push: [1.0, 1.08] },
+  { clip: "3546", from: 0.0, start: B(11), len: B(13) - B(11), in: "cut", push: [1.12, 1.18] },
+  { clip: "3545", from: 5.2, start: B(13), len: B(16) - B(13), in: "cut", push: [1.05, 1.1] },
+  { clip: "3544", from: 2.2, start: B(16), len: B(18) - B(16), in: "cut", push: [1.2, 1.25] },
+  { clip: "3546", from: 2.3, start: B(18), len: B(21) - B(18), in: "whip", push: [1.04, 1.12] },
+  { clip: "3547", from: 0.5, start: B(21), len: B(25) - B(21), rate: 1.4, in: "cut", push: [1.05, 1.3] },
+  { clip: "3548", from: 0.0, start: B(25), len: B(29) - B(25), rate: 1.1, in: "flash", push: [1.25, 1.05] },
+  { clip: "3550", from: 0.5, start: B(29), len: B(31) - B(29), rate: 1.3, in: "cut", push: [1.05, 1.12] },
+  { clip: "3554", from: 1.0, start: B(31), len: B(33) - B(31), rate: 1.2, in: "cut", push: [1.1, 1.05] },
+  { clip: "3551", from: 0.0, start: B(33), len: B(36) - B(33), in: "whipUp", push: [1.05, 1.12] },
+  { clip: "3552", from: 2.0, start: B(36), len: B(40) - B(36), rate: 1.2, in: "cut", push: [1.02, 1.1] },
+  { clip: "3555", from: 3.0, start: B(40), len: B(42) - B(40), rate: 1.3, in: "cut", push: [1.15, 1.08] },
+  { clip: "3549", from: 0.0, start: B(42), len: B(46) - B(42), in: "whip", push: [1.0, 1.1] },
+  { clip: "3550", from: 4.5, start: B(46), len: B(47) - B(46), rate: 1.3, in: "cut", push: [1.2, 1.1] },
+  { clip: "3554", from: 3.0, start: B(47), len: B(49) - B(47), rate: 1.2, in: "cut", push: [1.05, 1.12] },
+  { clip: "3552", from: 5.3, start: B(49), len: B(52) - B(49), in: "zoom", push: [1.05, 1.15] },
+  { clip: "3548", from: 3.5, start: B(52), len: B(57) - B(52), rate: 1.1, in: "whipUp", push: [1.0, 1.12] },
+  { clip: "3549", from: 1.5, start: B(57), len: CARPET_DURATION - B(57), rate: 0.65, in: "zoom", push: [1.15, 1.0] },
 ];
 
 const ease = Easing.bezier(0.33, 0, 0.1, 1);
@@ -111,7 +110,7 @@ const ShotView: React.FC<{ shot: Shot; next?: Shot }> = ({ shot, next }) => {
   const scale = interpolate(frame, [0, shot.len], [s0, s1], clamp);
   // small kick-synced bump after the drop
   const abs = shot.start + frame;
-  const sinceBeat = abs >= DROP && abs < 840 ? abs % BEAT : 99;
+  const sinceBeat = abs >= DROP && abs < B(57) ? (abs - DROP) % BEAT : 99;
   const bump = sinceBeat < 6 ? 0.018 * (1 - sinceBeat / 6) : 0;
   // punch-in on hard cuts
   const punch = shot.in === "cut" ? interpolate(frame, [0, 5], [0.06, 0], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0;
@@ -236,7 +235,7 @@ const Tag: React.FC<{ text: string; len: number }> = ({ text, len }) => {
 
 const IntroTitle: React.FC = () => {
   const f = useCurrentFrame();
-  const o = interpolate(f, [100, 112], [1, 0], clamp);
+  const o = interpolate(f, [B(8) - 14, B(8) - 2], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ opacity: o }}>
       <Shade where="center" strength={0.55} />
@@ -244,9 +243,12 @@ const IntroTitle: React.FC = () => {
         <Label delay={6}>Огляд</Label>
         <Line w={120} delay={10} />
         <Reveal delay={12} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 150, lineHeight: 1 }}>
-          Килим
+          Килимова
         </Reveal>
-        <Reveal delay={18} style={{ fontFamily: SANS, fontWeight: 500, fontSize: 42, marginTop: 18, letterSpacing: "0.04em" }}>
+        <Reveal delay={15} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 150, lineHeight: 1 }}>
+          доріжка
+        </Reveal>
+        <Reveal delay={20} style={{ fontFamily: SANS, fontWeight: 500, fontSize: 42, marginTop: 18, letterSpacing: "0.04em" }}>
           з рельєфною геометрією
         </Reveal>
       </AbsoluteFill>
@@ -275,18 +277,22 @@ const EndTitle: React.FC = () => (
   <AbsoluteFill>
     <Shade where="center" strength={0.6} />
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", textAlign: "center", color: "#fff" }}>
-      <Reveal delay={4} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 104, lineHeight: 1.05 }}>
-        Ідеальний килим
+      <Reveal delay={4} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 96, lineHeight: 1.05 }}>
+        Деталі,
       </Reveal>
-      <Reveal delay={8} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 104, lineHeight: 1.05 }}>
-        починається
+      <Reveal delay={8} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 96, lineHeight: 1.05 }}>
+        що створюють
       </Reveal>
-      <Reveal delay={12} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 104, lineHeight: 1.05 }}>
-        з деталей
+      <Reveal delay={12} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 96, lineHeight: 1.05 }}>
+        затишок
       </Reveal>
-      <Line w={140} delay={18} />
+      <Reveal delay={16} style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 500, fontSize: 96, lineHeight: 1.05 }}>
+        у вашому домі
+      </Reveal>
+      <div style={{ height: 18 }} />
+      <Line w={140} delay={20} />
       <Reveal
-        delay={22}
+        delay={24}
         style={{ fontFamily: SANS, fontWeight: 700, fontSize: 32, letterSpacing: "0.16em", color: "#fff", textTransform: "uppercase" }}
       >
         Для замовлення пишіть у дірект
@@ -319,7 +325,7 @@ const Bars: React.FC = () => {
   );
 };
 
-export const CarpetReel: React.FC = () => {
+export const CarpetReel: React.FC<{ withMusic?: boolean }> = ({ withMusic = true }) => {
   const whooshes = SHOTS.filter((s) => s.in === "whip" || s.in === "whipUp" || s.in === "zoom").map((s) => s.start);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
@@ -335,39 +341,41 @@ export const CarpetReel: React.FC = () => {
       })}
       <Vignette />
 
-      <Sequence from={0} durationInFrames={114}>
+      <Sequence from={0} durationInFrames={B(8)}>
         <IntroTitle />
       </Sequence>
-      <Sequence from={124} durationInFrames={110}>
-        <Chapter n="01" title={<>Акуратна обробка<br />кожного краю</>} len={110} />
+      <Sequence from={B(8) + 4} durationInFrames={B(16) - B(8)}>
+        <Chapter n="01" title={<>Акуратна обробка<br />кожного краю</>} len={B(16) - B(8)} />
       </Sequence>
       <Sequence from={DROP} durationInFrames={58}>
         <DropTitle />
       </Sequence>
-      <Sequence from={486} durationInFrames={38}>
-        <Tag text="Рельєфна фактура" len={38} />
+      <Sequence from={B(33) + 6} durationInFrames={B(36) - B(33) - 6}>
+        <Tag text="Рельєфна фактура" len={B(36) - B(33) - 6} />
       </Sequence>
-      <Sequence from={530} durationInFrames={54}>
-        <Tag text="Акуратна основа" len={54} />
+      <Sequence from={B(36) + 4} durationInFrames={B(40) - B(36) - 4}>
+        <Tag text="Прогумована основа" len={B(40) - B(36) - 4} />
       </Sequence>
-      <Sequence from={622} durationInFrames={36}>
-        <Tag text={"Ідеально для передпокою\nта кухні"} len={36} />
+      <Sequence from={B(42) + 6} durationInFrames={B(46) - B(42) - 6}>
+        <Tag text={"Ідеально для передпокою\nта кухні"} len={B(46) - B(42) - 6} />
       </Sequence>
-      <Sequence from={852} durationInFrames={108}>
+      <Sequence from={B(57) + 10} durationInFrames={CARPET_DURATION - B(57) - 10}>
         <EndTitle />
       </Sequence>
 
       <Flash at={DROP} />
-      <Flash at={840} peak={0.5} />
+      <Flash at={B(57)} peak={0.5} />
       <Bars />
 
-      <Audio
-        src={staticFile("carpet/audio/music.wav")}
-        volume={(f) => interpolate(f, [CARPET_DURATION - 24, CARPET_DURATION], [1, 0], clamp)}
-      />
+      {withMusic && (
+        <Audio
+          src={staticFile("carpet/audio/believer.wav")}
+          volume={(f) => interpolate(f, [CARPET_DURATION - 45, CARPET_DURATION], [1, 0], clamp)}
+        />
+      )}
       {whooshes.map((at) => (
         <Sequence key={at} from={Math.max(0, at - 6)} durationInFrames={20}>
-          <Audio src={staticFile("carpet/audio/whoosh.wav")} volume={0.32} />
+          <Audio src={staticFile("carpet/audio/whoosh.wav")} volume={withMusic ? 0.22 : 0.35} />
         </Sequence>
       ))}
     </AbsoluteFill>

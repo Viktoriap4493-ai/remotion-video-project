@@ -8,3 +8,6 @@ out
 
 # Python bytecode from scripts/
 __pycache__/
+
+# Licensed track (Imagine Dragons – Believer): keep out of git, add in Instagram
+public/carpet/audio/believer.wav

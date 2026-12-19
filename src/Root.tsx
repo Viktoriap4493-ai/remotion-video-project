@@ -57,6 +57,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      <Composition
+        id="CarpetReelNoMusic"
+        component={CarpetReel}
+        durationInFrames={CARPET_DURATION}
+        fps={CARPET_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ withMusic: false }}
+      />
     </>
   );
 };
