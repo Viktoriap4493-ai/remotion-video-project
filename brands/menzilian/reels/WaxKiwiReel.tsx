@@ -37,26 +37,28 @@ type Shot = {
 };
 
 const V = ASSETS.video;
+// kiwi-1 is a 720p phone clip: keep its zoom low. kiwi-2 is 4K, so it takes the close-ups.
 const K1: [number, number] = [0.57, 0.38];
 const K2: [number, number] = [0.47, 0.42];
 
 // Beat grid of the music (seconds, from the reel start).
 const SHOTS: Shot[] = [
   // Cropped in: the client's leg sits in the bottom-left corner of this take.
-  { src: V.nastyaTurn, start: 0, end: 1.73, rate: 0.96, look: "nastya", focus: [0.62, 0.38], zoom: 1.4, in: "none" },
+  { src: V.nastyaTurn, start: 0, end: 1.73, rate: 0.96, look: "nastya", focus: [0.62, 0.36], zoom: 1.3, in: "none" },
   { src: V.kiwi2, start: 0.2, end: 2.66, rate: 0.6, look: "kiwi", focus: K2, zoom: 1.55, in: "flash" },
-  { src: V.kiwi1, start: 0.0, end: 3.66, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.6, in: "whip" },
+  { src: V.kiwi1, start: 0.0, end: 3.66, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.25, in: "whip" },
   { src: V.nastyaGloves, start: 0.0, end: 4.64, look: "nastya", in: "punch" },
-  { src: V.kiwi1, start: 4.7, end: 5.61, rate: 0.7, look: "kiwi", focus: K1, zoom: 2.0, in: "twist" },
-  { src: V.waxBeans, start: 0.6, end: 6.59, look: "nastya", in: "punch" },
-  { src: V.kiwi1, start: 8.3, end: 7.63, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.6, in: "whip" },
+  { src: V.kiwi2, start: 1.0, end: 5.61, rate: 0.6, look: "kiwi", focus: K2, zoom: 2.1, in: "twist" },
+  // 0:18.57 of the 26 s reel; cropped in to hide the client's leg at the bottom.
+  { src: V.nastyaSpatulaSeated, start: 0.3, end: 6.59, look: "nastya", focus: [0.6, 0.38], zoom: 1.3, in: "punch" },
+  { src: V.kiwi1, start: 8.3, end: 7.63, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.25, in: "whip" },
   { src: V.nastyaSpatulaFace, start: 0.0, end: 8.77, look: "nastya", in: "punch" },
   { src: V.kiwi2, start: 2.0, end: 9.74, rate: 0.6, look: "kiwi", focus: K2, zoom: 1.9, in: "whip" },
-  { src: V.kiwi1, start: 6.2, end: 10.72, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.6, in: "twist" },
+  { src: V.kiwi1, start: 6.2, end: 10.72, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.25, in: "twist" },
   { src: V.nastyaLook, start: 0.0, end: 11.7, rate: 0.95, look: "nastyaDark", in: "flash" },
-  { src: V.kiwi1, start: 1.4, end: 12.67, rate: 0.7, look: "kiwi", focus: K1, zoom: 2.0, in: "whip" },
+  { src: V.kiwi2, start: 2.6, end: 12.67, rate: 0.6, look: "kiwi", focus: K2, zoom: 2.1, in: "whip" },
   { src: V.nastyaGloves, start: 0.95, end: 13.65, look: "nastya", in: "punch" },
-  { src: V.kiwi1, start: 9.3, end: 14.62, rate: 0.6, look: "kiwi", focus: K1, zoom: 1.7, in: "twist" },
+  { src: V.kiwi1, start: 9.3, end: 14.62, rate: 0.6, look: "kiwi", focus: K1, zoom: 1.25, in: "twist" },
   { src: V.kiwi2, start: 3.4, end: 15.6, rate: 0.6, look: "kiwi", focus: K2, zoom: 1.6, in: "whip" },
   { src: V.nastyaRaiseSpatula, start: 0.0, end: 16.57, look: "nastya", in: "flash" },
   { src: V.nastyaCrossedArms, start: 0.0, end: 20.0, rate: 0.34, look: "nastya", in: "punch" },
@@ -69,8 +71,8 @@ const out = Easing.out(Easing.cubic);
 const inn = Easing.in(Easing.cubic);
 
 const GRADE: Record<Look, string> = {
-  // Phone footage on a white wall: darker, warmer, richer gold.
-  kiwi: "contrast(1.16) saturate(1.18) brightness(0.88) sepia(0.12)",
+  // Phone footage on a white wall: kept bright, a touch warmer and richer gold.
+  kiwi: "contrast(1.08) saturate(1.15) brightness(1.04) sepia(0.06)",
   nastya: "contrast(1.06) saturate(1.06)",
   // Underexposed take: lift it to match the rest.
   nastyaDark: "brightness(1.55) contrast(1.1) saturate(1.1)",
@@ -153,11 +155,11 @@ const ShotLayer: React.FC<{ shot: Shot; frames: number; next?: Transition }> = (
           />
         </AbsoluteFill>
         {shot.look === "kiwi" ? (
-          // Spotlight on the kiwi: drops the white wall and mirror into shadow.
+          // Soft spotlight on the kiwi: tones down the white wall and mirror a little.
           <AbsoluteFill
             style={{
               background:
-                "radial-gradient(ellipse 60% 42% at 50% 52%, rgba(0,0,0,0) 30%, rgba(8,5,2,0.55) 70%, rgba(8,5,2,0.88) 100%)",
+                "radial-gradient(ellipse 60% 42% at 50% 52%, rgba(0,0,0,0) 45%, rgba(8,5,2,0.18) 75%, rgba(8,5,2,0.4) 100%)",
             }}
           />
         ) : null}

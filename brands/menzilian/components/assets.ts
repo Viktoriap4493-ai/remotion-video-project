@@ -8,7 +8,7 @@ import nastyaSpatulaFace from "../assets/video/nastya-spatula-face.mp4";
 import nastyaLook from "../assets/video/nastya-look.mp4";
 import nastyaRaiseSpatula from "../assets/video/nastya-raise-spatula.mp4";
 import nastyaCrossedArms from "../assets/video/nastya-crossed-arms.mp4";
-import waxBeans from "../assets/video/wax-beans.mp4";
+import nastyaSpatulaSeated from "../assets/video/nastya-spatula-seated.mp4";
 
 export const ASSETS = {
   music,
@@ -21,6 +21,6 @@ export const ASSETS = {
     nastyaLook,
     nastyaRaiseSpatula,
     nastyaCrossedArms,
-    waxBeans,
+    nastyaSpatulaSeated,
   },
 };
