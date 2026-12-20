@@ -1,0 +1,2626 @@
+{
+ "part": 2,
+ "duration": 4150,
+ "totalQuestions": 12,
+ "shots": [
+  {
+   "from": 0,
+   "dur": 37,
+   "chunk": "p_0",
+   "src": 1.24,
+   "framing": "wide",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 37,
+   "dur": 29,
+   "chunk": "p_0",
+   "src": 2.69,
+   "framing": "mid",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 66,
+   "dur": 73,
+   "chunk": "p_0",
+   "src": 3.88,
+   "framing": "wide",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 139,
+   "dur": 12,
+   "chunk": "p_0",
+   "src": 6.94,
+   "framing": "mid",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 151,
+   "dur": 7,
+   "chunk": "p_0",
+   "src": 27.25,
+   "framing": "mid",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 158,
+   "dur": 58,
+   "chunk": "p_0",
+   "src": 27.7,
+   "framing": "wide",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 216,
+   "dur": 22,
+   "chunk": "p_0",
+   "src": 29.85,
+   "framing": "mid",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 238,
+   "dur": 51,
+   "chunk": "p_30",
+   "src": 22.6,
+   "framing": "wide",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 289,
+   "dur": 77,
+   "chunk": "p_180",
+   "src": 5.05,
+   "framing": "black",
+   "bw": false,
+   "punch": true
+  },
+  {
+   "from": 366,
+   "dur": 50,
+   "chunk": "p_180",
+   "src": 7.92,
+   "framing": "grey",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 416,
+   "dur": 53,
+   "chunk": "p_180",
+   "src": 9.7,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 469,
+   "dur": 158,
+   "chunk": "p_180",
+   "src": 11.63,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 627,
+   "dur": 16,
+   "chunk": "p_180",
+   "src": 17.0,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 643,
+   "dur": 81,
+   "chunk": "p_180",
+   "src": 17.91,
+   "framing": "wide",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 724,
+   "dur": 110,
+   "chunk": "p_180",
+   "src": 20.81,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 834,
+   "dur": 49,
+   "chunk": "p_180",
+   "src": 25.27,
+   "framing": "black",
+   "bw": false,
+   "punch": true
+  },
+  {
+   "from": 883,
+   "dur": 105,
+   "chunk": "p_180",
+   "src": 27.5,
+   "framing": "grey",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 988,
+   "dur": 72,
+   "chunk": "p_210",
+   "src": 1.0,
+   "framing": "grey",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1060,
+   "dur": 16,
+   "chunk": "p_210",
+   "src": 3.4,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1076,
+   "dur": 9,
+   "chunk": "p_210",
+   "src": 4.07,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1085,
+   "dur": 55,
+   "chunk": "p_210",
+   "src": 4.49,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1140,
+   "dur": 44,
+   "chunk": "p_210",
+   "src": 6.47,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1184,
+   "dur": 12,
+   "chunk": "p_210",
+   "src": 8.26,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1196,
+   "dur": 95,
+   "chunk": "p_210",
+   "src": 9.25,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1291,
+   "dur": 210,
+   "chunk": "p_210",
+   "src": 12.68,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1501,
+   "dur": 69,
+   "chunk": "p_210",
+   "src": 19.84,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1570,
+   "dur": 102,
+   "chunk": "p_210",
+   "src": 23.4,
+   "framing": "black",
+   "bw": false,
+   "punch": true
+  },
+  {
+   "from": 1672,
+   "dur": 41,
+   "chunk": "p_210",
+   "src": 26.93,
+   "framing": "grey",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1713,
+   "dur": 32,
+   "chunk": "p_210",
+   "src": 29.01,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1745,
+   "dur": 81,
+   "chunk": "p_240",
+   "src": 0.22,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1826,
+   "dur": 69,
+   "chunk": "p_240",
+   "src": 3.0,
+   "framing": "wide",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 1895,
+   "dur": 101,
+   "chunk": "p_240",
+   "src": 6.95,
+   "framing": "black",
+   "bw": false,
+   "punch": true
+  },
+  {
+   "from": 1996,
+   "dur": 127,
+   "chunk": "p_240",
+   "src": 10.68,
+   "framing": "grey",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 2123,
+   "dur": 74,
+   "chunk": "p_240",
+   "src": 15.89,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 2197,
+   "dur": 68,
+   "chunk": "p_240",
+   "src": 18.48,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 2265,
+   "dur": 87,
+   "chunk": "p_240",
+   "src": 20.8,
+   "framing": "black",
+   "bw": false,
+   "punch": true
+  },
+  {
+   "from": 2352,
+   "dur": 9,
+   "chunk": "p_240",
+   "src": 24.31,
+   "framing": "grey",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 2361,
+   "dur": 171,
+   "chunk": "p_240",
+   "src": 25.3,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 2532,
+   "dur": 48,
+   "chunk": "p_270",
+   "src": 1.0,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 2580,
+   "dur": 48,
+   "chunk": "p_270",
+   "src": 2.9,
+   "framing": "grey",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 2628,
+   "dur": 26,
+   "chunk": "p_270",
+   "src": 4.97,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 2654,
+   "dur": 100,
+   "chunk": "p_270",
+   "src": 6.12,
+   "framing": "wide",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 2754,
+   "dur": 71,
+   "chunk": "p_270",
+   "src": 10.15,
+   "framing": "black",
+   "bw": false,
+   "punch": true
+  },
+  {
+   "from": 2825,
+   "dur": 121,
+   "chunk": "p_270",
+   "src": 12.9,
+   "framing": "grey",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 2946,
+   "dur": 67,
+   "chunk": "p_270",
+   "src": 17.71,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 3013,
+   "dur": 165,
+   "chunk": "p_270",
+   "src": 20.9,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 3178,
+   "dur": 12,
+   "chunk": "p_270",
+   "src": 26.61,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 3190,
+   "dur": 118,
+   "chunk": "p_270",
+   "src": 27.13,
+   "framing": "black",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 3308,
+   "dur": 84,
+   "chunk": "p_300",
+   "src": 1.3,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 3392,
+   "dur": 140,
+   "chunk": "p_300",
+   "src": 4.39,
+   "framing": "wide",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 3532,
+   "dur": 80,
+   "chunk": "p_300",
+   "src": 9.24,
+   "framing": "mid",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 3612,
+   "dur": 103,
+   "chunk": "p_300",
+   "src": 13.15,
+   "framing": "wide",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 3715,
+   "dur": 21,
+   "chunk": "p_300",
+   "src": 16.77,
+   "framing": "mid",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 3736,
+   "dur": 18,
+   "chunk": "p_300",
+   "src": 18.15,
+   "framing": "wide",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 3754,
+   "dur": 78,
+   "chunk": "p_300",
+   "src": 19.23,
+   "framing": "mid",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 3832,
+   "dur": 57,
+   "chunk": "p_300",
+   "src": 22.13,
+   "framing": "wide",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 3889,
+   "dur": 130,
+   "chunk": "p_300",
+   "src": 24.2,
+   "framing": "wide",
+   "bw": true,
+   "punch": false
+  },
+  {
+   "from": 4019,
+   "dur": 95,
+   "chunk": "p_300",
+   "src": 28.55,
+   "framing": "wide",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 4114,
+   "dur": 36,
+   "chunk": "p_300",
+   "src": 31.667,
+   "framing": "wide",
+   "bw": false,
+   "punch": false
+  }
+ ],
+ "voice": [
+  {
+   "from": 0,
+   "dur": 37,
+   "src": 1.24
+  },
+  {
+   "from": 37,
+   "dur": 29,
+   "src": 2.69
+  },
+  {
+   "from": 66,
+   "dur": 73,
+   "src": 3.88
+  },
+  {
+   "from": 139,
+   "dur": 12,
+   "src": 6.94
+  },
+  {
+   "from": 151,
+   "dur": 7,
+   "src": 27.25
+  },
+  {
+   "from": 158,
+   "dur": 58,
+   "src": 27.7
+  },
+  {
+   "from": 216,
+   "dur": 22,
+   "src": 29.85
+  },
+  {
+   "from": 238,
+   "dur": 51,
+   "src": 52.6
+  },
+  {
+   "from": 289,
+   "dur": 77,
+   "src": 185.05
+  },
+  {
+   "from": 366,
+   "dur": 50,
+   "src": 187.92
+  },
+  {
+   "from": 416,
+   "dur": 53,
+   "src": 189.7
+  },
+  {
+   "from": 469,
+   "dur": 158,
+   "src": 191.63
+  },
+  {
+   "from": 627,
+   "dur": 16,
+   "src": 197.0
+  },
+  {
+   "from": 643,
+   "dur": 81,
+   "src": 197.91
+  },
+  {
+   "from": 724,
+   "dur": 110,
+   "src": 200.81
+  },
+  {
+   "from": 834,
+   "dur": 49,
+   "src": 205.27
+  },
+  {
+   "from": 883,
+   "dur": 105,
+   "src": 207.5
+  },
+  {
+   "from": 988,
+   "dur": 72,
+   "src": 211.0
+  },
+  {
+   "from": 1060,
+   "dur": 16,
+   "src": 213.4
+  },
+  {
+   "from": 1076,
+   "dur": 9,
+   "src": 214.07
+  },
+  {
+   "from": 1085,
+   "dur": 55,
+   "src": 214.49
+  },
+  {
+   "from": 1140,
+   "dur": 44,
+   "src": 216.47
+  },
+  {
+   "from": 1184,
+   "dur": 12,
+   "src": 218.26
+  },
+  {
+   "from": 1196,
+   "dur": 95,
+   "src": 219.25
+  },
+  {
+   "from": 1291,
+   "dur": 210,
+   "src": 222.68
+  },
+  {
+   "from": 1501,
+   "dur": 69,
+   "src": 229.84
+  },
+  {
+   "from": 1570,
+   "dur": 102,
+   "src": 233.4
+  },
+  {
+   "from": 1672,
+   "dur": 41,
+   "src": 236.93
+  },
+  {
+   "from": 1713,
+   "dur": 32,
+   "src": 239.01
+  },
+  {
+   "from": 1745,
+   "dur": 81,
+   "src": 240.22
+  },
+  {
+   "from": 1826,
+   "dur": 69,
+   "src": 243.0
+  },
+  {
+   "from": 1895,
+   "dur": 101,
+   "src": 246.95
+  },
+  {
+   "from": 1996,
+   "dur": 127,
+   "src": 250.68
+  },
+  {
+   "from": 2123,
+   "dur": 74,
+   "src": 255.89
+  },
+  {
+   "from": 2197,
+   "dur": 68,
+   "src": 258.48
+  },
+  {
+   "from": 2265,
+   "dur": 87,
+   "src": 260.8
+  },
+  {
+   "from": 2352,
+   "dur": 9,
+   "src": 264.31
+  },
+  {
+   "from": 2361,
+   "dur": 171,
+   "src": 265.3
+  },
+  {
+   "from": 2532,
+   "dur": 48,
+   "src": 271.0
+  },
+  {
+   "from": 2580,
+   "dur": 48,
+   "src": 272.9
+  },
+  {
+   "from": 2628,
+   "dur": 26,
+   "src": 274.97
+  },
+  {
+   "from": 2654,
+   "dur": 100,
+   "src": 276.12
+  },
+  {
+   "from": 2754,
+   "dur": 71,
+   "src": 280.15
+  },
+  {
+   "from": 2825,
+   "dur": 121,
+   "src": 282.9
+  },
+  {
+   "from": 2946,
+   "dur": 67,
+   "src": 287.71
+  },
+  {
+   "from": 3013,
+   "dur": 165,
+   "src": 290.9
+  },
+  {
+   "from": 3178,
+   "dur": 12,
+   "src": 296.61
+  },
+  {
+   "from": 3190,
+   "dur": 118,
+   "src": 297.13
+  },
+  {
+   "from": 3308,
+   "dur": 84,
+   "src": 301.3
+  },
+  {
+   "from": 3392,
+   "dur": 140,
+   "src": 304.39
+  },
+  {
+   "from": 3532,
+   "dur": 80,
+   "src": 309.24
+  },
+  {
+   "from": 3612,
+   "dur": 103,
+   "src": 313.15
+  },
+  {
+   "from": 3715,
+   "dur": 21,
+   "src": 316.77
+  },
+  {
+   "from": 3736,
+   "dur": 18,
+   "src": 318.15
+  },
+  {
+   "from": 3754,
+   "dur": 78,
+   "src": 319.23
+  },
+  {
+   "from": 3832,
+   "dur": 57,
+   "src": 322.13
+  },
+  {
+   "from": 3889,
+   "dur": 130,
+   "src": 324.2
+  },
+  {
+   "from": 4019,
+   "dur": 95,
+   "src": 328.55
+  }
+ ],
+ "captions": [
+  {
+   "from": 0,
+   "dur": 74,
+   "bts": true,
+   "words": [
+    {
+     "text": "Я",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "включила!",
+     "at": 13,
+     "em": true
+    },
+    {
+     "text": "Я",
+     "at": 33,
+     "em": false
+    },
+    {
+     "text": "включила!",
+     "at": 40,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 74,
+   "dur": 65,
+   "bts": true,
+   "words": [
+    {
+     "text": "Так,",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "тепер",
+     "at": 17,
+     "em": false
+    },
+    {
+     "text": "мені",
+     "at": 28,
+     "em": false
+    },
+    {
+     "text": "сісти.",
+     "at": 37,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 139,
+   "dur": 15,
+   "bts": true,
+   "words": [
+    {
+     "text": "Нормально.",
+     "at": 0,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 154,
+   "dur": 37,
+   "bts": true,
+   "words": [
+    {
+     "text": "Щоб",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "мені",
+     "at": 9,
+     "em": false
+    },
+    {
+     "text": "гарно",
+     "at": 15,
+     "em": false
+    },
+    {
+     "text": "виглядати",
+     "at": 21,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 369,
+   "dur": 52,
+   "bts": false,
+   "words": [
+    {
+     "text": "Палаючі",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "дедлайни.",
+     "at": 24,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 421,
+   "dur": 48,
+   "bts": false,
+   "words": [
+    {
+     "text": "Палаючі",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "дедлайни.",
+     "at": 23,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 469,
+   "dur": 69,
+   "bts": false,
+   "words": [
+    {
+     "text": "Творчий",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "ступор",
+     "at": 23,
+     "em": false
+    },
+    {
+     "text": "—",
+     "at": 29,
+     "em": false
+    },
+    {
+     "text": "це",
+     "at": 35,
+     "em": false
+    },
+    {
+     "text": "одразу",
+     "at": 41,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 538,
+   "dur": 50,
+   "bts": false,
+   "words": [
+    {
+     "text": "стоп",
+     "at": 0,
+     "em": true
+    },
+    {
+     "text": "на",
+     "at": 12,
+     "em": false
+    },
+    {
+     "text": "роботі.",
+     "at": 14,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 633,
+   "dur": 23,
+   "bts": false,
+   "words": [
+    {
+     "text": "На",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "жаль,",
+     "at": 12,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 656,
+   "dur": 63,
+   "bts": false,
+   "words": [
+    {
+     "text": "творчий",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "ступор",
+     "at": 18,
+     "em": false
+    },
+    {
+     "text": "буває.",
+     "at": 27,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 752,
+   "dur": 58,
+   "bts": false,
+   "words": [
+    {
+     "text": "Частіше,",
+     "at": 0,
+     "em": true
+    },
+    {
+     "text": "ніж",
+     "at": 11,
+     "em": false
+    },
+    {
+     "text": "хотілося",
+     "at": 22,
+     "em": false
+    },
+    {
+     "text": "б.",
+     "at": 40,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 810,
+   "dur": 51,
+   "bts": false,
+   "words": [
+    {
+     "text": "Взагалі",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "не",
+     "at": 11,
+     "em": false
+    },
+    {
+     "text": "хочеться!",
+     "at": 15,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 883,
+   "dur": 56,
+   "bts": false,
+   "words": [
+    {
+     "text": "Дуже",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "круто",
+     "at": 15,
+     "em": false
+    },
+    {
+     "text": "жива",
+     "at": 25,
+     "em": false
+    },
+    {
+     "text": "ялинка,",
+     "at": 38,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 939,
+   "dur": 42,
+   "bts": false,
+   "words": [
+    {
+     "text": "але",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "обираємо",
+     "at": 8,
+     "em": false
+    },
+    {
+     "text": "штучну,",
+     "at": 26,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 981,
+   "dur": 34,
+   "bts": false,
+   "words": [
+    {
+     "text": "тому",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "що",
+     "at": 6,
+     "em": false
+    },
+    {
+     "text": "прибирати",
+     "at": 10,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1015,
+   "dur": 22,
+   "bts": false,
+   "words": [
+    {
+     "text": "за",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "живою",
+     "at": 4,
+     "em": false
+    },
+    {
+     "text": "—",
+     "at": 20,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1037,
+   "dur": 27,
+   "bts": false,
+   "words": [
+    {
+     "text": "це",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "ще",
+     "at": 4,
+     "em": false
+    },
+    {
+     "text": "той",
+     "at": 8,
+     "em": false
+    },
+    {
+     "text": "квест.",
+     "at": 16,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 1064,
+   "dur": 33,
+   "bts": false,
+   "words": [
+    {
+     "text": "Я",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "також",
+     "at": 15,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1097,
+   "dur": 40,
+   "bts": false,
+   "words": [
+    {
+     "text": "обираю",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "штучну",
+     "at": 11,
+     "em": false
+    },
+    {
+     "text": "ялинку.",
+     "at": 23,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1137,
+   "dur": 58,
+   "bts": false,
+   "words": [
+    {
+     "text": "Хоча",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "дуже",
+     "at": 6,
+     "em": false
+    },
+    {
+     "text": "б",
+     "at": 14,
+     "em": false
+    },
+    {
+     "text": "хотілося",
+     "at": 22,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1213,
+   "dur": 39,
+   "bts": false,
+   "words": [
+    {
+     "text": "поринути",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "в",
+     "at": 13,
+     "em": false
+    },
+    {
+     "text": "минуле,",
+     "at": 16,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1252,
+   "dur": 45,
+   "bts": false,
+   "words": [
+    {
+     "text": "коли",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "тато",
+     "at": 5,
+     "em": false
+    },
+    {
+     "text": "йшов",
+     "at": 20,
+     "em": false
+    },
+    {
+     "text": "у",
+     "at": 36,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1297,
+   "dur": 110,
+   "bts": false,
+   "words": [
+    {
+     "text": "ліс,",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "приносив",
+     "at": 66,
+     "em": false
+    },
+    {
+     "text": "цю",
+     "at": 88,
+     "em": false
+    },
+    {
+     "text": "ялинку,",
+     "at": 93,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1407,
+   "dur": 41,
+   "bts": false,
+   "words": [
+    {
+     "text": "було",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "багато",
+     "at": 4,
+     "em": false
+    },
+    {
+     "text": "снігу.",
+     "at": 15,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1448,
+   "dur": 47,
+   "bts": false,
+   "words": [
+    {
+     "text": "Така",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "ностальгія.",
+     "at": 11,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 1501,
+   "dur": 44,
+   "bts": false,
+   "words": [
+    {
+     "text": "Одразу",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "згадується",
+     "at": 20,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1545,
+   "dur": 42,
+   "bts": false,
+   "words": [
+    {
+     "text": "наше",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "дитинство.",
+     "at": 6,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 1672,
+   "dur": 41,
+   "bts": false,
+   "words": [
+    {
+     "text": "Оплачена",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "відпустка.",
+     "at": 18,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 1713,
+   "dur": 44,
+   "bts": false,
+   "words": [
+    {
+     "text": "Тут",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "мови",
+     "at": 21,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1757,
+   "dur": 33,
+   "bts": false,
+   "words": [
+    {
+     "text": "немає,",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "я",
+     "at": 9,
+     "em": false
+    },
+    {
+     "text": "також",
+     "at": 13,
+     "em": false
+    },
+    {
+     "text": "обираю",
+     "at": 20,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 1790,
+   "dur": 39,
+   "bts": false,
+   "words": [
+    {
+     "text": "оплачену",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "відпустку.",
+     "at": 15,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 1829,
+   "dur": 76,
+   "bts": false,
+   "words": [
+    {
+     "text": "Відпустка",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "вже",
+     "at": 13,
+     "em": false
+    },
+    {
+     "text": "звучить",
+     "at": 26,
+     "em": false
+    },
+    {
+     "text": "добре!",
+     "at": 40,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 1996,
+   "dur": 36,
+   "bts": false,
+   "words": [
+    {
+     "text": "З",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "експертами,",
+     "at": 12,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2032,
+   "dur": 41,
+   "bts": false,
+   "words": [
+    {
+     "text": "тому",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "що",
+     "at": 8,
+     "em": false
+    },
+    {
+     "text": "я",
+     "at": 17,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2073,
+   "dur": 50,
+   "bts": false,
+   "words": [
+    {
+     "text": "завжди",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "дізнаюся",
+     "at": 7,
+     "em": false
+    },
+    {
+     "text": "щось",
+     "at": 23,
+     "em": false
+    },
+    {
+     "text": "нове.",
+     "at": 34,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 2123,
+   "dur": 35,
+   "bts": false,
+   "words": [
+    {
+     "text": "А",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "я",
+     "at": 1,
+     "em": false
+    },
+    {
+     "text": "люблю",
+     "at": 7,
+     "em": false
+    },
+    {
+     "text": "працювати",
+     "at": 15,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2158,
+   "dur": 53,
+   "bts": false,
+   "words": [
+    {
+     "text": "з",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "товарним",
+     "at": 5,
+     "em": false
+    },
+    {
+     "text": "бізнесом.",
+     "at": 17,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2219,
+   "dur": 58,
+   "bts": false,
+   "words": [
+    {
+     "text": "Прям",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "обожнюю!",
+     "at": 22,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 2352,
+   "dur": 13,
+   "bts": false,
+   "words": [
+    {
+     "text": "Шуба.",
+     "at": 0,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 2365,
+   "dur": 42,
+   "bts": false,
+   "words": [
+    {
+     "text": "Я",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "обираю",
+     "at": 21,
+     "em": false
+    },
+    {
+     "text": "і",
+     "at": 42,
+     "em": false
+    },
+    {
+     "text": "те,",
+     "at": 42,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2407,
+   "dur": 13,
+   "bts": false,
+   "words": [
+    {
+     "text": "і",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "те.",
+     "at": 6,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2420,
+   "dur": 50,
+   "bts": false,
+   "words": [
+    {
+     "text": "Хоча",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "люблю",
+     "at": 14,
+     "em": false
+    },
+    {
+     "text": "шубу",
+     "at": 18,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2470,
+   "dur": 54,
+   "bts": false,
+   "words": [
+    {
+     "text": "найбільше,",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "але",
+     "at": 19,
+     "em": false
+    },
+    {
+     "text": "моя",
+     "at": 26,
+     "em": false
+    },
+    {
+     "text": "донечка",
+     "at": 39,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 2524,
+   "dur": 54,
+   "bts": false,
+   "words": [
+    {
+     "text": "любить",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "олів'є.",
+     "at": 18,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2580,
+   "dur": 48,
+   "bts": false,
+   "words": [
+    {
+     "text": "Але",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "шуба",
+     "at": 6,
+     "em": false
+    },
+    {
+     "text": "з",
+     "at": 23,
+     "em": false
+    },
+    {
+     "text": "яблуком!",
+     "at": 28,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 2628,
+   "dur": 44,
+   "bts": false,
+   "words": [
+    {
+     "text": "Так,",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "точно!",
+     "at": 8,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2693,
+   "dur": 82,
+   "bts": false,
+   "words": [
+    {
+     "text": "Я",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "також",
+     "at": 22,
+     "em": false
+    },
+    {
+     "text": "обираю",
+     "at": 33,
+     "em": false
+    },
+    {
+     "text": "з",
+     "at": 43,
+     "em": false
+    },
+    {
+     "text": "яблуком.",
+     "at": 46,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 2826,
+   "dur": 32,
+   "bts": false,
+   "words": [
+    {
+     "text": "Хотілося",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "б",
+     "at": 10,
+     "em": false
+    },
+    {
+     "text": "органічне",
+     "at": 14,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 2858,
+   "dur": 46,
+   "bts": false,
+   "words": [
+    {
+     "text": "просування,",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "але",
+     "at": 22,
+     "em": false
+    },
+    {
+     "text": "платна",
+     "at": 31,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2904,
+   "dur": 42,
+   "bts": false,
+   "words": [
+    {
+     "text": "реклама",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "краще",
+     "at": 12,
+     "em": false
+    },
+    {
+     "text": "заходить.",
+     "at": 21,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 2946,
+   "dur": 52,
+   "bts": false,
+   "words": [
+    {
+     "text": "Я",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "обираю",
+     "at": 4,
+     "em": false
+    },
+    {
+     "text": "платну",
+     "at": 19,
+     "em": false
+    },
+    {
+     "text": "рекламу.",
+     "at": 36,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 2998,
+   "dur": 20,
+   "bts": false,
+   "words": [
+    {
+     "text": "Чому?",
+     "at": 0,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3018,
+   "dur": 63,
+   "bts": false,
+   "words": [
+    {
+     "text": "Тому",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "що",
+     "at": 20,
+     "em": false
+    },
+    {
+     "text": "я",
+     "at": 27,
+     "em": false
+    },
+    {
+     "text": "вважаю:",
+     "at": 41,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3081,
+   "dur": 38,
+   "bts": false,
+   "words": [
+    {
+     "text": "ваш",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "красивий",
+     "at": 10,
+     "em": false
+    },
+    {
+     "text": "профіль,",
+     "at": 24,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3119,
+   "dur": 41,
+   "bts": false,
+   "words": [
+    {
+     "text": "як",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "ви",
+     "at": 5,
+     "em": false
+    },
+    {
+     "text": "його",
+     "at": 7,
+     "em": false
+    },
+    {
+     "text": "ведете,",
+     "at": 15,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3160,
+   "dur": 65,
+   "bts": false,
+   "words": [
+    {
+     "text": "ніхто",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "не",
+     "at": 40,
+     "em": false
+    },
+    {
+     "text": "побачить",
+     "at": 46,
+     "em": false
+    },
+    {
+     "text": "без",
+     "at": 60,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3225,
+   "dur": 38,
+   "bts": false,
+   "words": [
+    {
+     "text": "платної",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "реклами.",
+     "at": 14,
+     "em": false
+    },
+    {
+     "text": "На",
+     "at": 28,
+     "em": false
+    },
+    {
+     "text": "жаль,",
+     "at": 33,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3263,
+   "dur": 38,
+   "bts": false,
+   "words": [
+    {
+     "text": "зараз",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "органіка",
+     "at": 8,
+     "em": false
+    },
+    {
+     "text": "дуже",
+     "at": 21,
+     "em": false
+    },
+    {
+     "text": "погано",
+     "at": 26,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 3301,
+   "dur": 13,
+   "bts": false,
+   "words": [
+    {
+     "text": "працює.",
+     "at": 0,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3314,
+   "dur": 41,
+   "bts": false,
+   "words": [
+    {
+     "text": "Треба",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "вірусний",
+     "at": 11,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3355,
+   "dur": 55,
+   "bts": false,
+   "words": [
+    {
+     "text": "контент",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "знімати,",
+     "at": 11,
+     "em": false
+    },
+    {
+     "text": "щоб",
+     "at": 26,
+     "em": false
+    },
+    {
+     "text": "виходити",
+     "at": 31,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3410,
+   "dur": 63,
+   "bts": false,
+   "words": [
+    {
+     "text": "в",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "рекомендації.",
+     "at": 5,
+     "em": false
+    },
+    {
+     "text": "Треба",
+     "at": 30,
+     "em": false
+    },
+    {
+     "text": "кожен",
+     "at": 38,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3473,
+   "dur": 48,
+   "bts": false,
+   "words": [
+    {
+     "text": "день",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "щось",
+     "at": 5,
+     "em": false
+    },
+    {
+     "text": "знімати.",
+     "at": 13,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3521,
+   "dur": 50,
+   "bts": false,
+   "words": [
+    {
+     "text": "Тому",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "без",
+     "at": 14,
+     "em": false
+    },
+    {
+     "text": "платної",
+     "at": 21,
+     "em": false
+    },
+    {
+     "text": "реклами",
+     "at": 40,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3571,
+   "dur": 47,
+   "bts": false,
+   "words": [
+    {
+     "text": "зараз",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "просто",
+     "at": 13,
+     "em": false
+    },
+    {
+     "text": "нікуди.",
+     "at": 21,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 3618,
+   "dur": 59,
+   "bts": true,
+   "words": [
+    {
+     "text": "Самі",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "нею",
+     "at": 19,
+     "em": false
+    },
+    {
+     "text": "користуємося.",
+     "at": 23,
+     "em": true
+    }
+   ]
+  },
+  {
+   "from": 3687,
+   "dur": 67,
+   "bts": true,
+   "words": [
+    {
+     "text": "Так.",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "І",
+     "at": 19,
+     "em": false
+    },
+    {
+     "text": "що?",
+     "at": 28,
+     "em": false
+    },
+    {
+     "text": "І",
+     "at": 47,
+     "em": false
+    },
+    {
+     "text": "все?",
+     "at": 51,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3754,
+   "dur": 37,
+   "bts": true,
+   "words": [
+    {
+     "text": "Як",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "ми",
+     "at": 6,
+     "em": false
+    },
+    {
+     "text": "маємо",
+     "at": 11,
+     "em": false
+    },
+    {
+     "text": "закінчувати",
+     "at": 20,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3791,
+   "dur": 56,
+   "bts": true,
+   "words": [
+    {
+     "text": "цю",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "штуку?",
+     "at": 12,
+     "em": false
+    },
+    {
+     "text": "Зе",
+     "at": 41,
+     "em": false
+    },
+    {
+     "text": "енд?",
+     "at": 46,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3847,
+   "dur": 71,
+   "bts": true,
+   "words": [
+    {
+     "text": "Так.",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "Давай",
+     "at": 19,
+     "em": false
+    },
+    {
+     "text": "я",
+     "at": 30,
+     "em": false
+    },
+    {
+     "text": "пишу.",
+     "at": 35,
+     "em": true
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "from": 289,
+   "n": 7,
+   "text": "Палаючі дедлайни чи творчий ступор?",
+   "chip": "Дедлайни / ступор",
+   "dur": 97,
+   "until": 830
+  },
+  {
+   "from": 834,
+   "n": 8,
+   "text": "Жива ялинка чи штучна?",
+   "chip": "Ялинка",
+   "dur": 69,
+   "until": 1566
+  },
+  {
+   "from": 1570,
+   "n": 9,
+   "text": "Під ялинку: новий MacBook чи оплачена відпустка?",
+   "chip": "MacBook / відпустка",
+   "dur": 120,
+   "until": 1891
+  },
+  {
+   "from": 1895,
+   "n": 10,
+   "text": "Експерти чи товарний бізнес?",
+   "chip": "Експерти / товарка",
+   "dur": 120,
+   "until": 2261
+  },
+  {
+   "from": 2265,
+   "n": 11,
+   "text": "На новорічний стіл: олів'є чи шуба?",
+   "chip": "Олів'є / шуба",
+   "dur": 107,
+   "until": 2750
+  },
+  {
+   "from": 2754,
+   "n": 12,
+   "text": "Органічне просування чи платна реклама?",
+   "chip": "Органіка / реклама",
+   "dur": 91,
+   "until": 3610
+  }
+ ],
+ "bts": [
+  {
+   "from": 0,
+   "dur": 238,
+   "label": "перший дубль"
+  },
+  {
+   "from": 3612,
+   "dur": 277,
+   "label": "а як закінчити?"
+  }
+ ],
+ "sfx": [
+  {
+   "at": 0,
+   "name": "scratch",
+   "vol": 0.28
+  },
+  {
+   "at": 238,
+   "name": "chime",
+   "vol": 0.4
+  },
+  {
+   "at": 286,
+   "name": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "at": 291,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "at": 831,
+   "name": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "at": 836,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "at": 1567,
+   "name": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "at": 1572,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "at": 1892,
+   "name": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "at": 1897,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "at": 2262,
+   "name": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "at": 2267,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "at": 2751,
+   "name": "whoosh",
+   "vol": 0.35
+  },
+  {
+   "at": 2756,
+   "name": "pop",
+   "vol": 0.3
+  },
+  {
+   "at": 3612,
+   "name": "scratch",
+   "vol": 0.28
+  },
+  {
+   "at": 3927,
+   "name": "chime",
+   "vol": 0.45
+  },
+  {
+   "at": 4001,
+   "name": "ding",
+   "vol": 0.4
+  }
+ ],
+ "tomato": null,
+ "title": {
+  "from": 238,
+  "dur": 51
+ },
+ "ps": null,
+ "finale": {
+  "from": 3889,
+  "dur": 130,
+  "kind": "end",
+  "draw": 38,
+  "drawDur": 75
+ },
+ "kisses": {
+  "from": 4019,
+  "dur": 131
+ },
+ "musicDuck": [
+  {
+   "from": 238,
+   "dur": 51
+  },
+  {
+   "from": 283,
+   "dur": 10
+  },
+  {
+   "from": 828,
+   "dur": 10
+  },
+  {
+   "from": 1564,
+   "dur": 10
+  },
+  {
+   "from": 1889,
+   "dur": 10
+  },
+  {
+   "from": 2259,
+   "dur": 10
+  },
+  {
+   "from": 2748,
+   "dur": 10
+  },
+  {
+   "from": 3889,
+   "dur": 130
+  },
+  {
+   "from": 4019,
+   "dur": 131
+  }
+ ]
+}

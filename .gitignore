@@ -12,3 +12,5 @@ __pycache__/
 # Viktoria blitz footage chunks: rebuilt by scripts/viktoria_blitz_prepare.sh
 brands/viktoria/assets/video/src_*.mp4
 brands/viktoria/assets/audio/voice-clean.m4a
+brands/viktoria/assets/audio/voice2-clean.m4a
+brands/viktoria/assets/video2/

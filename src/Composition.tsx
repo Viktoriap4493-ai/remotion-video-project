@@ -30,6 +30,9 @@ import {
 } from "../brands/lazerhall/demo/LazerhallStyleDemo";
 import { IPL_REEL_DURATION, IplReel } from "../brands/lazerhall/reels/IplReel";
 import { BLITZ_DURATION, BlitzReel } from "../brands/viktoria/reels/BlitzReel";
+import { BlitzEpisode, EpisodeTimeline } from "../brands/viktoria/reels/BlitzEpisode";
+import blitzPart1 from "../brands/viktoria/reels/blitz2-part1.json";
+import blitzPart2 from "../brands/viktoria/reels/blitz2-part2.json";
 import {
   IplTherapyReel,
   MicroneedlingRfReel,
@@ -405,5 +408,26 @@ export const ViktoriaBlitzComposition = () => {
       width={1080}
       height={1920}
     />
+  );
+};
+
+const BLITZ_PARTS = [blitzPart1, blitzPart2] as unknown as EpisodeTimeline[];
+
+export const ViktoriaBlitzPartsComposition = () => {
+  return (
+    <>
+      {BLITZ_PARTS.map((tl) => (
+        <RemotionComposition
+          key={tl.part}
+          id={`ViktoriaNewYearBlitzPart${tl.part}`}
+          component={BlitzEpisode}
+          defaultProps={{ tl }}
+          durationInFrames={tl.duration}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+      ))}
+    </>
   );
 };

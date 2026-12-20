@@ -22,6 +22,7 @@ import {
   SmasDecember50Composition,
   SmasDecemberComposition,
   ViktoriaBlitzComposition,
+  ViktoriaBlitzPartsComposition,
 } from "./Composition";
 
 export const RemotionRoot: React.FC = () => {
@@ -49,6 +50,7 @@ export const RemotionRoot: React.FC = () => {
       <LazerhallIplReelComposition />
       <ProcedureReelCompositions />
       <ViktoriaBlitzComposition />
+      <ViktoriaBlitzPartsComposition />
     </>
   );
 };
