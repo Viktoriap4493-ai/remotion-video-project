@@ -29,6 +29,7 @@ import {
   LazerhallStyleDemo,
 } from "../brands/lazerhall/demo/LazerhallStyleDemo";
 import { IPL_REEL_DURATION, IplReel } from "../brands/lazerhall/reels/IplReel";
+import { BLITZ_DURATION, BlitzReel } from "../brands/viktoria/reels/BlitzReel";
 import {
   IplTherapyReel,
   MicroneedlingRfReel,
@@ -388,6 +389,19 @@ export const SmasDecember50Composition = () => {
       defaultProps={{ december: true, decemberDiscount: "-50%" }}
       durationInFrames={Smas.DURATION_IN_FRAMES}
       fps={Smas.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
+
+export const ViktoriaBlitzComposition = () => {
+  return (
+    <RemotionComposition
+      id="ViktoriaNewYearBlitz"
+      component={BlitzReel}
+      durationInFrames={BLITZ_DURATION}
+      fps={30}
       width={1080}
       height={1920}
     />
