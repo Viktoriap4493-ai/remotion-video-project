@@ -37,7 +37,7 @@ type Shot = {
 };
 
 const V = ASSETS.video;
-// kiwi-1 is a 720p phone clip: keep its zoom low. kiwi-2 is 4K, so it takes the close-ups.
+// Both kiwi clips are 4K, so close-ups stay sharp.
 const K1: [number, number] = [0.57, 0.38];
 const K2: [number, number] = [0.47, 0.42];
 
@@ -46,19 +46,19 @@ const SHOTS: Shot[] = [
   // Cropped in: the client's leg sits in the bottom-left corner of this take.
   { src: V.nastyaTurn, start: 0, end: 1.73, rate: 0.96, look: "nastya", focus: [0.62, 0.36], zoom: 1.3, in: "none" },
   { src: V.kiwi2, start: 0.2, end: 2.66, rate: 0.6, look: "kiwi", focus: K2, zoom: 1.55, in: "flash" },
-  { src: V.kiwi1, start: 0.0, end: 3.66, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.25, in: "whip" },
+  { src: V.kiwi1, start: 0.0, end: 3.66, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.6, in: "whip" },
   { src: V.nastyaGloves, start: 0.0, end: 4.64, look: "nastya", in: "punch" },
   { src: V.kiwi2, start: 1.0, end: 5.61, rate: 0.6, look: "kiwi", focus: K2, zoom: 2.1, in: "twist" },
   // 0:18.57 of the 26 s reel; cropped in to hide the client's leg at the bottom.
   { src: V.nastyaSpatulaSeated, start: 0.3, end: 6.59, look: "nastya", focus: [0.6, 0.38], zoom: 1.3, in: "punch" },
-  { src: V.kiwi1, start: 8.3, end: 7.63, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.25, in: "whip" },
+  { src: V.kiwi1, start: 8.3, end: 7.63, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.6, in: "whip" },
   { src: V.nastyaSpatulaFace, start: 0.0, end: 8.77, look: "nastya", in: "punch" },
   { src: V.kiwi2, start: 2.0, end: 9.74, rate: 0.6, look: "kiwi", focus: K2, zoom: 1.9, in: "whip" },
-  { src: V.kiwi1, start: 6.2, end: 10.72, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.25, in: "twist" },
+  { src: V.kiwi1, start: 6.2, end: 10.72, rate: 0.7, look: "kiwi", focus: K1, zoom: 1.6, in: "twist" },
   { src: V.nastyaLook, start: 0.0, end: 11.7, rate: 0.95, look: "nastyaDark", in: "flash" },
   { src: V.kiwi2, start: 2.6, end: 12.67, rate: 0.6, look: "kiwi", focus: K2, zoom: 2.1, in: "whip" },
   { src: V.nastyaGloves, start: 0.95, end: 13.65, look: "nastya", in: "punch" },
-  { src: V.kiwi1, start: 9.3, end: 14.62, rate: 0.6, look: "kiwi", focus: K1, zoom: 1.25, in: "twist" },
+  { src: V.kiwi1, start: 9.3, end: 14.62, rate: 0.6, look: "kiwi", focus: K1, zoom: 1.6, in: "twist" },
   { src: V.kiwi2, start: 3.4, end: 15.6, rate: 0.6, look: "kiwi", focus: K2, zoom: 1.6, in: "whip" },
   { src: V.nastyaRaiseSpatula, start: 0.0, end: 16.57, look: "nastya", in: "flash" },
   { src: V.nastyaCrossedArms, start: 0.0, end: 20.0, rate: 0.34, look: "nastya", in: "punch" },
