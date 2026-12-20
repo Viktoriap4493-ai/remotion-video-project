@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Easing,
+  Img,
   Sequence,
   continueRender,
   delayRender,
@@ -26,11 +27,27 @@ import { SFX, MUSIC2, VOICE2, TOMATO, CHUNKS2 } from "../components/assets";
 // cover a face.
 
 type Framing = "wide" | "grey" | "black" | "mid";
-type Shot = { from: number; dur: number; chunk: string; src: number; framing: Framing; bw: boolean; punch: boolean; zoomTo?: number };
+type Shot = {
+  from: number;
+  dur: number;
+  chunk: string;
+  src: number;
+  framing: Framing;
+  bw: boolean;
+  punch: boolean;
+  zoomTo?: number;
+};
 type Clip = { from: number; dur: number; src: number };
 type Word = { text: string; at: number; em: boolean };
 type Caption = { from: number; dur: number; bts: boolean; words: Word[] };
-type Question = { from: number; dur: number; until: number; n: number; text: string; chip: string };
+type Question = {
+  from: number;
+  dur: number;
+  until: number;
+  n: number;
+  text: string;
+  chip: string;
+};
 type Span = { from: number; dur: number; label?: string };
 type Cue = { at: number; name: keyof typeof SFX; vol: number };
 
@@ -70,8 +87,15 @@ const FRAMES: Record<Framing, { scale: number; x: number; y: number }> = {
 const ShotView: React.FC<{ shot: Shot }> = ({ shot }) => {
   const frame = useCurrentFrame();
   const f = FRAMES[shot.framing];
-  const drift = interpolate(frame, [0, shot.dur], [0, shot.zoomTo ?? 0.008], clamp);
-  const punch = shot.punch ? interpolate(frame, [0, 8], [0.015, 0], { ...clamp, easing: ease }) : 0;
+  const drift = interpolate(
+    frame,
+    [0, shot.dur],
+    [0, shot.zoomTo ?? 0.008],
+    clamp,
+  );
+  const punch = shot.punch
+    ? interpolate(frame, [0, 8], [0.015, 0], { ...clamp, easing: ease })
+    : 0;
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: C.black }}>
       <AbsoluteFill
@@ -96,7 +120,10 @@ const ShotView: React.FC<{ shot: Shot }> = ({ shot }) => {
 
 // ---------- snow ----------
 
-const Snow: React.FC<{ dur: number; count?: number }> = ({ dur, count = 46 }) => {
+const Snow: React.FC<{ dur: number; count?: number }> = ({
+  dur,
+  count = 46,
+}) => {
   const frame = useCurrentFrame();
   const fade = interpolate(frame, [0, 15, dur - 15, dur], [0, 1, 1, 0], clamp);
   return (
@@ -130,18 +157,33 @@ const Snow: React.FC<{ dur: number; count?: number }> = ({ dur, count = 46 }) =>
 
 // ---------- title ----------
 
-const Title: React.FC<{ dur: number; part: 1 | 2 }> = ({ dur, part }) => {
+const Title: React.FC<{ dur: number; part: 1 | 2; pill?: string }> = ({
+  dur,
+  part,
+  pill = C.pink,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const inA = spring({ frame, fps, config: { damping: 200 } });
   const inB = spring({ frame: frame - 6, fps, config: { damping: 200 } });
-  const inC = spring({ frame: frame - 12, fps, config: { damping: 14, stiffness: 160 } });
+  const inC = spring({
+    frame: frame - 12,
+    fps,
+    config: { damping: 14, stiffness: 160 },
+  });
   const tagIn = spring({ frame: frame - 18, fps, config: { damping: 16 } });
   const out = interpolate(frame, [dur - 10, dur], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ opacity: out }}>
       {/* above the heads */}
-      <div style={{ position: "absolute", top: 250, width: "100%", textAlign: "center" }}>
+      <div
+        style={{
+          position: "absolute",
+          top: 250,
+          width: "100%",
+          textAlign: "center",
+        }}
+      >
         <div
           style={{
             fontFamily: INTER,
@@ -176,24 +218,78 @@ const Title: React.FC<{ dur: number; part: 1 | 2 }> = ({ dur, part }) => {
         </div>
       </div>
       {/* at chest height, below the faces */}
-      <div style={{ position: "absolute", top: 985, width: "100%", display: "flex", justifyContent: "center" }}>
+      <div
+        style={{
+          position: "absolute",
+          top: 985,
+          width: "100%",
+          display: "flex",
+          justifyContent: "center",
+        }}
+      >
         <div
           style={{
             display: "inline-flex",
             alignItems: "center",
             gap: 14,
             padding: "14px 30px",
-            backgroundColor: C.pink,
+            backgroundColor: pill,
             borderRadius: 60,
             transform: `scale(${inC}) rotate(-2deg)`,
             boxShadow: "0 10px 30px rgba(0,0,0,0.25)",
           }}
         >
-          <span style={{ fontFamily: INTER, fontWeight: 900, fontSize: 38, color: C.black }}>ЧАСТИНА {part}</span>
-          <span style={{ fontFamily: INTER, fontWeight: 400, fontSize: 38, color: C.brown }}>|</span>
-          <span style={{ fontFamily: INTER, fontWeight: 900, fontSize: 38, color: C.black }}>SMM</span>
-          <span style={{ fontFamily: INTER, fontWeight: 400, fontStyle: "italic", fontSize: 34, color: C.brown }}>vs</span>
-          <span style={{ fontFamily: INTER, fontWeight: 900, fontSize: 38, color: C.black }}>ТАРГЕТОЛОГ</span>
+          <span
+            style={{
+              fontFamily: INTER,
+              fontWeight: 900,
+              fontSize: 38,
+              color: C.black,
+            }}
+          >
+            ЧАСТИНА {part}
+          </span>
+          <span
+            style={{
+              fontFamily: INTER,
+              fontWeight: 400,
+              fontSize: 38,
+              color: C.brown,
+            }}
+          >
+            |
+          </span>
+          <span
+            style={{
+              fontFamily: INTER,
+              fontWeight: 900,
+              fontSize: 38,
+              color: C.black,
+            }}
+          >
+            SMM
+          </span>
+          <span
+            style={{
+              fontFamily: INTER,
+              fontWeight: 400,
+              fontStyle: "italic",
+              fontSize: 34,
+              color: C.brown,
+            }}
+          >
+            vs
+          </span>
+          <span
+            style={{
+              fontFamily: INTER,
+              fontWeight: 900,
+              fontSize: 38,
+              color: C.black,
+            }}
+          >
+            ТАРГЕТОЛОГ
+          </span>
         </div>
       </div>
       <RoleTag x={90} y={1185} text="SMM" progress={tagIn} />
@@ -203,7 +299,12 @@ const Title: React.FC<{ dur: number; part: 1 | 2 }> = ({ dur, part }) => {
 };
 
 // Same face and colour as the title, no plate.
-const RoleTag: React.FC<{ x: number; y: number; text: string; progress: number }> = ({ x, y, text, progress }) => (
+const RoleTag: React.FC<{
+  x: number;
+  y: number;
+  text: string;
+  progress: number;
+}> = ({ x, y, text, progress }) => (
   <div
     style={{
       position: "absolute",
@@ -225,11 +326,17 @@ const RoleTag: React.FC<{ x: number; y: number; text: string; progress: number }
 
 // ---------- question card + chip + progress ----------
 
-const QuestionCard: React.FC<{ q: Question; total: number }> = ({ q, total }) => {
+const QuestionCard: React.FC<{ q: Question; total: number }> = ({
+  q,
+  total,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({ frame, fps, config: { damping: 18, stiffness: 140 } });
-  const exit = interpolate(frame, [q.dur - 8, q.dur], [0, 1], { ...clamp, easing: ease });
+  const exit = interpolate(frame, [q.dur - 8, q.dur], [0, 1], {
+    ...clamp,
+    easing: ease,
+  });
   const words = q.text.split(" ");
   return (
     <AbsoluteFill>
@@ -247,7 +354,13 @@ const QuestionCard: React.FC<{ q: Question; total: number }> = ({ q, total }) =>
           opacity: Math.min(enter, 1 - exit),
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
           <div
             style={{
               backgroundColor: C.pink,
@@ -262,7 +375,15 @@ const QuestionCard: React.FC<{ q: Question; total: number }> = ({ q, total }) =>
           >
             ПИТАННЯ {String(q.n).padStart(2, "0")}
           </div>
-          <div style={{ fontFamily: INTER, fontWeight: 700, fontSize: 26, color: C.brown, letterSpacing: 2 }}>
+          <div
+            style={{
+              fontFamily: INTER,
+              fontWeight: 700,
+              fontSize: 26,
+              color: C.brown,
+              letterSpacing: 2,
+            }}
+          >
             {String(q.n).padStart(2, "0")}/{total}
           </div>
         </div>
@@ -279,7 +400,10 @@ const QuestionCard: React.FC<{ q: Question; total: number }> = ({ q, total }) =>
           }}
         >
           {words.map((w, i) => {
-            const p = interpolate(frame, [4 + i * 2.5, 12 + i * 2.5], [0, 1], { ...clamp, easing: ease });
+            const p = interpolate(frame, [4 + i * 2.5, 12 + i * 2.5], [0, 1], {
+              ...clamp,
+              easing: ease,
+            });
             const isOr = w.toLowerCase() === "чи";
             return (
               <span
@@ -304,13 +428,18 @@ const QuestionCard: React.FC<{ q: Question; total: number }> = ({ q, total }) =>
   );
 };
 
-const Chip: React.FC<{ q: Question; dur: number; hide: Span[] }> = ({ q, dur, hide }) => {
+const Chip: React.FC<{ q: Question; dur: number; hide: Span[] }> = ({
+  q,
+  dur,
+  hide,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const enter = spring({ frame, fps, config: { damping: 200 } });
   const exit = interpolate(frame, [dur - 6, dur], [1, 0], clamp);
   const abs = q.from + q.dur + frame;
-  if (hide.some((b) => abs >= b.from - 4 && abs < b.from + b.dur + 4)) return null;
+  if (hide.some((b) => abs >= b.from - 4 && abs < b.from + b.dur + 4))
+    return null;
   return (
     <div
       style={{
@@ -324,27 +453,73 @@ const Chip: React.FC<{ q: Question; dur: number; hide: Span[] }> = ({ q, dur, hi
         transform: `translateX(${(1 - enter) * -30}px)`,
       }}
     >
-      <div style={{ backgroundColor: C.brown, color: C.yellow, fontFamily: INTER, fontWeight: 900, fontSize: 28, padding: "10px 16px", borderRadius: 10 }}>
+      <div
+        style={{
+          backgroundColor: C.brown,
+          color: C.yellow,
+          fontFamily: INTER,
+          fontWeight: 900,
+          fontSize: 28,
+          padding: "10px 16px",
+          borderRadius: 10,
+        }}
+      >
         {String(q.n).padStart(2, "0")}
       </div>
-      <div style={{ backgroundColor: C.milk, color: C.brown, fontFamily: INTER, fontWeight: 700, fontSize: 28, padding: "10px 18px", borderRadius: 10 }}>
+      <div
+        style={{
+          backgroundColor: C.milk,
+          color: C.brown,
+          fontFamily: INTER,
+          fontWeight: 700,
+          fontSize: 28,
+          padding: "10px 18px",
+          borderRadius: 10,
+        }}
+      >
         {q.chip}
       </div>
     </div>
   );
 };
 
-const Progress: React.FC<{ qs: Question[]; total: number }> = ({ qs, total }) => {
+const Progress: React.FC<{ qs: Question[]; total: number }> = ({
+  qs,
+  total,
+}) => {
   const frame = useCurrentFrame();
   if (!qs.length) return null;
   const done = qs.filter((q) => q.from <= frame).length + (qs[0].n - 1);
   const first = qs[0].from;
   const last = qs[qs.length - 1].until;
-  const vis = interpolate(frame, [first, first + 10, last - 10, last], [0, 1, 1, 0], clamp);
+  const vis = interpolate(
+    frame,
+    [first, first + 10, last - 10, last],
+    [0, 1, 1, 0],
+    clamp,
+  );
   return (
-    <div style={{ position: "absolute", top: SAFE.top - 30, left: 70, right: 70, display: "flex", gap: 8, opacity: vis }}>
+    <div
+      style={{
+        position: "absolute",
+        top: SAFE.top - 30,
+        left: 70,
+        right: 70,
+        display: "flex",
+        gap: 8,
+        opacity: vis,
+      }}
+    >
       {Array.from({ length: total }, (_, i) => (
-        <div key={i} style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: i < done ? C.milk : "rgba(255,251,241,0.35)" }} />
+        <div
+          key={i}
+          style={{
+            flex: 1,
+            height: 6,
+            borderRadius: 3,
+            backgroundColor: i < done ? C.milk : "rgba(255,251,241,0.35)",
+          }}
+        />
       ))}
     </div>
   );
@@ -357,7 +532,16 @@ const CaptionView: React.FC<{ c: Caption }> = ({ c }) => {
   const { fps } = useVideoConfig();
   const enter = spring({ frame, fps, config: { damping: 20, stiffness: 220 } });
   return (
-    <div style={{ position: "absolute", left: 70, right: 70, top: 1330, display: "flex", justifyContent: "center" }}>
+    <div
+      style={{
+        position: "absolute",
+        left: 70,
+        right: 70,
+        top: 1330,
+        display: "flex",
+        justifyContent: "center",
+      }}
+    >
       <div
         style={{
           maxWidth: 900,
@@ -381,7 +565,9 @@ const CaptionView: React.FC<{ c: Caption }> = ({ c }) => {
               : spoken
                 ? C.white
                 : "rgba(255,255,255,0.55)";
-          const pop = w.em ? interpolate(frame, [w.at, w.at + 5], [1.18, 1], clamp) : 1;
+          const pop = w.em
+            ? interpolate(frame, [w.at, w.at + 5], [1.18, 1], clamp)
+            : 1;
           return (
             <span
               key={i}
@@ -409,7 +595,10 @@ const CaptionView: React.FC<{ c: Caption }> = ({ c }) => {
 
 // ---------- behind the scenes ----------
 
-const BtsStamp: React.FC<{ dur: number; label?: string }> = ({ dur, label }) => {
+const BtsStamp: React.FC<{ dur: number; label?: string }> = ({
+  dur,
+  label,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame, fps, config: { damping: 11, stiffness: 200 } });
@@ -417,8 +606,27 @@ const BtsStamp: React.FC<{ dur: number; label?: string }> = ({ dur, label }) => 
   const on = Math.floor(frame / 15) % 2 === 0;
   return (
     <AbsoluteFill style={{ opacity: out }}>
-      <div style={{ position: "absolute", top: SAFE.top + 30, left: 70, transform: `scale(${s}) rotate(-4deg)`, transformOrigin: "left center" }}>
-        <div style={{ backgroundColor: C.pink, color: C.black, fontFamily: INTER, fontWeight: 900, fontSize: 40, letterSpacing: 4, padding: "12px 24px", borderRadius: 8 }}>
+      <div
+        style={{
+          position: "absolute",
+          top: SAFE.top + 30,
+          left: 70,
+          transform: `scale(${s}) rotate(-4deg)`,
+          transformOrigin: "left center",
+        }}
+      >
+        <div
+          style={{
+            backgroundColor: C.pink,
+            color: C.black,
+            fontFamily: INTER,
+            fontWeight: 900,
+            fontSize: 40,
+            letterSpacing: 4,
+            padding: "12px 24px",
+            borderRadius: 8,
+          }}
+        >
           ЗА КАДРОМ
         </div>
         {label ? (
@@ -456,7 +664,15 @@ const BtsStamp: React.FC<{ dur: number; label?: string }> = ({ dur, label }) => 
           textShadow: TEXT_SHADOW,
         }}
       >
-        <div style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: C.milk, opacity: on ? 1 : 0.2 }} />
+        <div
+          style={{
+            width: 18,
+            height: 18,
+            borderRadius: 9,
+            backgroundColor: C.milk,
+            opacity: on ? 1 : 0.2,
+          }}
+        />
         REC
       </div>
     </AbsoluteFill>
@@ -483,10 +699,31 @@ const TomatoInsert: React.FC<{ dur: number }> = ({ dur }) => {
             boxShadow: "0 30px 70px rgba(0,0,0,0.45)",
           }}
         >
-          <div style={{ width: 892, height: 634, overflow: "hidden", borderRadius: 4 }}>
-            <Video src={TOMATO} objectFit="cover" style={{ width: "100%", height: "100%" }} />
+          <div
+            style={{
+              width: 892,
+              height: 634,
+              overflow: "hidden",
+              borderRadius: 4,
+            }}
+          >
+            <Video
+              src={TOMATO}
+              objectFit="cover"
+              style={{ width: "100%", height: "100%" }}
+            />
           </div>
-          <div style={{ marginTop: 26, textAlign: "center", fontFamily: INTER, fontWeight: 900, fontSize: 60, color: C.brown, letterSpacing: -1 }}>
+          <div
+            style={{
+              marginTop: 26,
+              textAlign: "center",
+              fontFamily: INTER,
+              fontWeight: 900,
+              fontSize: 60,
+              color: C.brown,
+              letterSpacing: -1,
+            }}
+          >
             «Я ТОМАТ»
           </div>
         </div>
@@ -497,7 +734,10 @@ const TomatoInsert: React.FC<{ dur: number }> = ({ dur }) => {
 
 // ---------- endings ----------
 
-const EndFade: React.FC<{ dur: number; len?: number }> = ({ dur, len = 10 }) => {
+const EndFade: React.FC<{ dur: number; len?: number }> = ({
+  dur,
+  len = 10,
+}) => {
   const frame = useCurrentFrame();
   const o = interpolate(frame, [dur - len, dur], [0, 1], clamp);
   return <AbsoluteFill style={{ backgroundColor: C.black, opacity: o }} />;
@@ -508,20 +748,71 @@ const ContinueEnding: React.FC<{ dur: number }> = ({ dur }) => {
   const frame = useCurrentFrame();
   const bars = interpolate(frame, [0, 18], [0, 1], { ...clamp, easing: ease });
   const text = "ДАЛІ БУДЕ…";
-  const shown = Math.floor(interpolate(frame, [14, 14 + text.length * 3], [0, text.length], clamp));
-  const sub = interpolate(frame, [14 + text.length * 3 + 6, 14 + text.length * 3 + 18], [0, 1], clamp);
+  const shown = Math.floor(
+    interpolate(frame, [14, 14 + text.length * 3], [0, text.length], clamp),
+  );
+  const sub = interpolate(
+    frame,
+    [14 + text.length * 3 + 6, 14 + text.length * 3 + 18],
+    [0, 1],
+    clamp,
+  );
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 300 * bars, backgroundColor: C.black }} />
-      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 300 * bars, backgroundColor: C.black }} />
+      <div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 300 * bars,
+          backgroundColor: C.black,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: 300 * bars,
+          backgroundColor: C.black,
+        }}
+      />
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        <div style={{ position: "relative", fontFamily: INTER, fontWeight: 900, fontSize: 104, lineHeight: 1, letterSpacing: -2, color: C.milk, textShadow: TEXT_SHADOW }}>
+        <div
+          style={{
+            position: "relative",
+            fontFamily: INTER,
+            fontWeight: 900,
+            fontSize: 104,
+            lineHeight: 1,
+            letterSpacing: -2,
+            color: C.milk,
+            textShadow: TEXT_SHADOW,
+          }}
+        >
           {text.slice(0, shown)}
-          <span style={{ display: "inline-block", width: 0, opacity: Math.floor(frame / 8) % 2 === 0 && shown < text.length ? 1 : 0 }}>|</span>
+          <span
+            style={{
+              display: "inline-block",
+              width: 0,
+              opacity:
+                Math.floor(frame / 8) % 2 === 0 && shown < text.length ? 1 : 0,
+            }}
+          >
+            |
+          </span>
           <span style={{ opacity: 0 }}>{text.slice(shown)}</span>
         </div>
       </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 960 + 52 + 24 }}>
+      <AbsoluteFill
+        style={{
+          justifyContent: "flex-start",
+          alignItems: "center",
+          paddingTop: 960 + 52 + 24,
+        }}
+      >
         <div
           style={{
             fontFamily: INTER,
@@ -542,14 +833,41 @@ const ContinueEnding: React.FC<{ dur: number }> = ({ dur }) => {
 };
 
 // Part 2: she writes "The End" in the air; the letters draw themselves.
-const TheEnd: React.FC<{ dur: number; draw: number; drawDur: number }> = ({ dur, draw, drawDur }) => {
+const TheEnd: React.FC<{ dur: number; draw: number; drawDur: number }> = ({
+  dur,
+  draw,
+  drawDur,
+}) => {
   const frame = useCurrentFrame();
   const L = 2600;
-  const p = interpolate(frame, [draw, draw + drawDur], [0, 1], { ...clamp, easing: Easing.out(Easing.sin) });
-  const fill = interpolate(frame, [draw + drawDur - 6, draw + drawDur + 10], [0, 1], clamp);
-  const glow = interpolate(frame, [draw + drawDur, draw + drawDur + 8, draw + drawDur + 30], [0, 1, 0.55], clamp);
-  const settle = interpolate(frame, [draw + drawDur, draw + drawDur + 24], [1, 1.05], { ...clamp, easing: ease });
-  const line = interpolate(frame, [draw + drawDur + 4, draw + drawDur + 22], [0, 1], { ...clamp, easing: ease });
+  const p = interpolate(frame, [draw, draw + drawDur], [0, 1], {
+    ...clamp,
+    easing: Easing.out(Easing.sin),
+  });
+  const fill = interpolate(
+    frame,
+    [draw + drawDur - 6, draw + drawDur + 10],
+    [0, 1],
+    clamp,
+  );
+  const glow = interpolate(
+    frame,
+    [draw + drawDur, draw + drawDur + 8, draw + drawDur + 30],
+    [0, 1, 0.55],
+    clamp,
+  );
+  const settle = interpolate(
+    frame,
+    [draw + drawDur, draw + drawDur + 24],
+    [1, 1.05],
+    { ...clamp, easing: ease },
+  );
+  const line = interpolate(
+    frame,
+    [draw + drawDur + 4, draw + drawDur + 22],
+    [0, 1],
+    { ...clamp, easing: ease },
+  );
   const out = interpolate(frame, [dur - 10, dur], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ opacity: out }}>
@@ -558,7 +876,11 @@ const TheEnd: React.FC<{ dur: number; draw: number; drawDur: number }> = ({ dur,
           width={980}
           height={300}
           viewBox="0 0 980 300"
-          style={{ transform: `scale(${settle}) rotate(-4deg)`, filter: `drop-shadow(0 0 ${22 * glow}px rgba(255,254,195,0.95))`, overflow: "visible" }}
+          style={{
+            transform: `scale(${settle}) rotate(-4deg)`,
+            filter: `drop-shadow(0 0 ${22 * glow}px rgba(255,254,195,0.95))`,
+            overflow: "visible",
+          }}
         >
           <text
             x={490}
@@ -597,12 +919,33 @@ const TheEnd: React.FC<{ dur: number; draw: number; drawDur: number }> = ({ dur,
 const Kisses: React.FC<{ dur: number }> = ({ dur }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: frame - 4, fps, config: { damping: 14, stiffness: 150 } });
+  const s = spring({
+    frame: frame - 4,
+    fps,
+    config: { damping: 14, stiffness: 150 },
+  });
   return (
     <AbsoluteFill>
       <Snow dur={dur + 30} />
-      <div style={{ position: "absolute", top: 300, width: "100%", textAlign: "center", transform: `scale(${s})` }}>
-        <div style={{ fontFamily: INTER, fontWeight: 700, fontSize: 34, letterSpacing: 9, color: C.yellow, textShadow: TEXT_SHADOW }}>
+      <div
+        style={{
+          position: "absolute",
+          top: 300,
+          width: "100%",
+          textAlign: "center",
+          transform: `scale(${s})`,
+        }}
+      >
+        <div
+          style={{
+            fontFamily: INTER,
+            fontWeight: 700,
+            fontSize: 34,
+            letterSpacing: 9,
+            color: C.yellow,
+            textShadow: TEXT_SHADOW,
+          }}
+        >
           ДО ЗУСТРІЧІ У 2027
         </div>
         <div
@@ -630,7 +973,11 @@ const Kisses: React.FC<{ dur: number }> = ({ dur }) => {
 const PsTag: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const s = spring({ frame: frame - 4, fps, config: { damping: 10, stiffness: 180 } });
+  const s = spring({
+    frame: frame - 4,
+    fps,
+    config: { damping: 10, stiffness: 180 },
+  });
   return (
     <div
       style={{
@@ -666,11 +1013,21 @@ export const BlitzEpisode: React.FC<{ tl: EpisodeTimeline }> = ({ tl: T }) => {
   React.useEffect(() => {
     fontsLoaded.then(() => continueRender(handle));
   }, [handle]);
-  const hide = [...T.bts, ...(T.tomato ? [T.tomato] : []), ...(T.ps ? [T.ps] : []), T.finale];
+  const hide = [
+    ...T.bts,
+    ...(T.tomato ? [T.tomato] : []),
+    ...(T.ps ? [T.ps] : []),
+    T.finale,
+  ];
   return (
     <AbsoluteFill style={{ backgroundColor: C.black }}>
       {T.shots.map((s, i) => (
-        <Sequence key={`s${i}`} from={s.from} durationInFrames={s.dur} premountFor={30}>
+        <Sequence
+          key={`s${i}`}
+          from={s.from}
+          durationInFrames={s.dur}
+          premountFor={30}
+        >
           <ShotView shot={s} />
         </Sequence>
       ))}
@@ -698,8 +1055,15 @@ export const BlitzEpisode: React.FC<{ tl: EpisodeTimeline }> = ({ tl: T }) => {
           <Sequence from={q.from} durationInFrames={q.dur}>
             <QuestionCard q={q} total={T.totalQuestions} />
           </Sequence>
-          <Sequence from={q.from + q.dur} durationInFrames={Math.max(1, q.until - q.from - q.dur)}>
-            <Chip q={q} dur={Math.max(1, q.until - q.from - q.dur)} hide={hide} />
+          <Sequence
+            from={q.from + q.dur}
+            durationInFrames={Math.max(1, q.until - q.from - q.dur)}
+          >
+            <Chip
+              q={q}
+              dur={Math.max(1, q.until - q.from - q.dur)}
+              hide={hide}
+            />
           </Sequence>
         </React.Fragment>
       ))}
@@ -726,7 +1090,11 @@ export const BlitzEpisode: React.FC<{ tl: EpisodeTimeline }> = ({ tl: T }) => {
         {T.finale.kind === "continue" ? (
           <ContinueEnding dur={T.finale.dur} />
         ) : (
-          <TheEnd dur={T.finale.dur} draw={T.finale.draw ?? 0} drawDur={T.finale.drawDur ?? 60} />
+          <TheEnd
+            dur={T.finale.dur}
+            draw={T.finale.draw ?? 0}
+            drawDur={T.finale.drawDur ?? 60}
+          />
         )}
       </Sequence>
       {T.kisses ? (
@@ -738,7 +1106,13 @@ export const BlitzEpisode: React.FC<{ tl: EpisodeTimeline }> = ({ tl: T }) => {
       {/* audio */}
       {T.voice.map((v, i) => (
         <Sequence key={`v${i}`} from={v.from} durationInFrames={v.dur}>
-          <Audio src={VOICE2[T.part]} trimBefore={Math.round(v.src * 30)} volume={(f) => interpolate(f, [0, 2, v.dur - 2, v.dur], [0, 1, 1, 0], clamp)} />
+          <Audio
+            src={VOICE2[T.part]}
+            trimBefore={Math.round(v.src * 30)}
+            volume={(f) =>
+              interpolate(f, [0, 2, v.dur - 2, v.dur], [0, 1, 1, 0], clamp)
+            }
+          />
         </Sequence>
       ))}
       {T.tomato ? (
@@ -763,8 +1137,41 @@ function musicVolume(T: EpisodeTimeline, f: number): number {
   let v = base;
   for (const d of T.musicDuck) {
     if (f >= d.from - 10 && f <= d.from + d.dur + 10) {
-      v = Math.max(v, interpolate(f, [d.from - 10, d.from, d.from + d.dur, d.from + d.dur + 10], [base, 0.2, 0.2, base], clamp));
+      v = Math.max(
+        v,
+        interpolate(
+          f,
+          [d.from - 10, d.from, d.from + d.dur, d.from + d.dur + 10],
+          [base, 0.2, 0.2, base],
+          clamp,
+        ),
+      );
     }
   }
   return v * interpolate(f, [T.duration - 40, T.duration], [1, 0], clamp);
 }
+
+// Reels cover: one frame from the video with the opening title, settled (no animation).
+export const BlitzCover: React.FC<{ part: 1 | 2; photo: string }> = ({
+  part,
+  photo,
+}) => {
+  const [handle] = React.useState(() => delayRender("Inter fonts"));
+  React.useEffect(() => {
+    fontsLoaded.then(() => continueRender(handle));
+  }, [handle]);
+  return (
+    <AbsoluteFill style={{ backgroundColor: C.black }}>
+      <Img
+        src={photo}
+        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+      />
+      <Sequence from={-200} durationInFrames={2000}>
+        <Snow dur={2000} />
+      </Sequence>
+      <Sequence from={-60} durationInFrames={2000}>
+        <Title dur={2000} part={part} pill={C.yellow} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};

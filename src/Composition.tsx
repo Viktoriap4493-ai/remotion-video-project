@@ -3,6 +3,7 @@ import {
   staticFile,
   Sequence,
   AbsoluteFill,
+  Still,
 } from "remotion";
 import { Audio } from "@remotion/media";
 import { FPS, DURATION_IN_FRAMES, SCENES } from "./timeline";
@@ -30,7 +31,8 @@ import {
 } from "../brands/lazerhall/demo/LazerhallStyleDemo";
 import { IPL_REEL_DURATION, IplReel } from "../brands/lazerhall/reels/IplReel";
 import { BLITZ_DURATION, BlitzReel } from "../brands/viktoria/reels/BlitzReel";
-import { BlitzEpisode, EpisodeTimeline } from "../brands/viktoria/reels/BlitzEpisode";
+import { BlitzCover, BlitzEpisode, EpisodeTimeline } from "../brands/viktoria/reels/BlitzEpisode";
+import blitzCoverPhoto from "../brands/viktoria/assets/cover/blitz-cover-frame.png";
 import blitzPart1 from "../brands/viktoria/reels/blitz2-part1.json";
 import blitzPart2 from "../brands/viktoria/reels/blitz2-part2.json";
 import {
@@ -424,6 +426,16 @@ export const ViktoriaBlitzPartsComposition = () => {
           defaultProps={{ tl }}
           durationInFrames={tl.duration}
           fps={30}
+          width={1080}
+          height={1920}
+        />
+      ))}
+      {[1, 2].map((part) => (
+        <Still
+          key={`cover${part}`}
+          id={`ViktoriaNewYearBlitzCover${part}`}
+          component={BlitzCover}
+          defaultProps={{ part: part as 1 | 2, photo: blitzCoverPhoto }}
           width={1080}
           height={1920}
         />
