@@ -26,14 +26,15 @@ const T = {
   cta: [16.57, 20],
 } as const;
 
-const WHITE_SHADOW = "0 4px 18px rgba(0,0,0,0.7), 0 1px 3px rgba(0,0,0,0.6)";
+// Strong letter shadow: the footage is only lightly dimmed, so the text carries its own contrast.
+const WHITE_SHADOW = "0 4px 20px rgba(0,0,0,0.85), 0 2px 6px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.6)";
 const GOLD: React.CSSProperties = {
   backgroundImage: "linear-gradient(180deg, #FFF1B8 0%, #F2C766 38%, #B47A25 68%, #F6D27A 100%)",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
 };
-const GOLD_SHADOW = "drop-shadow(0 4px 10px rgba(0,0,0,0.75))";
+const GOLD_SHADOW = "drop-shadow(0 4px 10px rgba(0,0,0,0.85)) drop-shadow(0 1px 2px rgba(0,0,0,0.7))";
 
 /** 0→1 over [start, start+len] frames. */
 const prog = (frame: number, start: number, len: number, easing = out) =>
@@ -66,7 +67,7 @@ const Hook: React.FC<{ frames: number }> = ({ frames }) => {
   ];
   return (
     <AbsoluteFill>
-      <Scrim where="bottom" strength={0.6 * (1 - exit)} />
+      <Scrim where="bottom" strength={0.3 * (1 - exit)} />
       <AbsoluteFill
         style={{
           justifyContent: "flex-start",
@@ -114,7 +115,7 @@ const Title: React.FC<{ frames: number }> = ({ frames }) => {
   const width = 860;
   return (
     <AbsoluteFill style={{ opacity: useExit(frames) }}>
-      <Scrim where="bottom" strength={0.6} />
+      <Scrim where="bottom" strength={0.3} />
       <Img
         src={STICKERS.title}
         style={{
@@ -139,7 +140,7 @@ const About: React.FC<{ frames: number }> = ({ frames }) => {
   const lines = ["INTIMATE HAIR REMOVAL", "USING WARM HARD WAX."];
   return (
     <AbsoluteFill style={{ opacity: useExit(frames) }}>
-      <Scrim where="bottom" strength={0.72} />
+      <Scrim where="bottom" strength={0.38} />
       <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 430 }}>
         <div style={{ width: 120 * prog(frame, 0, 10), height: 3, background: "linear-gradient(90deg,#B47A25,#F6D27A,#B47A25)", marginBottom: 26 }} />
         {lines.map((t, i) => {
@@ -174,7 +175,7 @@ const Location: React.FC = () => {
   const p = prog(frame, 0, 10, back);
   return (
     <AbsoluteFill>
-      <Scrim where="top" strength={0.5 * prog(frame, 0, 10)} />
+      <Scrim where="top" strength={0.3 * prog(frame, 0, 10)} />
       <div
         style={{
           position: "absolute",
@@ -203,7 +204,7 @@ const Usp: React.FC<{ frames: number; items: string[] }> = ({ frames, items }) =
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ opacity: useExit(frames) }}>
-      <Scrim where="bottom" strength={0.78} />
+      <Scrim where="bottom" strength={0.42} />
       <AbsoluteFill style={{ justifyContent: "flex-end", paddingBottom: 400, paddingLeft: 80, paddingRight: 70, gap: 26 }}>
         {items.map((t, i) => {
           const at = i * 9;
@@ -245,7 +246,7 @@ const Privacy: React.FC<{ frames: number }> = ({ frames }) => {
   const words: { t: string; gold?: boolean }[] = [{ t: "YOUR" }, { t: "PRIVACY", gold: true }, { t: "COMES" }, { t: "FIRST." }];
   return (
     <AbsoluteFill style={{ opacity: useExit(frames) }}>
-      <Scrim where="full" strength={0.55 * prog(frame, 0, 6)} />
+      <Scrim where="full" strength={0.22 * prog(frame, 0, 6)} />
       {/* Sits on the chest so the face stays clear. */}
       <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", flexDirection: "column", paddingTop: 1010 }}>
         {words.map((w, i) => {
@@ -282,7 +283,7 @@ const Result: React.FC<{ frames: number }> = ({ frames }) => {
   const w = 300;
   return (
     <AbsoluteFill style={{ opacity: useExit(frames) }}>
-      <Scrim where="bottom" strength={0.55} />
+      <Scrim where="bottom" strength={0.3} />
       {/* Right-aligned, just above the price sticker on the right. */}
       <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-end", textAlign: "right", paddingBottom: 380 + (w * 447) / 432 + 28, paddingRight: 64 }}>
         {lines.map((t, i) => {
@@ -332,7 +333,7 @@ const Cta: React.FC = () => {
   const dw = 480;
   return (
     <AbsoluteFill>
-      <Scrim where="bottom" strength={0.75 * ready} />
+      <Scrim where="bottom" strength={0.38 * ready} />
       <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 360, gap: 34 }}>
         <Img
           src={STICKERS.ready}
@@ -374,7 +375,7 @@ export const AD_DURATION = DURATION;
 export const ManzilianAd: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <WaxKiwiReel endFade={0.35} />
+      <WaxKiwiReel endFade={0.15} vignette={0.28} />
       <Section span={T.hook}>{(n) => <Hook frames={n} />}</Section>
       <Section span={T.title}>{(n) => <Title frames={n} />}</Section>
       <Section span={T.about}>{(n) => <About frames={n} />}</Section>
