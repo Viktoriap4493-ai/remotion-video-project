@@ -42,6 +42,8 @@ import {
   WaxKiwiReel,
 } from "../brands/menzilian/reels/WaxKiwiReel";
 
+import { AD_DURATION as MANZILIAN_AD_DURATION, ManzilianAd } from "../brands/menzilian/ad/ManzilianAd";
+
 const Drive4USAAd: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000" }}>
@@ -407,6 +409,19 @@ export const MenzilianWaxKiwiComposition = () => {
       component={WaxKiwiReel}
       durationInFrames={MENZILIAN_WAX_DURATION}
       fps={MENZILIAN_FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
+
+export const ManzilianAdComposition = () => {
+  return (
+    <RemotionComposition
+      id="ManzilianAd"
+      component={ManzilianAd}
+      durationInFrames={MANZILIAN_AD_DURATION}
+      fps={30}
       width={1080}
       height={1920}
     />

@@ -10,6 +10,7 @@ import {
   LazerhallIplReelComposition,
   LazerhallStyleDemoComposition,
   MenzilianWaxKiwiComposition,
+  ManzilianAdComposition,
   MyComposition,
   ProcedureReelCompositions,
   Rf3SmasCleanComposition,
@@ -49,6 +50,7 @@ export const RemotionRoot: React.FC = () => {
       <LazerhallIplReelComposition />
       <ProcedureReelCompositions />
       <MenzilianWaxKiwiComposition />
+      <ManzilianAdComposition />
     </>
   );
 };

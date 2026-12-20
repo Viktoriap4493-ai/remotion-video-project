@@ -169,10 +169,10 @@ const ShotLayer: React.FC<{ shot: Shot; frames: number; next?: Transition }> = (
   );
 };
 
-const Finish: React.FC = () => {
+const Finish: React.FC<{ endFade: number }> = ({ endFade }) => {
   const frame = useCurrentFrame();
   const fadeIn = interpolate(frame, [0, 4], [1, 0], clamp);
-  const fadeOut = interpolate(frame, [DURATION - 14, DURATION], [0, 1], clamp);
+  const fadeOut = interpolate(frame, [DURATION - 14, DURATION], [0, endFade], clamp);
   return (
     <>
       {/* Vignette and a little warmth tie the phone footage together. */}
@@ -186,7 +186,8 @@ const Finish: React.FC = () => {
   );
 };
 
-export const WaxKiwiReel: React.FC = () => {
+/** endFade: how dark the last frame gets (1 = black). The ad keeps its CTA readable over a dimmed end. */
+export const WaxKiwiReel: React.FC<{ endFade?: number }> = ({ endFade = 1 }) => {
   const frame = useCurrentFrame();
   const volume = interpolate(frame, [DURATION - 24, DURATION], [1, 0], clamp);
   let from = 0;
@@ -203,7 +204,7 @@ export const WaxKiwiReel: React.FC = () => {
         from = to;
         return seq;
       })}
-      <Finish />
+      <Finish endFade={endFade} />
       <Audio src={ASSETS.music} volume={volume} />
     </AbsoluteFill>
   );
