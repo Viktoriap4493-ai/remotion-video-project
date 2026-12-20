@@ -36,6 +36,12 @@ import {
   SmasLiftingReel,
 } from "../brands/lazerhall/reels/procedureReels";
 
+import {
+  DURATION as MENZILIAN_WAX_DURATION,
+  FPS as MENZILIAN_FPS,
+  WaxKiwiReel,
+} from "../brands/menzilian/reels/WaxKiwiReel";
+
 const Drive4USAAd: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000000" }}>
@@ -388,6 +394,19 @@ export const SmasDecember50Composition = () => {
       defaultProps={{ december: true, decemberDiscount: "-50%" }}
       durationInFrames={Smas.DURATION_IN_FRAMES}
       fps={Smas.FPS}
+      width={1080}
+      height={1920}
+    />
+  );
+};
+
+export const MenzilianWaxKiwiComposition = () => {
+  return (
+    <RemotionComposition
+      id="MenzilianWaxKiwi"
+      component={WaxKiwiReel}
+      durationInFrames={MENZILIAN_WAX_DURATION}
+      fps={MENZILIAN_FPS}
       width={1080}
       height={1920}
     />
