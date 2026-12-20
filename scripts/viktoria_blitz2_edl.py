@@ -24,8 +24,8 @@ TOTAL_Q = 12
 # kind: q | a | bts | title | tomato | ps | finale_continue | finale_end | kisses
 # frame: wide | mid | grey | black. "tight": cut pauses (default for q/a/bts).
 PART1 = [
-    dict(kind="bts", s=29.85, e=33.35, frame="mid", label="готуємось", text="Вирізати. Так, зараз головне не тупанути!", em=["тупанути!"]),
-    dict(kind="bts", s=48.85, e=52.4, frame="wide", text="Груди вперед, плечі розправили.", em=["вперед,"]),
+    dict(kind="bts", s=31.22, e=34.05, frame="mid", label="готуємось", text="Зараз головне не тупанути!", em=["тупанути!"], tight=False),
+    dict(kind="bts", s=48.9, e=51.9, frame="wide", text="Грудь вперед, плечі розрівняли!", em=["вперед,"], tight=False),
     dict(kind="title", s=52.6, e=54.3, frame="wide"),
     # Q1
     dict(kind="q", n=1, s=55.95, e=58.55, frame="black", qtext="Новий рік у Карпатах чи під пальмами?", chip="Карпати / пальми",
@@ -48,11 +48,11 @@ PART1 = [
     dict(kind="bts", s=95.8, e=98.05, frame="wide", label="дубль №2", text=None, tight=False),
     dict(kind="tomato"),
     dict(kind="bts", s=39.3, e=40.55, frame="mid", text="я забула слова", em=["забула"], tight=False),
-    dict(kind="bts", s=42.0, e=43.15, frame="mid", text="Коротше, встав!", em=["встав!"], tight=False),
-    dict(kind="bts", s=98.05, e=99.7, frame="wide", text="Перший варіант був кращий!", em=["кращий!"], tight=False),
-    dict(kind="a", s=99.7, e=113.9, frame="black",
-         text="Я обираю зараз свята з родиною. Я вже стала старша, я більше ціную такі родинні моменти. Але й про друзів не забуваю, звичайно. Хоча десь після двадцяти це було більше святкування з друзями.",
-         em=["родиною.", "друзями."]),
+    dict(kind="bts", s=25.25, e=27.55, frame="wide", text="Коротше, десь вставити його треба мені.", em=["вставити"], tight=False),
+    dict(kind="a", s=99.7, e=109.15, frame="black",
+         text="Я обираю зараз свята з родиною. Я вже стала старша, я більше ціную такі родинні моменти. Але й про друзів не забуваю, звичайно. Хоча",
+         em=["родиною."]),
+    dict(kind="a", s=109.93, e=113.9, frame="mid", text="після двадцяти це було більше святкування з друзями.", em=["друзями."]),
     # Q4
     dict(kind="q", n=4, s=114.4, e=116.85, frame="black", qtext="Вірусний рілс чи стабільні продажі?", chip="Рілс / продажі",
          text="Вірусний рілс чи стабільні продажі?"),
@@ -80,7 +80,7 @@ PART1 = [
          text="А я обираю готувати святковий стіл. Я дуже люблю готувати, але через великий обсяг роботи я зараз дуже рідко готую. Але на свята — тільки готувати, тільки самостійно. І, звичайно, якби була ще допомога з боку, було б супер. Мамочко, приїжджай, допоможи приготувати святковий стіл!",
          em=["самостійно.", "мамочко,"]),
     # cliffhanger
-    dict(kind="bts", s=10.55, e=12.35, frame="mid", label="за 5 хв до зйомки", text="Я дуже перепрошую…", em=["перепрошую…"], tight=False),
+    dict(kind="bts", s=10.5, e=13.35, frame="mid", label="за 5 хв до зйомки", text="Я дуже перепрошую… за матюки!", em=["матюки!"], tight=False),
     dict(kind="ps", s=331.95, e=338.6, frame="wide", text="Гроші прийшли! Мені гроші прийшли! Боже, я сподіваюся…", em=["гроші"]),
     dict(kind="finale_continue"),
 ]
@@ -290,7 +290,12 @@ def build(plan, part, words, db, thr):
     blockers = [tomato, title]
     if finale and finale["kind"] == "continue":
         blockers.append({"from": finale["from"], "dur": finale["dur"]})
-    captions = [c for c in captions if not any(overlaps(c, s) for s in blockers)]
+    # a caption that starts before a blocker is trimmed to end there; one that starts inside it is dropped
+    for c in captions:
+        for s in blockers:
+            if s and c["from"] < s["from"] < c["from"] + c["dur"]:
+                c["dur"] = s["from"] - c["from"]
+    captions = [c for c in captions if c["dur"] >= 10 and not any(overlaps(c, s) for s in blockers)]
 
     for i, q in enumerate(questions):
         if i + 1 < len(questions):

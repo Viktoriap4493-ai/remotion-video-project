@@ -514,14 +514,16 @@ const ContinueEnding: React.FC<{ dur: number }> = ({ dur }) => {
     <AbsoluteFill>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 300 * bars, backgroundColor: C.black }} />
       <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 300 * bars, backgroundColor: C.black }} />
-      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 340 }}>
-        <div style={{ fontFamily: INTER, fontWeight: 900, fontSize: 104, letterSpacing: -2, color: C.milk, textShadow: TEXT_SHADOW }}>
+      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
+        <div style={{ position: "relative", fontFamily: INTER, fontWeight: 900, fontSize: 104, lineHeight: 1, letterSpacing: -2, color: C.milk, textShadow: TEXT_SHADOW }}>
           {text.slice(0, shown)}
-          <span style={{ opacity: Math.floor(frame / 8) % 2 === 0 && shown < text.length ? 1 : 0 }}>|</span>
+          <span style={{ display: "inline-block", width: 0, opacity: Math.floor(frame / 8) % 2 === 0 && shown < text.length ? 1 : 0 }}>|</span>
+          <span style={{ opacity: 0 }}>{text.slice(shown)}</span>
         </div>
+      </AbsoluteFill>
+      <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 960 + 52 + 24 }}>
         <div
           style={{
-            marginTop: 18,
             fontFamily: INTER,
             fontWeight: 700,
             fontSize: 34,

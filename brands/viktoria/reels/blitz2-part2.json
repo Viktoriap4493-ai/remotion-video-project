@@ -922,6 +922,28 @@
    ]
   },
   {
+   "from": 191,
+   "dur": 47,
+   "bts": true,
+   "words": [
+    {
+     "text": "з",
+     "at": 0,
+     "em": false
+    },
+    {
+     "text": "першого…",
+     "at": 5,
+     "em": false
+    },
+    {
+     "text": "Вирізати!",
+     "at": 31,
+     "em": true
+    }
+   ]
+  },
+  {
    "from": 369,
    "dur": 52,
    "bts": false,
