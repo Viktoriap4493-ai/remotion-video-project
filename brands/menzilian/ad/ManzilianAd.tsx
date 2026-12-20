@@ -246,7 +246,8 @@ const Privacy: React.FC<{ frames: number }> = ({ frames }) => {
   return (
     <AbsoluteFill style={{ opacity: useExit(frames) }}>
       <Scrim where="full" strength={0.55 * prog(frame, 0, 6)} />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column" }}>
+      {/* Sits on the chest so the face stays clear. */}
+      <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", flexDirection: "column", paddingTop: 1010 }}>
         {words.map((w, i) => {
           const p = prog(frame, i * 4, 8);
           return (
@@ -282,8 +283,8 @@ const Result: React.FC<{ frames: number }> = ({ frames }) => {
   return (
     <AbsoluteFill style={{ opacity: useExit(frames) }}>
       <Scrim where="bottom" strength={0.55} />
-      <Scrim where="top" strength={0.7} />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 330 }}>
+      {/* Right-aligned, just above the price sticker on the right. */}
+      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-end", textAlign: "right", paddingBottom: 380 + (w * 447) / 432 + 28, paddingRight: 64 }}>
         {lines.map((t, i) => {
           const p = prog(frame, i * 7, 10);
           return (
