@@ -1,6 +1,6 @@
 {
  "part": 2,
- "duration": 4063,
+ "duration": 4029,
  "totalQuestions": 12,
  "shots": [
   {
@@ -239,15 +239,15 @@
   },
   {
    "from": 1560,
-   "dur": 102,
+   "dur": 90,
    "chunk": "p_210",
-   "src": 23.4,
+   "src": 23.8,
    "framing": "black",
    "bw": false,
    "punch": true
   },
   {
-   "from": 1662,
+   "from": 1650,
    "dur": 41,
    "chunk": "p_210",
    "src": 26.93,
@@ -256,7 +256,7 @@
    "punch": false
   },
   {
-   "from": 1703,
+   "from": 1691,
    "dur": 32,
    "chunk": "p_210",
    "src": 29.01,
@@ -265,7 +265,7 @@
    "punch": false
   },
   {
-   "from": 1735,
+   "from": 1723,
    "dur": 81,
    "chunk": "p_240",
    "src": 0.22,
@@ -274,7 +274,7 @@
    "punch": false
   },
   {
-   "from": 1816,
+   "from": 1804,
    "dur": 69,
    "chunk": "p_240",
    "src": 3.0,
@@ -283,16 +283,16 @@
    "punch": false
   },
   {
-   "from": 1885,
-   "dur": 101,
+   "from": 1873,
+   "dur": 88,
    "chunk": "p_240",
-   "src": 6.95,
+   "src": 7.38,
    "framing": "black",
    "bw": false,
    "punch": true
   },
   {
-   "from": 1986,
+   "from": 1961,
    "dur": 127,
    "chunk": "p_240",
    "src": 10.68,
@@ -301,7 +301,7 @@
    "punch": false
   },
   {
-   "from": 2113,
+   "from": 2088,
    "dur": 74,
    "chunk": "p_240",
    "src": 15.89,
@@ -310,7 +310,7 @@
    "punch": false
   },
   {
-   "from": 2187,
+   "from": 2162,
    "dur": 68,
    "chunk": "p_240",
    "src": 18.48,
@@ -319,16 +319,16 @@
    "punch": false
   },
   {
-   "from": 2255,
-   "dur": 85,
+   "from": 2230,
+   "dur": 82,
    "chunk": "p_240",
-   "src": 20.87,
+   "src": 20.98,
    "framing": "black",
    "bw": false,
    "punch": true
   },
   {
-   "from": 2340,
+   "from": 2312,
    "dur": 9,
    "chunk": "p_240",
    "src": 24.31,
@@ -337,7 +337,7 @@
    "punch": false
   },
   {
-   "from": 2349,
+   "from": 2321,
    "dur": 171,
    "chunk": "p_240",
    "src": 25.3,
@@ -346,7 +346,7 @@
    "punch": false
   },
   {
-   "from": 2520,
+   "from": 2492,
    "dur": 48,
    "chunk": "p_270",
    "src": 1.0,
@@ -355,7 +355,7 @@
    "punch": false
   },
   {
-   "from": 2568,
+   "from": 2540,
    "dur": 48,
    "chunk": "p_270",
    "src": 2.9,
@@ -364,7 +364,7 @@
    "punch": false
   },
   {
-   "from": 2616,
+   "from": 2588,
    "dur": 26,
    "chunk": "p_270",
    "src": 4.97,
@@ -373,7 +373,7 @@
    "punch": false
   },
   {
-   "from": 2642,
+   "from": 2614,
    "dur": 100,
    "chunk": "p_270",
    "src": 6.12,
@@ -382,7 +382,7 @@
    "punch": false
   },
   {
-   "from": 2742,
+   "from": 2714,
    "dur": 71,
    "chunk": "p_270",
    "src": 10.15,
@@ -391,7 +391,7 @@
    "punch": true
   },
   {
-   "from": 2813,
+   "from": 2785,
    "dur": 121,
    "chunk": "p_270",
    "src": 12.9,
@@ -400,7 +400,7 @@
    "punch": false
   },
   {
-   "from": 2934,
+   "from": 2906,
    "dur": 67,
    "chunk": "p_270",
    "src": 17.71,
@@ -409,8 +409,8 @@
    "punch": false
   },
   {
-   "from": 3001,
-   "dur": 165,
+   "from": 2973,
+   "dur": 115,
    "chunk": "p_270",
    "src": 20.9,
    "framing": "black",
@@ -418,25 +418,34 @@
    "punch": false
   },
   {
-   "from": 3166,
+   "from": 3088,
+   "dur": 44,
+   "chunk": "p_270",
+   "src": 24.93,
+   "framing": "wide",
+   "bw": false,
+   "punch": false
+  },
+  {
+   "from": 3132,
    "dur": 12,
    "chunk": "p_270",
-   "src": 26.61,
+   "src": 26.6,
    "framing": "mid",
    "bw": false,
    "punch": false
   },
   {
-   "from": 3178,
+   "from": 3144,
    "dur": 118,
    "chunk": "p_270",
-   "src": 27.13,
-   "framing": "black",
+   "src": 27.12,
+   "framing": "wide",
    "bw": false,
    "punch": false
   },
   {
-   "from": 3296,
+   "from": 3262,
    "dur": 84,
    "chunk": "p_300",
    "src": 1.3,
@@ -445,7 +454,7 @@
    "punch": false
   },
   {
-   "from": 3380,
+   "from": 3346,
    "dur": 140,
    "chunk": "p_300",
    "src": 4.39,
@@ -454,7 +463,7 @@
    "punch": false
   },
   {
-   "from": 3520,
+   "from": 3486,
    "dur": 80,
    "chunk": "p_300",
    "src": 9.24,
@@ -463,7 +472,7 @@
    "punch": false
   },
   {
-   "from": 3600,
+   "from": 3566,
    "dur": 103,
    "chunk": "p_300",
    "src": 13.15,
@@ -472,7 +481,7 @@
    "punch": false
   },
   {
-   "from": 3703,
+   "from": 3669,
    "dur": 21,
    "chunk": "p_300",
    "src": 16.77,
@@ -481,7 +490,7 @@
    "punch": false
   },
   {
-   "from": 3724,
+   "from": 3690,
    "dur": 18,
    "chunk": "p_300",
    "src": 18.15,
@@ -490,7 +499,7 @@
    "punch": false
   },
   {
-   "from": 3742,
+   "from": 3708,
    "dur": 78,
    "chunk": "p_300",
    "src": 19.23,
@@ -499,7 +508,7 @@
    "punch": false
   },
   {
-   "from": 3820,
+   "from": 3786,
    "dur": 15,
    "chunk": "p_300",
    "src": 22.13,
@@ -508,7 +517,7 @@
    "punch": false
   },
   {
-   "from": 3835,
+   "from": 3801,
    "dur": 97,
    "chunk": "p_300",
    "src": 25.3,
@@ -517,7 +526,7 @@
    "punch": false
   },
   {
-   "from": 3932,
+   "from": 3898,
    "dur": 95,
    "chunk": "p_300",
    "src": 28.55,
@@ -526,7 +535,7 @@
    "punch": false
   },
   {
-   "from": 4027,
+   "from": 3993,
    "dur": 36,
    "chunk": "p_300",
    "src": 31.667,
@@ -668,161 +677,166 @@
   },
   {
    "from": 1560,
-   "dur": 102,
-   "src": 233.4
+   "dur": 90,
+   "src": 233.8
   },
   {
-   "from": 1662,
+   "from": 1650,
    "dur": 41,
    "src": 236.93
   },
   {
-   "from": 1703,
+   "from": 1691,
    "dur": 32,
    "src": 239.01
   },
   {
-   "from": 1735,
+   "from": 1723,
    "dur": 81,
    "src": 240.22
   },
   {
-   "from": 1816,
+   "from": 1804,
    "dur": 69,
    "src": 243.0
   },
   {
-   "from": 1885,
-   "dur": 101,
-   "src": 246.95
+   "from": 1873,
+   "dur": 88,
+   "src": 247.38
   },
   {
-   "from": 1986,
+   "from": 1961,
    "dur": 127,
    "src": 250.68
   },
   {
-   "from": 2113,
+   "from": 2088,
    "dur": 74,
    "src": 255.89
   },
   {
-   "from": 2187,
+   "from": 2162,
    "dur": 68,
    "src": 258.48
   },
   {
-   "from": 2255,
-   "dur": 85,
-   "src": 260.87
+   "from": 2230,
+   "dur": 82,
+   "src": 260.98
   },
   {
-   "from": 2340,
+   "from": 2312,
    "dur": 9,
    "src": 264.31
   },
   {
-   "from": 2349,
+   "from": 2321,
    "dur": 171,
    "src": 265.3
   },
   {
-   "from": 2520,
+   "from": 2492,
    "dur": 48,
    "src": 271.0
   },
   {
-   "from": 2568,
+   "from": 2540,
    "dur": 48,
    "src": 272.9
   },
   {
-   "from": 2616,
+   "from": 2588,
    "dur": 26,
    "src": 274.97
   },
   {
-   "from": 2642,
+   "from": 2614,
    "dur": 100,
    "src": 276.12
   },
   {
-   "from": 2742,
+   "from": 2714,
    "dur": 71,
    "src": 280.15
   },
   {
-   "from": 2813,
+   "from": 2785,
    "dur": 121,
    "src": 282.9
   },
   {
-   "from": 2934,
+   "from": 2906,
    "dur": 67,
    "src": 287.71
   },
   {
-   "from": 3001,
-   "dur": 165,
+   "from": 2973,
+   "dur": 115,
    "src": 290.9
   },
   {
-   "from": 3166,
+   "from": 3088,
+   "dur": 44,
+   "src": 294.93
+  },
+  {
+   "from": 3132,
    "dur": 12,
-   "src": 296.61
+   "src": 296.6
   },
   {
-   "from": 3178,
+   "from": 3144,
    "dur": 118,
-   "src": 297.13
+   "src": 297.12
   },
   {
-   "from": 3296,
+   "from": 3262,
    "dur": 84,
    "src": 301.3
   },
   {
-   "from": 3380,
+   "from": 3346,
    "dur": 140,
    "src": 304.39
   },
   {
-   "from": 3520,
+   "from": 3486,
    "dur": 80,
    "src": 309.24
   },
   {
-   "from": 3600,
+   "from": 3566,
    "dur": 103,
    "src": 313.15
   },
   {
-   "from": 3703,
+   "from": 3669,
    "dur": 21,
    "src": 316.77
   },
   {
-   "from": 3724,
+   "from": 3690,
    "dur": 18,
    "src": 318.15
   },
   {
-   "from": 3742,
+   "from": 3708,
    "dur": 78,
    "src": 319.23
   },
   {
-   "from": 3820,
+   "from": 3786,
    "dur": 15,
    "src": 322.13
   },
   {
-   "from": 3835,
+   "from": 3801,
    "dur": 97,
    "src": 325.3
   },
   {
-   "from": 3932,
+   "from": 3898,
    "dur": 95,
    "src": 328.55
   }
@@ -1455,7 +1469,7 @@
    ]
   },
   {
-   "from": 1662,
+   "from": 1650,
    "dur": 41,
    "bts": false,
    "words": [
@@ -1472,7 +1486,7 @@
    ]
   },
   {
-   "from": 1703,
+   "from": 1691,
    "dur": 44,
    "bts": false,
    "words": [
@@ -1489,7 +1503,7 @@
    ]
   },
   {
-   "from": 1747,
+   "from": 1735,
    "dur": 33,
    "bts": false,
    "words": [
@@ -1516,7 +1530,7 @@
    ]
   },
   {
-   "from": 1780,
+   "from": 1768,
    "dur": 39,
    "bts": false,
    "words": [
@@ -1533,7 +1547,7 @@
    ]
   },
   {
-   "from": 1819,
+   "from": 1807,
    "dur": 76,
    "bts": false,
    "words": [
@@ -1560,7 +1574,7 @@
    ]
   },
   {
-   "from": 1986,
+   "from": 1961,
    "dur": 36,
    "bts": false,
    "words": [
@@ -1577,7 +1591,7 @@
    ]
   },
   {
-   "from": 2022,
+   "from": 1997,
    "dur": 41,
    "bts": false,
    "words": [
@@ -1599,7 +1613,7 @@
    ]
   },
   {
-   "from": 2063,
+   "from": 2038,
    "dur": 50,
    "bts": false,
    "words": [
@@ -1626,7 +1640,7 @@
    ]
   },
   {
-   "from": 2113,
+   "from": 2088,
    "dur": 35,
    "bts": false,
    "words": [
@@ -1653,7 +1667,7 @@
    ]
   },
   {
-   "from": 2148,
+   "from": 2123,
    "dur": 53,
    "bts": false,
    "words": [
@@ -1675,7 +1689,7 @@
    ]
   },
   {
-   "from": 2209,
+   "from": 2184,
    "dur": 58,
    "bts": false,
    "words": [
@@ -1692,7 +1706,7 @@
    ]
   },
   {
-   "from": 2340,
+   "from": 2312,
    "dur": 13,
    "bts": false,
    "words": [
@@ -1704,7 +1718,7 @@
    ]
   },
   {
-   "from": 2353,
+   "from": 2325,
    "dur": 42,
    "bts": false,
    "words": [
@@ -1731,7 +1745,7 @@
    ]
   },
   {
-   "from": 2395,
+   "from": 2367,
    "dur": 13,
    "bts": false,
    "words": [
@@ -1748,7 +1762,7 @@
    ]
   },
   {
-   "from": 2408,
+   "from": 2380,
    "dur": 50,
    "bts": false,
    "words": [
@@ -1770,7 +1784,7 @@
    ]
   },
   {
-   "from": 2458,
+   "from": 2430,
    "dur": 54,
    "bts": false,
    "words": [
@@ -1797,7 +1811,7 @@
    ]
   },
   {
-   "from": 2512,
+   "from": 2484,
    "dur": 54,
    "bts": false,
    "words": [
@@ -1814,7 +1828,7 @@
    ]
   },
   {
-   "from": 2568,
+   "from": 2540,
    "dur": 48,
    "bts": false,
    "words": [
@@ -1841,7 +1855,7 @@
    ]
   },
   {
-   "from": 2616,
+   "from": 2588,
    "dur": 44,
    "bts": false,
    "words": [
@@ -1858,7 +1872,7 @@
    ]
   },
   {
-   "from": 2681,
+   "from": 2653,
    "dur": 82,
    "bts": false,
    "words": [
@@ -1890,7 +1904,7 @@
    ]
   },
   {
-   "from": 2814,
+   "from": 2786,
    "dur": 32,
    "bts": false,
    "words": [
@@ -1912,7 +1926,7 @@
    ]
   },
   {
-   "from": 2846,
+   "from": 2818,
    "dur": 46,
    "bts": false,
    "words": [
@@ -1934,7 +1948,7 @@
    ]
   },
   {
-   "from": 2892,
+   "from": 2864,
    "dur": 42,
    "bts": false,
    "words": [
@@ -1956,7 +1970,7 @@
    ]
   },
   {
-   "from": 2934,
+   "from": 2906,
    "dur": 52,
    "bts": false,
    "words": [
@@ -1983,7 +1997,7 @@
    ]
   },
   {
-   "from": 2986,
+   "from": 2958,
    "dur": 20,
    "bts": false,
    "words": [
@@ -1995,7 +2009,7 @@
    ]
   },
   {
-   "from": 3006,
+   "from": 2978,
    "dur": 63,
    "bts": false,
    "words": [
@@ -2022,8 +2036,8 @@
    ]
   },
   {
-   "from": 3069,
-   "dur": 38,
+   "from": 3041,
+   "dur": 47,
    "bts": false,
    "words": [
     {
@@ -2034,98 +2048,93 @@
     {
      "text": "красивий",
      "at": 10,
-     "em": false
+     "em": true
     },
     {
      "text": "профіль,",
      "at": 24,
      "em": false
-    }
-   ]
-  },
-  {
-   "from": 3107,
-   "dur": 41,
-   "bts": false,
-   "words": [
+    },
     {
-     "text": "як",
-     "at": 0,
+     "text": "який",
+     "at": 34,
      "em": false
     },
     {
      "text": "ви",
-     "at": 5,
-     "em": false
-    },
-    {
-     "text": "його",
-     "at": 7,
-     "em": false
-    },
-    {
-     "text": "ведете,",
-     "at": 15,
+     "at": 43,
      "em": false
     }
    ]
   },
   {
-   "from": 3148,
-   "dur": 65,
+   "from": 3088,
+   "dur": 62,
    "bts": false,
    "words": [
     {
-     "text": "ніхто",
+     "text": "ведете,",
      "at": 0,
      "em": false
     },
     {
+     "text": "ніхто",
+     "at": 26,
+     "em": false
+    }
+   ]
+  },
+  {
+   "from": 3154,
+   "dur": 39,
+   "bts": false,
+   "words": [
+    {
      "text": "не",
-     "at": 40,
+     "at": 0,
      "em": false
     },
     {
      "text": "побачить",
-     "at": 46,
+     "at": 6,
      "em": false
     },
     {
      "text": "без",
-     "at": 60,
+     "at": 20,
+     "em": false
+    },
+    {
+     "text": "платної",
+     "at": 25,
      "em": false
     }
    ]
   },
   {
-   "from": 3213,
-   "dur": 38,
+   "from": 3193,
+   "dur": 24,
    "bts": false,
    "words": [
     {
-     "text": "платної",
+     "text": "реклами.",
      "at": 0,
      "em": false
     },
     {
-     "text": "реклами.",
+     "text": "На",
      "at": 14,
      "em": false
     },
     {
-     "text": "На",
-     "at": 28,
-     "em": false
-    },
-    {
      "text": "жаль,",
-     "at": 33,
+     "at": 19,
      "em": false
     }
    ]
   },
   {
-   "from": 3251,
+   "from": 3217,
    "dur": 38,
    "bts": false,
    "words": [
@@ -2152,7 +2161,7 @@
    ]
   },
   {
-   "from": 3289,
+   "from": 3255,
    "dur": 13,
    "bts": false,
    "words": [
@@ -2164,7 +2173,7 @@
    ]
   },
   {
-   "from": 3302,
+   "from": 3268,
    "dur": 41,
    "bts": false,
    "words": [
@@ -2181,7 +2190,7 @@
    ]
   },
   {
-   "from": 3343,
+   "from": 3309,
    "dur": 55,
    "bts": false,
    "words": [
@@ -2208,7 +2217,7 @@
    ]
   },
   {
-   "from": 3398,
+   "from": 3364,
    "dur": 63,
    "bts": false,
    "words": [
@@ -2235,7 +2244,7 @@
    ]
   },
   {
-   "from": 3461,
+   "from": 3427,
    "dur": 48,
    "bts": false,
    "words": [
@@ -2257,7 +2266,7 @@
    ]
   },
   {
-   "from": 3509,
+   "from": 3475,
    "dur": 50,
    "bts": false,
    "words": [
@@ -2284,7 +2293,7 @@
    ]
   },
   {
-   "from": 3559,
+   "from": 3525,
    "dur": 47,
    "bts": false,
    "words": [
@@ -2306,7 +2315,7 @@
    ]
   },
   {
-   "from": 3606,
+   "from": 3572,
    "dur": 59,
    "bts": true,
    "words": [
@@ -2328,7 +2337,7 @@
    ]
   },
   {
-   "from": 3675,
+   "from": 3641,
    "dur": 67,
    "bts": true,
    "words": [
@@ -2360,7 +2369,7 @@
    ]
   },
   {
-   "from": 3742,
+   "from": 3708,
    "dur": 37,
    "bts": true,
    "words": [
@@ -2387,7 +2396,7 @@
    ]
   },
   {
-   "from": 3779,
+   "from": 3745,
    "dur": 56,
    "bts": true,
    "words": [
@@ -2436,32 +2445,32 @@
    "n": 9,
    "text": "Під ялинку: новий MacBook чи оплачена відпустка?",
    "chip": "MacBook / відпустка",
-   "dur": 120,
-   "until": 1881
+   "dur": 110,
+   "until": 1869
   },
   {
-   "from": 1885,
+   "from": 1873,
    "n": 10,
    "text": "Експерти чи товарний бізнес?",
    "chip": "Експерти / товарка",
-   "dur": 120,
-   "until": 2251
+   "dur": 108,
+   "until": 2226
   },
   {
-   "from": 2255,
+   "from": 2230,
    "n": 11,
    "text": "На новорічний стіл: олів'є чи шуба?",
    "chip": "Олів'є / шуба",
-   "dur": 105,
-   "until": 2738
+   "dur": 102,
+   "until": 2710
   },
   {
-   "from": 2742,
+   "from": 2714,
    "n": 12,
    "text": "Органічне просування чи платна реклама?",
    "chip": "Органіка / реклама",
    "dur": 91,
-   "until": 3598
+   "until": 3564
   }
  ],
  "bts": [
@@ -2471,7 +2480,7 @@
    "label": "перший дубль"
   },
   {
-   "from": 3600,
+   "from": 3566,
    "dur": 235,
    "label": "а як закінчити?"
   }
@@ -2518,47 +2527,47 @@
    "vol": 0.3
   },
   {
-   "at": 1882,
+   "at": 1870,
    "name": "whoosh",
    "vol": 0.35
   },
   {
-   "at": 1887,
+   "at": 1875,
    "name": "pop",
    "vol": 0.3
   },
   {
-   "at": 2252,
+   "at": 2227,
    "name": "whoosh",
    "vol": 0.35
   },
   {
-   "at": 2257,
+   "at": 2232,
    "name": "pop",
    "vol": 0.3
   },
   {
-   "at": 2739,
+   "at": 2711,
    "name": "whoosh",
    "vol": 0.35
   },
   {
-   "at": 2744,
+   "at": 2716,
    "name": "pop",
    "vol": 0.3
   },
   {
-   "at": 3600,
+   "at": 3566,
    "name": "scratch",
    "vol": 0.28
   },
   {
-   "at": 3847,
+   "at": 3813,
    "name": "chime",
    "vol": 0.45
   },
   {
-   "at": 3919,
+   "at": 3885,
    "name": "ding",
    "vol": 0.4
   }
@@ -2570,14 +2579,14 @@
  },
  "ps": null,
  "finale": {
-  "from": 3835,
+  "from": 3801,
   "dur": 97,
   "kind": "end",
   "draw": 12,
   "drawDur": 72
  },
  "kisses": {
-  "from": 3932,
+  "from": 3898,
   "dur": 131
  },
  "musicDuck": [
@@ -2598,23 +2607,23 @@
    "dur": 10
   },
   {
-   "from": 1879,
+   "from": 1867,
    "dur": 10
   },
   {
-   "from": 2249,
+   "from": 2224,
    "dur": 10
   },
   {
-   "from": 2736,
+   "from": 2708,
    "dur": 10
   },
   {
-   "from": 3835,
+   "from": 3801,
    "dur": 97
   },
   {
-   "from": 3932,
+   "from": 3898,
    "dur": 131
   }
  ]

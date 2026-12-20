@@ -738,7 +738,7 @@ export const BlitzEpisode: React.FC<{ tl: EpisodeTimeline }> = ({ tl: T }) => {
       {/* audio */}
       {T.voice.map((v, i) => (
         <Sequence key={`v${i}`} from={v.from} durationInFrames={v.dur}>
-          <Audio src={VOICE2} trimBefore={Math.round(v.src * 30)} volume={(f) => interpolate(f, [0, 2, v.dur - 2, v.dur], [0, 1, 1, 0], clamp)} />
+          <Audio src={VOICE2[T.part]} trimBefore={Math.round(v.src * 30)} volume={(f) => interpolate(f, [0, 2, v.dur - 2, v.dur], [0, 1, 1, 0], clamp)} />
         </Sequence>
       ))}
       {T.tomato ? (
