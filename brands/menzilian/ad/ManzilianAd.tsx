@@ -66,12 +66,13 @@ const Hook: React.FC<{ frames: number }> = ({ frames }) => {
   ];
   return (
     <AbsoluteFill>
-      <Scrim where="full" strength={0.38 * (1 - exit)} />
+      <Scrim where="bottom" strength={0.6 * (1 - exit)} />
       <AbsoluteFill
         style={{
-          justifyContent: "center",
+          justifyContent: "flex-start",
           alignItems: "center",
           flexDirection: "column",
+          paddingTop: 1060,
           opacity: 1 - exit,
           transform: `scale(${1 + 0.25 * exit})`,
           filter: exit > 0 ? `blur(${10 * exit}px)` : undefined,
@@ -86,8 +87,8 @@ const Hook: React.FC<{ frames: number }> = ({ frames }) => {
               key={l.text}
               style={{
                 fontFamily: BEBAS,
-                fontSize: 236,
-                lineHeight: 0.92,
+                fontSize: 150,
+                lineHeight: 0.95,
                 letterSpacing: 4,
                 color: "#fff",
                 textShadow: l.gold ? undefined : WHITE_SHADOW,
@@ -105,58 +106,29 @@ const Hook: React.FC<{ frames: number }> = ({ frames }) => {
   );
 };
 
-// 2. PROFESSIONAL / [MANZILIAN WAXING sticker] / FOR MEN
+// 2. Client sticker "Professional MANZILIAN WAXING for men", below the chest.
+// Its gold lines run from the left edge, so it stays anchored left.
 const Title: React.FC<{ frames: number }> = ({ frames }) => {
   const frame = useCurrentFrame();
-  const a = prog(frame, 0, 10);
-  const b = prog(frame, 6, 12);
-  const c = prog(frame, 20, 10, back);
-  const width = 880;
+  const p = prog(frame, 0, 14);
+  const width = 860;
   return (
     <AbsoluteFill style={{ opacity: useExit(frames) }}>
-      <Scrim where="full" strength={0.32} />
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column" }}>
-        <div
-          style={{
-            fontFamily: GILROY,
-            fontWeight: 600,
-            fontStyle: "italic",
-            fontSize: 92,
-            letterSpacing: 6 + 26 * (1 - a),
-            opacity: a,
-            transform: `translateX(${-120 * (1 - a)}px)`,
-            filter: GOLD_SHADOW,
-            marginBottom: 6,
-          }}
-        >
-          <span style={GOLD}>PROFESSIONAL</span>
-        </div>
-        <Img
-          src={STICKERS.title}
-          style={{
-            width,
-            height: (width * 593) / 1546,
-            opacity: b,
-            transform: `scale(${0.86 + 0.14 * b})`,
-            clipPath: `inset(0 ${100 - 100 * b}% 0 0)`,
-          }}
-        />
-        <div
-          style={{
-            fontFamily: GILROY,
-            fontWeight: 600,
-            fontStyle: "italic",
-            fontSize: 128,
-            letterSpacing: 4,
-            marginTop: 4,
-            opacity: c,
-            transform: `translateY(${60 * (1 - c)}px) scale(${0.8 + 0.2 * c})`,
-            filter: GOLD_SHADOW,
-          }}
-        >
-          <span style={GOLD}>FOR MEN</span>
-        </div>
-      </AbsoluteFill>
+      <Scrim where="bottom" strength={0.6} />
+      <Img
+        src={STICKERS.title}
+        style={{
+          position: "absolute",
+          left: 0,
+          bottom: 330,
+          width,
+          height: (width * 702) / 1546,
+          opacity: p,
+          transform: `translateX(${-60 * (1 - p)}px)`,
+          clipPath: `inset(0 ${100 - 100 * p}% 0 0)`,
+          filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.55))",
+        }}
+      />
     </AbsoluteFill>
   );
 };
@@ -178,7 +150,7 @@ const About: React.FC<{ frames: number }> = ({ frames }) => {
               style={{
                 fontFamily: GILROY,
                 fontWeight: 500,
-                fontSize: 64,
+                fontSize: 48,
                 letterSpacing: 3,
                 lineHeight: 1.25,
                 color: "#fff",
@@ -232,22 +204,22 @@ const Usp: React.FC<{ frames: number; items: string[] }> = ({ frames, items }) =
   return (
     <AbsoluteFill style={{ opacity: useExit(frames) }}>
       <Scrim where="bottom" strength={0.78} />
-      <AbsoluteFill style={{ justifyContent: "flex-end", paddingBottom: 400, paddingLeft: 80, paddingRight: 70, gap: 34 }}>
+      <AbsoluteFill style={{ justifyContent: "flex-end", paddingBottom: 400, paddingLeft: 80, paddingRight: 70, gap: 26 }}>
         {items.map((t, i) => {
           const at = i * 9;
           const check = prog(frame, at, 9, back);
           const text = prog(frame, at + 3, 11);
           return (
-            <div key={t} style={{ display: "flex", alignItems: "center", gap: 28 }}>
+            <div key={t} style={{ display: "flex", alignItems: "center", gap: 22 }}>
               <Img
                 src={STICKERS.check}
-                style={{ width: 96, height: (96 * 203) / 245, flexShrink: 0, transform: `scale(${check})`, filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}
+                style={{ width: 72, height: (72 * 203) / 245, flexShrink: 0, transform: `scale(${check})`, filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.6))" }}
               />
               <div
                 style={{
                   fontFamily: GILROY,
                   fontWeight: 800,
-                  fontSize: 60,
+                  fontSize: 44,
                   lineHeight: 1.12,
                   letterSpacing: 1,
                   whiteSpace: "pre-line",
@@ -283,7 +255,7 @@ const Privacy: React.FC<{ frames: number }> = ({ frames }) => {
               style={{
                 fontFamily: GILROY,
                 fontWeight: 800,
-                fontSize: w.gold ? 178 : 150,
+                fontSize: w.gold ? 150 : 124,
                 lineHeight: 1.02,
                 color: "#fff",
                 textShadow: w.gold ? undefined : WHITE_SHADOW,
@@ -306,7 +278,7 @@ const Result: React.FC<{ frames: number }> = ({ frames }) => {
   const frame = useCurrentFrame();
   const lines = ["SMOOTH FOR WEEKS.", "COMFORTABLE EVERY DAY."];
   const price = prog(frame, 16, 12, back);
-  const w = 400;
+  const w = 300;
   return (
     <AbsoluteFill style={{ opacity: useExit(frames) }}>
       <Scrim where="bottom" strength={0.55} />
@@ -320,7 +292,7 @@ const Result: React.FC<{ frames: number }> = ({ frames }) => {
               style={{
                 fontFamily: GILROY,
                 fontWeight: 800,
-                fontSize: 72,
+                fontSize: 58,
                 lineHeight: 1.18,
                 color: "#fff",
                 textShadow: WHITE_SHADOW,
@@ -333,7 +305,7 @@ const Result: React.FC<{ frames: number }> = ({ frames }) => {
           );
         })}
       </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 380 }}>
+      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "flex-end", paddingBottom: 380, paddingRight: 64 }}>
         <Img
           src={STICKERS.price}
           style={{
@@ -355,12 +327,12 @@ const Cta: React.FC = () => {
   const ready = prog(frame, 0, 10);
   const dm = prog(frame, 26, 12, back);
   const pulse = frame > 40 ? 1 + 0.035 * Math.sin(((frame - 40) / FPS) * Math.PI * 2 * 1.03) : 1;
-  const rw = 800;
-  const dw = 720;
+  const rw = 560;
+  const dw = 480;
   return (
     <AbsoluteFill>
       <Scrim where="bottom" strength={0.75 * ready} />
-      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 360, gap: 46 }}>
+      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 360, gap: 34 }}>
         <Img
           src={STICKERS.ready}
           style={{

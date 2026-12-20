@@ -11,7 +11,7 @@ import nastyaCrossedArms from "../assets/video/nastya-crossed-arms.mp4";
 import nastyaSpatulaSeated from "../assets/video/nastya-spatula-seated.mp4";
 
 // Client stickers, used exactly as supplied (only the empty transparent margin trimmed).
-import stickerTitle from "../assets/stickers/manzilian-waxing.png";
+import stickerTitle from "../assets/stickers/professional-manzilian-waxing-for-men.png";
 import stickerPin from "../assets/stickers/location-pin.png";
 import stickerCheck from "../assets/stickers/check.png";
 import stickerPrice from "../assets/stickers/price-80-40min.png";
