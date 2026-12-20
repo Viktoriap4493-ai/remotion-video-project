@@ -545,7 +545,7 @@ const ContinueEnding: React.FC<{ dur: number }> = ({ dur }) => {
 const TheEnd: React.FC<{ dur: number; draw: number; drawDur: number }> = ({ dur, draw, drawDur }) => {
   const frame = useCurrentFrame();
   const L = 2600;
-  const p = interpolate(frame, [draw, draw + drawDur], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const p = interpolate(frame, [draw, draw + drawDur], [0, 1], { ...clamp, easing: Easing.out(Easing.sin) });
   const fill = interpolate(frame, [draw + drawDur - 6, draw + drawDur + 10], [0, 1], clamp);
   const glow = interpolate(frame, [draw + drawDur, draw + drawDur + 8, draw + drawDur + 30], [0, 1, 0.55], clamp);
   const settle = interpolate(frame, [draw + drawDur, draw + drawDur + 24], [1, 1.05], { ...clamp, easing: ease });

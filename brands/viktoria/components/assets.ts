@@ -24,7 +24,7 @@ import p240 from "../assets/video2/p_240.mp4";
 import p270 from "../assets/video2/p_270.mp4";
 import p300 from "../assets/video2/p_300.mp4";
 import p330 from "../assets/video2/p_330.mp4";
-import voice2 from "../assets/audio/voice2-clean.m4a";
+import voice2 from "../assets/audio/voice2-nobreath.m4a";
 import music2p1 from "../assets/audio/blitz2-music-p1.m4a";
 import music2p2 from "../assets/audio/blitz2-music-p2.m4a";
 import tomato from "../assets/video/tomato.mp4";

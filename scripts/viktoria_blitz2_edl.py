@@ -90,7 +90,7 @@ PART2 = [
     dict(kind="bts", s=27.25, e=30.6, frame="mid", text="Щоб мені гарно виглядати з першого… Вирізати!", em=["вирізати!"]),
     dict(kind="title", s=52.6, e=54.3, frame="wide"),
     # Q7
-    dict(kind="q", n=7, s=184.9, e=187.6, frame="black", qtext="Палаючі дедлайни чи творчий ступор?", chip="Дедлайни / ступор",
+    dict(kind="q", n=7, s=185.36, e=187.6, frame="black", qtext="Палаючі дедлайни чи творчий ступор?", chip="Дедлайни / ступор",
          text="Палаючі дедлайни чи творчий ступор?"),
     dict(kind="a", s=187.85, e=189.6, frame="grey", text="Палаючі дедлайни.", em=["дедлайни."]),
     dict(kind="a", s=189.7, e=196.9, frame="black", text="Палаючі дедлайни. Творчий ступор — це одразу стоп на роботі.", em=["стоп"]),
@@ -104,7 +104,7 @@ PART2 = [
          text="Я також обираю штучну ялинку. Хоча дуже б хотілося поринути в минуле, коли тато йшов у ліс, приносив цю ялинку, було багато снігу. Така ностальгія. Одразу згадується наше дитинство.",
          em=["ностальгія.", "дитинство."]),
     # Q9
-    dict(kind="q", n=9, s=232.95, e=236.8, frame="black", qtext="Під ялинку: новий MacBook чи оплачена відпустка?", chip="MacBook / відпустка",
+    dict(kind="q", n=9, s=233.4, e=236.8, frame="black", qtext="Під ялинку: новий MacBook чи оплачена відпустка?", chip="MacBook / відпустка",
          text="Під ялинку — новий MacBook чи оплачена відпустка?"),
     dict(kind="a", s=236.8, e=238.3, frame="grey", text="Оплачена відпустка.", em=["відпустка."]),
     dict(kind="a", s=238.7, e=243.0, frame="black", text="Тут мови немає, я також обираю оплачену відпустку.", em=["відпустку."]),
@@ -115,7 +115,7 @@ PART2 = [
     dict(kind="a", s=250.3, e=254.9, frame="grey", text="З експертами, тому що я завжди дізнаюся щось нове.", em=["нове."]),
     dict(kind="a", s=254.95, e=260.75, frame="black", text="А я люблю працювати з товарним бізнесом. Прям обожнюю!", em=["обожнюю!"]),
     # Q11
-    dict(kind="q", n=11, s=260.8, e=263.7, frame="black", qtext="На новорічний стіл: олів'є чи шуба?", chip="Олів'є / шуба",
+    dict(kind="q", n=11, s=260.87, e=263.7, frame="black", qtext="На новорічний стіл: олів'є чи шуба?", chip="Олів'є / шуба",
          text="На новорічний стіл — олів'є чи шуба?"),
     dict(kind="a", s=263.7, e=264.6, frame="grey", text="Шуба.", em=["шуба."]),
     dict(kind="a", s=265.3, e=272.6, frame="black",
@@ -136,8 +136,8 @@ PART2 = [
          em=["нікуди."]),
     # ending
     dict(kind="bts", s=313.15, e=318.75, frame="wide", label="а як закінчити?", text="Самі нею користуємося. Так. І що? І все?", em=["користуємося."]),
-    dict(kind="bts", s=318.85, e=324.2, frame="mid", text="Як ми маємо закінчувати цю штуку? Зе енд? Так. Давай я пишу.", em=["пишу."]),
-    dict(kind="finale_end", s=324.2, e=328.55, frame="wide", draw=1.25, drawDur=2.5),
+    dict(kind="bts", s=318.85, e=322.62, frame="mid", text="Як ми маємо закінчувати цю штуку? Зе енд?", em=["енд?"]),
+    dict(kind="finale_end", s=325.3, e=328.55, frame="wide", draw=0.4, drawDur=2.4),
     dict(kind="kisses", s=328.55, e=331.7, frame="wide"),
 ]
 
@@ -288,7 +288,7 @@ def build(plan, part, words, db, thr):
         return span and c["from"] < span["from"] + span["dur"] and c["from"] + c["dur"] > span["from"]
 
     blockers = [tomato, title]
-    if finale and finale["kind"] == "continue":
+    if finale:
         blockers.append({"from": finale["from"], "dur": finale["dur"]})
     # a caption that starts before a blocker is trimmed to end there; one that starts inside it is dropped
     for c in captions:
