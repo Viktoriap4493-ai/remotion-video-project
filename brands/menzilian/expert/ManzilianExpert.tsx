@@ -10,7 +10,7 @@ import { Grade, MUSIC, SHOTS, VOICE } from "./shots.gen";
 // cut to that track. Subtitles are the spoken words, verbatim.
 
 export const FPS = 30;
-export const EXPERT_DURATION = 1380;
+export const EXPERT_DURATION = 1370;
 const f = (s: number) => Math.round(s * FPS);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const out = Easing.out(Easing.cubic);
@@ -106,7 +106,11 @@ const CUES_VO: Cue[] = [
   { t: [41.55, 43.15], text: "Let's make your first visit" },
   { t: [43.15, 44.1], text: "a good one.", gold: ["good", "one."] },
 ];
-const CUES: Cue[] = [...CUES_CAM, ...CUES_VO.map((c) => ({ ...c, t: [c.t[0] + VO_SHIFT, c.t[1] + VO_SHIFT] as [number, number] }))];
+// The pause between "was" and "much" was removed: later times move up by PAUSE_CUT.
+const PAUSE_AT = 14.6;
+const PAUSE_CUT = -0.33;
+const shift = (t: number) => t + VO_SHIFT + (t >= PAUSE_AT ? PAUSE_CUT : 0);
+const CUES: Cue[] = [...CUES_CAM, ...CUES_VO.map((c) => ({ ...c, t: [shift(c.t[0]), shift(c.t[1])] as [number, number] }))];
 
 const Subtitle: React.FC<{ cue: Cue; frames: number }> = ({ cue, frames }) => {
   const frame = useCurrentFrame();
@@ -293,7 +297,7 @@ const Cta: React.FC = () => {
 export const ManzilianExpert: React.FC = () => {
   const frame = useCurrentFrame();
   const FINAL = SHOTS[SHOTS.length - 1].from;
-  const CTA_AT = f(44.1 + VO_SHIFT);
+  const CTA_AT = f(shift(44.1));
   const musicVol = interpolate(frame, [0, 10, EXPERT_DURATION - 45, EXPERT_DURATION], [0, 1, 1, 0], clamp) * 0.025;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
