@@ -92,3 +92,11 @@
 - Cuts land on bars and half-bars (1.739 / 0.870 s). Glow dissolve on "Brightly shone the moon" and on the finale; the ending fades to light. Light snowfall.
 - Avoid in this source: 9.5–12.3 s (hands).
 - Output: `Final Videos/NECIXS_Bow_Romper_Reel.mp4` (1080×1920, 30 fps, 16.8 s).
+
+## Heart Bag Reel (red bodysuit-dress with heart-print sleeves and heart bag)
+
+- Script: `heart_bag_reel.py` (reuses the `hoho_reel.py` engine). Source: `assets/video/heart_bag_bodysuit.mp4` (60 fps, slowed to 0.5x).
+- Music: `music/snowy_sleigh_kids.py` → `.wav`. "Snowy Sleigh", our own ORIGINAL kids' tune, so there are no third-party rights: 140 BPM, xylophone, music box, harp, pizzicato, sleigh bells. 17.5 s long.
+- Cuts land on bars and half-bars (1.714 / 0.857 s). Glow dissolve at the second half of the tune and on the finale. Light snowfall.
+- Avoid in this source: 10.5–12.5 s (sleeve pulled by hand).
+- Output: `Final Videos/NECIXS_Heart_Bag_Reel.mp4` (1080×1920, 30 fps, 17.5 s).
