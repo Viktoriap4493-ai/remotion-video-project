@@ -4,6 +4,7 @@ import { Audio, Video } from "@remotion/media";
 import { STICKERS } from "../components/assets";
 import { BEBAS, GILROY } from "../components/fonts";
 import { Grade, MUSIC, SHOTS, VOICE } from "./shots.gen";
+import FIRST_TIME_STICKER from "../assets/stickers/first-time-for-men.png";
 
 // MANZILIAN — expert video (~47 s). One voice track (on-camera hook + talk,
 // then the voiceover) cleaned and levelled to the same loudness; every shot is
@@ -154,42 +155,25 @@ const Subtitle: React.FC<{ cue: Cue; frames: number }> = ({ cue, frames }) => {
 
 // ---------- hook accent (during the turn, before the first word) ----------
 const HookAccent: React.FC<{ frames: number }> = ({ frames }) => {
+  // Client's sticker (designed on a 1080x1920 canvas), fully visible from frame 0.
   const frame = useCurrentFrame();
-  const a = prog(frame, 0, 9, back);
-  const b = prog(frame, 6, 10);
+  const settle = 1.06 - 0.06 * prog(frame, 0, 10);
   const exit = interpolate(frame, [frames - 6, frames], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", paddingTop: 1080, opacity: 1 - exit }}>
-      <div
+    <AbsoluteFill style={{ opacity: 1 - exit }}>
+      <Img
+        src={FIRST_TIME_STICKER}
         style={{
-          fontFamily: BEBAS,
-          fontSize: 170,
-          lineHeight: 0.9,
-          letterSpacing: 4,
-          ...GOLD,
-          filter: GOLD_SHADOW,
-          transform: `scale(${0.7 + 0.3 * a}) translateY(${-20 * exit}px)`,
-          opacity: Math.min(1, a * 1.4),
+          position: "absolute",
+          left: 209.67,
+          top: 1093.33,
+          width: 697.33,
+          height: 374.67,
+          transform: `scale(${settle})`,
+          transformOrigin: "50% 40%",
+          filter: "drop-shadow(0 4px 14px rgba(0,0,0,0.45))",
         }}
-      >
-        FIRST TIME?
-      </div>
-      <div
-        style={{
-          marginTop: 14,
-          fontFamily: GILROY,
-          fontWeight: 600,
-          fontStyle: "italic",
-          fontSize: 40,
-          letterSpacing: 2,
-          color: "#fff",
-          textShadow: TEXT_SHADOW,
-          opacity: b,
-          transform: `translateY(${14 * (1 - b)}px)`,
-        }}
-      >
-        Manzilian waxing for men
-      </div>
+      />
     </AbsoluteFill>
   );
 };
