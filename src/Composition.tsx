@@ -43,6 +43,7 @@ import {
 } from "../brands/menzilian/reels/WaxKiwiReel";
 
 import { AD_DURATION as MANZILIAN_AD_DURATION, ManzilianAd } from "../brands/menzilian/ad/ManzilianAd";
+import { EXPERT_DURATION as MANZILIAN_EXPERT_DURATION, ManzilianExpert } from "../brands/menzilian/expert/ManzilianExpert";
 
 const Drive4USAAd: React.FC = () => {
   return (
@@ -421,6 +422,19 @@ export const ManzilianAdComposition = () => {
       id="ManzilianAd"
       component={ManzilianAd}
       durationInFrames={MANZILIAN_AD_DURATION}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+  );
+};
+
+export const ManzilianExpertComposition = () => {
+  return (
+    <RemotionComposition
+      id="ManzilianExpert"
+      component={ManzilianExpert}
+      durationInFrames={MANZILIAN_EXPERT_DURATION}
       fps={30}
       width={1080}
       height={1920}
