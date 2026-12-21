@@ -75,3 +75,12 @@
 - Монтаж на біти: punch-in на склейках, whip-переходи, zoom-blur, світлові спалахи на початках частин пісні.
 
 Рендер: `python3 brands/necixs/tuxedo_reel.py`.
+
+## Santa Reel (red "HO HO HO" bodysuit + snowflake pants)
+
+- Script: `santa_reel.py` (reuses the `hoho_reel.py` engine). Source: `assets/video/santa_bodysuit.mp4` (60 fps, slowed to 0.5x).
+- Music: `music/joy_to_the_world_kids.py` → `.wav`. Our own kids' arrangement of "Joy to the World" (public domain): 126 BPM, celesta, music box, glockenspiel, harp, sleigh bells. 16.5 s long.
+- Cuts land on bars and half-bars (1.905 / 0.952 s). Same-clip dissolves 0.14 s; glow dissolves on bar 4 and on the finale; the ending fades to light.
+- Snow: light snowfall. No text, logos or colour grading.
+- Avoid in this source: 17.5–19.3 s (hand and motion), 8.5–9.2 s (hand), 12.5–17.5 s (pink background).
+- Output: `Final Videos/NECIXS_Santa_Reel.mp4` (1080×1920, 30 fps, 16.5 s).
