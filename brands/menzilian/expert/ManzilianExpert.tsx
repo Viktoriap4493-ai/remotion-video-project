@@ -10,7 +10,7 @@ import { Grade, MUSIC, SHOTS, VOICE } from "./shots.gen";
 // cut to that track. Subtitles are the spoken words, verbatim.
 
 export const FPS = 30;
-export const EXPERT_DURATION = 1412;
+export const EXPERT_DURATION = 1380;
 const f = (s: number) => Math.round(s * FPS);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const out = Easing.out(Easing.cubic);
@@ -38,7 +38,7 @@ const GRADE: Record<Grade, string> = {
 };
 
 // Zoom per on-camera piece: jump cuts alternate framing so they read as intentional.
-const CAM_ZOOM = [1.04, 1.16, 1.06, 1.06, 1.13];
+const CAM_ZOOM = [1.04, 1.14, 1.06, 1.08];
 const XF = 6; // B-roll crossfade, frames
 const TAIL = 9;
 
@@ -50,9 +50,9 @@ const Shot: React.FC<{ i: number }> = ({ i }) => {
   const zoom = cam
     ? CAM_ZOOM[i] + (i === 0 ? 0.04 * prog(frame, 0, s.dur, Easing.inOut(Easing.quad)) : 0)
     : s.grade === "final"
-      ? 1.02 + 0.03 * (frame / len)
+      ? 1 // final shot with the legs stays at its original framing
       : 1.0 + 0.06 * (frame / len);
-  const fadeIn = cam || i === 0 ? 1 : prog(frame, 0, XF, Easing.inOut(Easing.quad));
+  const fadeIn = cam || i === 0 || s.grade === "final" ? 1 : prog(frame, 0, XF, Easing.inOut(Easing.quad));
   return (
     <AbsoluteFill style={{ opacity: fadeIn, overflow: "hidden", backgroundColor: "#000" }}>
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: cam ? "50% 22%" : "50% 45%", filter: GRADE[s.grade] }}>
@@ -64,15 +64,19 @@ const Shot: React.FC<{ i: number }> = ({ i }) => {
 
 // ---------- subtitles (seconds on the output timeline; gold = accent word) ----------
 type Cue = { t: [number, number]; text: string; gold?: string[] };
-const CUES: Cue[] = [
-  { t: [1.62, 2.9], text: "Men of Edmonton,", gold: ["Edmonton,"] },
-  { t: [3.0, 4.66], text: "nervous about your first Manzilian?", gold: ["Manzilian?"] },
-  { t: [4.68, 5.5], text: "Let's talk!" },
-  { t: [5.56, 6.8], text: "Maybe you've heard" },
-  { t: [6.8, 7.9], text: "that waxing is painful,", gold: ["painful,"] },
-  { t: [7.9, 9.3], text: "or maybe you've had" },
-  { t: [9.3, 10.85], text: "an uncomfortable experience." },
-  { t: [10.88, 11.75], text: "I understand." },
+const CUES_CAM: Cue[] = [
+  { t: [1.36, 2.36], text: "Men of Edmonton,", gold: ["Edmonton,"] },
+  { t: [2.45, 4.12], text: "nervous about the first Manzilian?", gold: ["Manzilian?"] },
+  { t: [4.2, 4.95], text: "Let's talk!" },
+  { t: [5.15, 5.7], text: "Maybe you've heard" },
+  { t: [5.7, 6.95], text: "that waxing is painful,", gold: ["painful,"] },
+  { t: [7.15, 8.16], text: "or maybe you've had" },
+  { t: [8.16, 9.75], text: "an uncomfortable experience." },
+  { t: [9.88, 10.7], text: "I understand." },
+];
+// Voiceover cues (timed on the first cut), shifted to the new hook/talk length.
+const VO_SHIFT = -1.07;
+const CUES_VO: Cue[] = [
   { t: [11.9, 12.87], text: "Many of my clients" },
   { t: [12.87, 14.09], text: "tell me the experience" },
   { t: [14.09, 15.55], text: "was much easier", gold: ["easier"] },
@@ -102,6 +106,7 @@ const CUES: Cue[] = [
   { t: [41.55, 43.15], text: "Let's make your first visit" },
   { t: [43.15, 44.1], text: "a good one.", gold: ["good", "one."] },
 ];
+const CUES: Cue[] = [...CUES_CAM, ...CUES_VO.map((c) => ({ ...c, t: [c.t[0] + VO_SHIFT, c.t[1] + VO_SHIFT] as [number, number] }))];
 
 const Subtitle: React.FC<{ cue: Cue; frames: number }> = ({ cue, frames }) => {
   const frame = useCurrentFrame();
@@ -288,8 +293,8 @@ const Cta: React.FC = () => {
 export const ManzilianExpert: React.FC = () => {
   const frame = useCurrentFrame();
   const FINAL = SHOTS[SHOTS.length - 1].from;
-  const CTA_AT = f(44.1);
-  const musicVol = interpolate(frame, [0, 10, EXPERT_DURATION - 45, EXPERT_DURATION], [0, 1, 1, 0], clamp) * 0.05;
+  const CTA_AT = f(44.1 + VO_SHIFT);
+  const musicVol = interpolate(frame, [0, 10, EXPERT_DURATION - 45, EXPERT_DURATION], [0, 1, 1, 0], clamp) * 0.025;
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       {SHOTS.map((s, i) => (
@@ -299,8 +304,8 @@ export const ManzilianExpert: React.FC = () => {
       ))}
       {/* soft lower gradient only where subtitles sit */}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 52%, rgba(0,0,0,0.22) 66%, rgba(0,0,0,0.22) 74%, rgba(0,0,0,0) 86%)" }} />
-      <Sequence from={0} durationInFrames={f(1.6)}>
-        <HookAccent frames={f(1.6)} />
+      <Sequence from={0} durationInFrames={f(1.33)}>
+        <HookAccent frames={f(1.33)} />
       </Sequence>
       {CUES.map((c, i) => (
         <Sequence key={i} from={f(c.t[0])} durationInFrames={f(c.t[1]) - f(c.t[0])}>
