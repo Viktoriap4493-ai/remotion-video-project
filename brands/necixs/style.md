@@ -84,3 +84,11 @@
 - Snow: light snowfall. No text, logos or colour grading.
 - Avoid in this source: 17.5–19.3 s (hand and motion), 8.5–9.2 s (hand), 12.5–17.5 s (pink background).
 - Output: `Final Videos/NECIXS_Santa_Reel.mp4` (1080×1920, 30 fps, 16.5 s).
+
+## Bow Romper Reel (red romper with heart-print top, ruffles, bow and bow headband)
+
+- Script: `bow_romper_reel.py` (reuses the `hoho_reel.py` engine). Source: `assets/video/bow_romper.mp4` (60 fps, slowed to 0.5x).
+- Music: `music/good_king_kids.py` → `.wav`. Our own kids' arrangement of "Good King Wenceslas" (public domain): 138 BPM, xylophone and music-box melody, harp, pizzicato bass, sleigh bells. 16.8 s long.
+- Cuts land on bars and half-bars (1.739 / 0.870 s). Glow dissolve on "Brightly shone the moon" and on the finale; the ending fades to light. Light snowfall.
+- Avoid in this source: 9.5–12.3 s (hands).
+- Output: `Final Videos/NECIXS_Bow_Romper_Reel.mp4` (1080×1920, 30 fps, 16.8 s).
