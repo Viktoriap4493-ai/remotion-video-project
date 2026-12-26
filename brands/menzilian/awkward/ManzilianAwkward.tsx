@@ -29,11 +29,16 @@ const GOLD: React.CSSProperties = {
 };
 const GOLD_SHADOW = "drop-shadow(0 4px 10px rgba(0,0,0,0.85)) drop-shadow(0 1px 2px rgba(0,0,0,0.7))";
 
-const Scrim: React.FC<{ strength: number }> = ({ strength }) => (
-  <AbsoluteFill
-    style={{ background: `linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,${strength}) 72%, rgba(0,0,0,${strength}) 100%)` }}
-  />
-);
+const ScrimCtx = React.createContext(1);
+const Scrim: React.FC<{ strength: number }> = ({ strength: raw }) => {
+  const strength = raw * React.useContext(ScrimCtx);
+  if (strength <= 0) return null;
+  return (
+    <AbsoluteFill
+      style={{ background: `linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,${strength}) 72%, rgba(0,0,0,${strength}) 100%)` }}
+    />
+  );
+};
 
 const useExit = (frames: number, len = 5) => interpolate(useCurrentFrame(), [frames - len, frames], [1, 0], clamp);
 
@@ -297,7 +302,9 @@ const Location: React.FC = () => {
   const p = prog(frame, 0, 10, back);
   return (
     <AbsoluteFill>
-      <AbsoluteFill style={{ background: `linear-gradient(0deg, rgba(0,0,0,0) 62%, rgba(0,0,0,${0.3 * prog(frame, 0, 10)}) 100%)` }} />
+      {React.useContext(ScrimCtx) > 0 && (
+        <AbsoluteFill style={{ background: `linear-gradient(0deg, rgba(0,0,0,0) 62%, rgba(0,0,0,${0.3 * prog(frame, 0, 10)}) 100%)` }} />
+      )}
       <div
         style={{
           position: "absolute",
@@ -335,12 +342,17 @@ const Section: React.FC<{ span: readonly [number, number]; children: (frames: nu
   </Sequence>
 );
 
-export const ManzilianAwkward: React.FC = () => {
+// overlayOnly: text layer alone on transparency (no footage, scrims or audio), to be
+// composited onto the client's untouched HDR original.
+export const AWKWARD_OVERLAY_DURATION = 543;
+export const ManzilianAwkward: React.FC<{ overlayOnly?: boolean }> = ({ overlayOnly = false }) => {
   const frame = useCurrentFrame();
-  const vol = interpolate(frame, [0, 3, AWKWARD_DURATION - 30, AWKWARD_DURATION], [0, 0.9, 0.9, 0], clamp);
+  const END = overlayOnly ? AWKWARD_OVERLAY_DURATION : AWKWARD_DURATION;
+  const vol = interpolate(frame, [0, 3, END - 30, END], [0, 0.9, 0.9, 0], clamp);
   return (
-    <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      {SHOTS.map((s, i) => (
+    <ScrimCtx.Provider value={overlayOnly ? 0 : 1}>
+    <AbsoluteFill style={{ backgroundColor: overlayOnly ? "transparent" : "#000" }}>
+      {!overlayOnly && SHOTS.map((s, i) => (
         <Sequence key={i} from={s.from} durationInFrames={s.dur}>
           <Shot i={i} />
         </Sequence>
@@ -349,11 +361,12 @@ export const ManzilianAwkward: React.FC = () => {
       <Section span={S.worth}>{(n) => <Worth frames={n} />}</Section>
       <Section span={S.pro}>{(n) => <Pro frames={n} />}</Section>
       <Section span={S.trust}>{(n) => <Trust frames={n} />}</Section>
-      <Section span={S.cta}>{() => <Cta />}</Section>
+      <Section span={[S.cta[0], END]}>{() => <Cta />}</Section>
       <Sequence from={S.cta[0]} layout="none">
         <Location />
       </Sequence>
-      <Audio src={MUSIC} volume={vol} />
+      {!overlayOnly && <Audio src={MUSIC} volume={vol} />}
     </AbsoluteFill>
+    </ScrimCtx.Provider>
   );
 };

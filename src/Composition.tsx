@@ -43,7 +43,7 @@ import {
 } from "../brands/menzilian/reels/WaxKiwiReel";
 
 import { AD_DURATION as MANZILIAN_AD_DURATION, ManzilianAd } from "../brands/menzilian/ad/ManzilianAd";
-import { AWKWARD_DURATION as MANZILIAN_AWKWARD_DURATION, ManzilianAwkward } from "../brands/menzilian/awkward/ManzilianAwkward";
+import { AWKWARD_DURATION as MANZILIAN_AWKWARD_DURATION, AWKWARD_OVERLAY_DURATION, ManzilianAwkward } from "../brands/menzilian/awkward/ManzilianAwkward";
 import { EXPERT_DURATION as MANZILIAN_EXPERT_DURATION, ManzilianExpert } from "../brands/menzilian/expert/ManzilianExpert";
 
 const Drive4USAAd: React.FC = () => {
@@ -449,6 +449,20 @@ export const ManzilianAwkwardComposition = () => {
       id="ManzilianAwkward"
       component={ManzilianAwkward}
       durationInFrames={MANZILIAN_AWKWARD_DURATION}
+      fps={30}
+      width={1080}
+      height={1920}
+    />
+  );
+};
+
+export const ManzilianAwkwardOverlayComposition = () => {
+  return (
+    <RemotionComposition
+      id="ManzilianAwkwardOverlay"
+      component={ManzilianAwkward}
+      defaultProps={{ overlayOnly: true }}
+      durationInFrames={AWKWARD_OVERLAY_DURATION}
       fps={30}
       width={1080}
       height={1920}

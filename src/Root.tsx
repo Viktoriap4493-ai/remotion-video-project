@@ -13,6 +13,7 @@ import {
   ManzilianAdComposition,
   ManzilianExpertComposition,
   ManzilianAwkwardComposition,
+  ManzilianAwkwardOverlayComposition,
   MyComposition,
   ProcedureReelCompositions,
   Rf3SmasCleanComposition,
@@ -55,6 +56,7 @@ export const RemotionRoot: React.FC = () => {
       <ManzilianAdComposition />
       <ManzilianExpertComposition />
       <ManzilianAwkwardComposition />
+      <ManzilianAwkwardOverlayComposition />
     </>
   );
 };
