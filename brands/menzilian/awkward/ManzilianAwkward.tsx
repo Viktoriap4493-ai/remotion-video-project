@@ -49,6 +49,8 @@ const Shot: React.FC<{ i: number }> = ({ i }) => {
       <AbsoluteFill style={{ transform: `scale(${ZOOM[i] + punch + drift})`, transformOrigin: "62% 42%" }}>
         <Video src={s.src} style={{ width: "100%", height: "100%" }} objectFit="cover" muted />
       </AbsoluteFill>
+      {/* slight moody darkening towards the edges */}
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 75% 60% at 55% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.28) 100%)" }} />
     </AbsoluteFill>
   );
 };
